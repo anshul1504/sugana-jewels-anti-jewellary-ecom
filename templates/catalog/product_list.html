@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load static shop_extras store_extras %}
+{% block title %}{{ title }} - {{ site.store_name }}{% endblock %}
+{% block meta_description %}{% if category %}Buy {{ category.name }} online at {{ site.store_name }}: anti-tarnish and demi-fine designs with Pan-India shipping and easy ordering.{% elif collection %}Explore the {{ collection.name }} collection at {{ site.store_name }}: anti-tarnish and demi-fine jewellery with Pan-India shipping.{% else %}Shop {{ title }} online at {{ site.store_name }} - Anti-Tarnish and Demi-Fine jewellery with Pan-India shipping.{% endif %}{% endblock %}
+{% block robots %}{% if has_filters or sort != "newest" and sort or request.GET.per_page or request.GET.page %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}{% endblock %}
+{% block jsonld %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ request.scheme }}://{{ request.get_host }}/"},{"@type":"ListItem","position":2,"name":"Shop","item":"{{ request.scheme }}://{{ request.get_host }}/shop/"}{% if category %},{"@type":"ListItem","position":3,"name":"{{ category.name|escapejs }}"}{% endif %}]}</script>{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-light" style="{% cover_style category.slug %}">
+	<div class="container"><div class="row"><div class="col-lg-12">
+		<div class="page-header-box">
+			<h1 class="text-anime-style-3" data-cursor="-opaque">{{ title }}</h1>
+			<nav class="wow fadeInUp">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+					<li class="breadcrumb-item"><a href="{% url 'catalog:list' %}">Shop</a></li>
+					{% if category or collection %}<li class="breadcrumb-item active" aria-current="page">{{ title }}</li>{% endif %}
+				</ol>
+			</nav>
+		</div>
+	</div></div></div>
+</div>
+
+{% if sale_obj %}
+<div class="container"><div class="sale-banner kind-{{ sale_obj.kind }}" style="margin-top:30px">
+	<div class="sale-banner-text"><span class="sale-badge">{{ sale_obj.badge }}</span><h2>{{ sale_obj.name }}</h2><p>{{ sale_obj.tagline|default:sale_obj.discount_label }}</p>
+	{% if sale_obj.show_countdown and sale_obj.ends_at %}<div class="sale-timer big">Ends in <b class="js-countdown" data-end="{{ sale_obj.ends_at|date:'c' }}"></b></div>{% endif %}</div>
+	<div class="sale-banner-cta"><div class="sale-off">{{ sale_obj.discount_label }}</div></div>
+</div></div>
+{% endif %}
+<div class="page-products">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 d-lg-none"><button type="button" class="btn-default filter-toggle" id="filterToggle" aria-expanded="false"><i class="fa-solid fa-sliders"></i> Filters{% if has_filters %} (on){% endif %}</button></div>
+			<div class="col-xl-3 col-lg-4 filter-col" id="filterCol">
+				<form method="get" class="filter-form" id="filterForm">
+					{% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+					<input type="hidden" name="sort" value="{{ sort }}">
+					<div class="page-single-sidebar">
+						<div class="product-category-filter-header wow fadeInUp">
+							<div class="product-category-filter-title">
+								<img src="{% static 'images/icon-filter.svg' %}" alt="">
+								<h2>Filter By</h2>
+							</div>
+							<div class="product-category-filter-clear-btn">
+								<a href="{% if category %}{% url 'catalog:category' category.slug %}{% elif collection %}{% url 'catalog:collection' collection.slug %}{% else %}{% url 'catalog:list' %}{% endif %}">Clear All</a>
+							</div>
+						</div>
+
+						<div class="product-category-item-list">
+							{% if not category %}
+							<div class="product-category-item wow fadeInUp" data-wow-delay="0.2s">
+								<h2 class="product-category-item-title">Categories</h2>
+								<ul>
+									{% for c in all_categories %}
+									<li>
+										<input type="checkbox" id="cat_{{ c.slug }}" name="category" value="{{ c.slug }}" {% if c.slug in selected_cats %}checked{% endif %}>
+										<label for="cat_{{ c.slug }}">{{ c.name }}</label>
+									</li>
+									{% endfor %}
+								</ul>
+							</div>
+							{% endif %}
+
+							{% if all_collections and not collection %}
+							<div class="product-category-item wow fadeInUp" data-wow-delay="0.3s">
+								<h2 class="product-category-item-title">Collection</h2>
+								<ul>
+									{% for c in all_collections %}
+									<li>
+										<input type="checkbox" id="col_{{ c.slug }}" name="collection" value="{{ c.slug }}" {% if c.slug in selected_cols %}checked{% endif %}>
+										<label for="col_{{ c.slug }}">{{ c.name }}</label>
+									</li>
+									{% endfor %}
+								</ul>
+							</div>
+							{% endif %}
+
+							{% if stone_choices %}<div class="product-category-item wow fadeInUp" data-wow-delay="0.4s">
+								<h2 class="product-category-item-title">Stone / Style</h2>
+								<ul>
+									{% for value, label in stone_choices %}
+									<li>
+										<input type="checkbox" id="stone_{{ value }}" name="stone" value="{{ value }}" {% if value in selected_stones %}checked{% endif %}>
+										<label for="stone_{{ value }}">{{ label }}</label>
+									</li>
+									{% endfor %}
+								</ul>
+							</div>{% endif %}
+
+							{% if material_choices|length > 1 %}<div class="product-category-item wow fadeInUp" data-wow-delay="0.5s">
+								<h2 class="product-category-item-title">Material</h2>
+								<ul>
+									{% for value, label in material_choices %}
+									<li>
+										<input type="checkbox" id="mat_{{ value }}" name="material" value="{{ value }}" {% if value in selected_mats %}checked{% endif %}>
+										<label for="mat_{{ value }}">{{ label }}</label>
+									</li>
+									{% endfor %}
+								</ul>
+							</div>{% endif %}
+
+							<div class="product-category-item wow fadeInUp" data-wow-delay="0.6s">
+								<h2 class="product-category-item-title">Price (&#8377;)</h2>
+								<div class="price-range-inputs">
+									<input type="number" min="0" name="min_price" value="{{ min_price }}" placeholder="Min">
+									<span>-</span>
+									<input type="number" min="0" name="max_price" value="{{ max_price }}" placeholder="Max">
+								</div>
+								<ul style="margin-top:14px">
+									<li>
+										<input type="checkbox" id="in_stock" name="in_stock" value="1" {% if in_stock %}checked{% endif %}>
+										<label for="in_stock">In stock only</label>
+									</li>
+								</ul>
+								<button type="submit" class="btn-default filter-apply-btn">Apply Price</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="col-xl-9 col-lg-8">
+				<div class="product-item-list-box">
+					<div class="product-category-filter-header wow fadeInUp">
+						<div class="product-category-filter-title">
+							<h2>{{ total }} result{{ total|pluralize }}{% if q %} for &ldquo;{{ q }}&rdquo;{% endif %}</h2>
+						</div>
+						<div class="product-category-result-info">
+							<form method="get" class="d-flex gap-2" id="sortForm">
+								{% for key, vals in request.GET.lists %}{% if key != 'sort' and key != 'per_page' and key != 'page' %}{% for v in vals %}<input type="hidden" name="{{ key }}" value="{{ v }}">{% endfor %}{% endif %}{% endfor %}
+								<div class="product-category-sorting-list">
+									<select name="per_page" class="form-control form-select js-auto-submit" aria-label="Products per page">
+										{% for n in per_page_choices %}<option value="{{ n }}" {% if n == per_page %}selected{% endif %}>Show {{ n }}</option>{% endfor %}
+									</select>
+								</div>
+								<div class="product-category-sorting-list">
+									<select name="sort" class="form-control form-select js-auto-submit" aria-label="Sort products">
+										{% for key, label in sorts %}<option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}
+									</select>
+								</div>
+							</form>
+						</div>
+					</div>
+
+					{% if page.object_list %}
+					<div class="product-item-list">
+						{% for p in page %}{% include "partials/product_card.html" %}{% endfor %}
+					</div>
+
+					{% if page.paginator.num_pages > 1 %}
+					<div class="pagination-box">
+						<ul>
+							{% if page.has_previous %}<li><a href="?{% querystring request page=page.previous_page_number %}" aria-label="Previous">&lsaquo;</a></li>{% endif %}
+							{% for n in page.paginator.page_range %}
+								{% if n == page.number %}<li class="active"><span>{{ n }}</span></li>
+								{% elif n >= page.number|add:"-2" and n <= page.number|add:"2" %}<li><a href="?{% querystring request page=n %}">{{ n }}</a></li>{% endif %}
+							{% endfor %}
+							{% if page.has_next %}<li><a href="?{% querystring request page=page.next_page_number %}" aria-label="Next">&rsaquo;</a></li>{% endif %}
+						</ul>
+					</div>
+					{% endif %}
+					{% else %}
+					<div class="no-results">
+						<h3>No jewellery found</h3>
+						<p>Try removing a filter or searching for something else.</p>
+						<a href="{% url 'catalog:list' %}" class="btn-default">Browse All Jewellery</a>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

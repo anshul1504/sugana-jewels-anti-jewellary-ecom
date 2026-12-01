@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ policy.title }} - {{ site.store_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading=policy.title %}
+<div class="page-faqs">
+	<div class="container"><div class="row justify-content-center"><div class="col-xl-9">
+		{% for heading, text in policy.sections %}
+		<div class="account-box wow fadeInUp">
+			<h3>{{ heading }}</h3>
+			<p>{{ text }}</p>
+		</div>
+		{% endfor %}
+		<p class="text-center">Questions? Call <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.support_email %}, email <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>{% endif %} or <a href="{% url 'content:contact' %}">contact us</a>.</p>
+	</div></div></div>
+</div>
+{% endblock %}

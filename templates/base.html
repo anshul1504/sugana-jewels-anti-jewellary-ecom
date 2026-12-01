@@ -1,0 +1,404 @@
+{% load static shop_extras %}<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+	<meta name="robots" content="{% block robots %}index,follow,max-image-preview:large{% endblock %}">
+	<meta name="description" content="{% block meta_description %}{{ site.tagline }}{% endblock %}">
+	<title>{% block title %}{{ site.store_name }} - Anti-Tarnish &amp; Demi-Fine Jewellery Online{% endblock %}</title>
+	<meta property="og:site_name" content="{{ site.store_name }}">
+	<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+	<meta property="og:locale" content="en_IN">
+	<meta property="og:title" content="{% block og_title %}{{ site.store_name }} - {{ site.tagline }}{% endblock %}">
+	<meta property="og:description" content="{% block og_description %}{{ site.store_name }} - Anti-Tarnish and Demi-Fine jewellery. Pan-India shipping.{% endblock %}">
+	<meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-sugana.png' %}{% endblock %}">
+	<meta property="og:url" content="{{ request.build_absolute_uri }}">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#B3773E">
+	{% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+	{% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+	<link rel="manifest" href="{% url 'manifest' %}">
+	<link rel="apple-touch-icon" href="{% static 'images/logo-sugana.png' %}">
+	<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+	<link rel="shortcut icon" type="image/x-icon" href="{% static 'images/favicon.png' %}">
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+	<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" media="screen">
+	<link href="{% static 'css/slicknav.min.css' %}" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'css/swiper-bundle.min.css' %}">
+	<link href="{% static 'css/all.min.css' %}" rel="stylesheet" media="screen">
+	<link href="{% static 'css/animate.css' %}" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+	<link rel="stylesheet" href="{% static 'css/mousecursor.css' %}">
+	<link href="{% static 'css/custom.css' %}?v={{ asset_v }}" rel="stylesheet" media="screen">
+	<link href="{% static 'css/store.css' %}?v={{ asset_v }}" rel="stylesheet">
+	{% if site.google_analytics_id %}
+	<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
+	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.google_analytics_id }}');</script>
+	{% endif %}
+	{% if site.meta_pixel_id %}
+	<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{ site.meta_pixel_id }}');fbq('track','PageView');</script>
+	{% endif %}
+	{% block jsonld %}{% endblock %}
+	{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+	<div class="preloader">
+		<div class="loading-container">
+			<div class="loading"></div>
+			<div id="loading-icon"><img src="{% static 'images/logo-sugana.png' %}" alt="{{ site.store_name }}"></div>
+		</div>
+	</div>
+
+	<div class="topbar">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-md-3 col-7">
+					<div class="topbar-social-list">
+						<ul>
+							{% if site.pinterest %}<li><a href="{{ site.pinterest }}" target="_blank" rel="noopener"><i class="fa-brands fa-pinterest-p"></i></a></li>{% endif %}
+							{% if site.youtube %}<li><a href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>{% endif %}
+							{% if site.facebook %}<li><a href="{{ site.facebook }}" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>{% endif %}
+							{% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>{% endif %}
+							{% if site.whatsapp %}<li><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>{% endif %}
+						</ul>
+					</div>
+				</div>
+				<div class="col-md-6 col-0">
+					<div class="topbar-info-content">
+						<p>{{ site.topbar_text }}</p>
+					</div>
+				</div>
+				<div class="col-md-3 col-5">
+					<div class="topbar-currency-list text-end">
+						<a href="tel:{{ site.phone }}" class="topbar-phone"><i class="fa-solid fa-phone"></i> {{ site.phone }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<header class="main-header">
+		<div class="header-sticky">
+			<nav class="navbar navbar-expand-lg">
+				<div class="container">
+					<a class="navbar-brand" href="{% url 'home' %}">
+						<img src="{% static 'images/logo-sugana.png' %}" alt="{{ site.store_name }}" class="brand-logo">
+					</a>
+
+					<div class="main-menu">
+						<div class="collapse navbar-collapse">
+							<div class="nav-menu-wrapper">
+								<ul class="navbar-nav" id="menu">
+									<li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+									<li class="nav-item submenu"><a class="nav-link" href="{% url 'catalog:list' %}">Shop</a>
+										<ul>
+											<li class="nav-item"><a class="nav-link" href="{% url 'catalog:list' %}">All Jewellery</a></li>
+											{% for c in nav_categories %}
+											<li class="nav-item"><a class="nav-link" href="{% url 'catalog:category' c.slug %}">{{ c.name }}</a></li>
+											{% endfor %}
+										</ul>
+									</li>
+									{% if nav_collections %}
+									<li class="nav-item submenu"><a class="nav-link" href="#">Collections</a>
+										<ul>
+											{% for c in nav_collections %}
+											<li class="nav-item"><a class="nav-link" href="{% url 'catalog:collection' c.slug %}">{{ c.name }}</a></li>
+											{% endfor %}
+										</ul>
+									</li>
+									{% endif %}
+									{% if has_blog %}<li class="nav-item"><a class="nav-link" href="{% url 'content:blog' %}">Blog</a></li>{% endif %}
+									<li class="nav-item submenu"><a class="nav-link" href="#">More</a>
+										<ul>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:about' %}">About Us</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:anti_tarnish' %}">Anti-Tarnish Explained</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:size_guide' %}">Size Guide</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:gift_guide' %}">Gift Guide</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:offers' %}">Offers &amp; Coupons</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:care' %}">Jewellery Care</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:how_to_order' %}">How To Order</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'content:delivery' %}">Shipping &amp; Returns</a></li>
+											<li class="nav-item"><a class="nav-link" href="{% url 'orders:track' %}">Track Order</a></li>
+										</ul>
+									</li>
+									{% if has_sale %}<li class="nav-item"><a class="nav-link nav-sale" href="{% url 'catalog:list' %}?sale=1">Sale</a></li>{% endif %}
+									<li class="nav-item"><a class="nav-link" href="{% url 'content:contact' %}">Contact Us</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="navbar-toggle"></div>
+
+						<div class="header-action-details">
+							<ul>
+								<li>
+									<button type="button" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search">
+										<img src="{% static 'images/icon-search-primary.svg' %}" alt="Search">
+									</button>
+									<div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-hidden="true">
+										<div class="modal-dialog modal-dialog-centered">
+											<div class="modal-content">
+												<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+													<i class="fa-solid fa-xmark"></i>
+												</button>
+												<form action="{% url 'catalog:list' %}" method="get" class="modal-search-form" role="search">
+													<input type="search" name="q" id="searchInput" class="form-control" placeholder="Search earrings, necklaces, rings, bracelets..." autocomplete="off" aria-label="Search jewellery" data-suggest-url="{% url 'catalog:search_suggest' %}">
+													<button type="submit" class="modal-search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+												</form>
+												<div class="search-panel">
+													<div class="search-popular" id="searchPopular">
+														<span class="search-label">Popular searches</span>
+														<a href="{% url 'catalog:list' %}?q=necklace">Neck chains</a>
+														<a href="{% url 'catalog:list' %}?q=earrings">Earrings</a>
+														<a href="{% url 'catalog:list' %}?q=hoop">Hoops</a>
+														<a href="{% url 'catalog:list' %}?q=ring">Rings</a>
+														<a href="{% url 'catalog:list' %}?q=bracelet">Bracelets</a>
+														<a href="{% url 'catalog:list' %}?q=pearl">Pearl</a>
+														<a href="{% url 'catalog:list' %}?q=set">Gift sets</a>
+														<a href="{% url 'catalog:list' %}?max_price=499">Under &#8377;499</a>
+													</div>
+													<div class="search-results" id="searchResults" hidden></div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</li>
+								{% if user.is_authenticated %}
+								<li class="header-user">
+									<button type="button" class="user-toggle" aria-haspopup="true" aria-expanded="false">
+										<span class="user-avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+										<span class="user-name">Hi, {{ user.first_name|default:user.username|truncatechars:12 }}</span>
+										<i class="fa-solid fa-chevron-down user-caret"></i>
+									</button>
+									<div class="user-menu" role="menu">
+										<div class="user-menu-head"><b>{{ user.get_full_name|default:user.username }}</b><small>{{ user.email }}</small></div>
+										<a class="um-item" href="{% url 'accounts:dashboard' %}"><i class="fa-solid fa-gauge"></i> My Account</a>
+										<a class="um-item" href="{% url 'accounts:orders' %}"><i class="fa-solid fa-bag-shopping"></i> My Orders</a>
+										<a class="um-item" href="{% url 'accounts:wishlist' %}"><i class="fa-regular fa-heart"></i> Wishlist</a>
+										<a class="um-item" href="{% url 'accounts:claims' %}"><i class="fa-solid fa-box-open"></i> Damage Claims</a>
+										<a class="um-item" href="{% url 'accounts:details' %}"><i class="fa-regular fa-user"></i> Account Details</a>
+										{% if user.is_staff %}<a class="um-item" href="/admin/"><i class="fa-solid fa-gear"></i> Admin Panel</a>{% endif %}
+										<form class="um-logout" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="um-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button></form>
+									</div>
+								</li>
+								{% else %}
+								<li class="header-login"><a href="{% url 'accounts:login' %}" class="js-open-auth" data-tab="login" aria-label="Login"><i class="fa-regular fa-user"></i><span>Login</span></a></li>
+								{% endif %}
+								<li class="header-count-item"><a href="{% url 'accounts:wishlist' %}" aria-label="Wishlist"><img src="{% static 'images/icon-wishlist-primary.svg' %}" alt="Wishlist"><span class="header-count" id="wishCount"{% if not wishlist_count %} style="display:none"{% endif %}>{{ wishlist_count }}</span></a></li>
+								<li class="header-count-item"><a href="{% url 'orders:cart' %}" aria-label="Cart"><img src="{% static 'images/icon-cart-primary.svg' %}" alt="Cart"><span class="header-count" id="cartCount"{% if not cart_count %} style="display:none"{% endif %}>{{ cart_count }}</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</nav>
+			<div class="responsive-menu"></div>
+		</div>
+	</header>
+
+	{% if not user.is_authenticated %}
+	<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered auth-dialog">
+			<div class="modal-content auth-modal">
+				<button type="button" class="auth-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+				<div class="auth-brand">
+					<img src="{% static 'images/logo-sugana.png' %}" alt="{{ site.store_name }}">
+					<h3 id="authModalTitle">Welcome to {{ site.store_name }}</h3>
+					<p id="authMsg">Log in to track orders, save your wishlist and check out faster.</p>
+				</div>
+				<div class="auth-tabs" role="tablist">
+					<button type="button" class="auth-tab active" data-tab="login">Login</button>
+					<button type="button" class="auth-tab" data-tab="register">Create Account</button>
+				</div>
+				<div class="auth-error" id="authError" role="alert" hidden></div>
+				<div class="auth-ok" id="authOk" role="status" hidden></div>
+
+				<form class="auth-pane js-auth-form" data-pane="login" method="post" action="{% url 'accounts:login' %}">
+					{% csrf_token %}
+					<input type="hidden" name="next" value="">
+					<label>Email address</label>
+					<input type="email" name="username" placeholder="you@example.com" autocomplete="email" required>
+					<label>Password</label>
+					<input type="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+					<div class="auth-row">
+						<label class="auth-check"><input type="checkbox" name="remember" value="1" checked> Remember me</label>
+						<a href="#" data-switch="forgot">Forgot password?</a>
+					</div>
+					<button type="submit" class="btn-solid auth-submit">Login</button>
+					<p class="auth-switch">New here? <a href="#" data-switch="register">Create an account</a></p>
+				</form>
+
+				<form class="auth-pane js-auth-form" data-pane="register" method="post" action="{% url 'accounts:register' %}" hidden>
+					{% csrf_token %}
+					<input type="hidden" name="next" value="">
+					<label>Full name</label>
+					<input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+					<label>Email address</label>
+					<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+					<label>Password <small>(min 8 characters)</small></label>
+					<input type="password" name="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required>
+					<p class="auth-note">By creating an account you agree to our <a href="{% url 'content:terms' %}">Terms</a> and <a href="{% url 'content:privacy' %}">Privacy Policy</a>.</p>
+					<button type="submit" class="btn-solid auth-submit">Create Account</button>
+					<p class="auth-switch">Already registered? <a href="#" data-switch="login">Login</a></p>
+				</form>
+
+				<form class="auth-pane js-auth-form" data-pane="forgot" method="post" action="{% url 'accounts:password_forgot' %}" hidden>
+					{% csrf_token %}
+					<p class="auth-note" style="margin-top:0">Enter the email address of your account and we will send you a link to choose a new password.</p>
+					<label>Email address</label>
+					<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+					<button type="submit" class="btn-solid auth-submit">Send reset link</button>
+					<p class="auth-switch">Remembered it? <a href="#" data-switch="login">Back to login</a></p>
+				</form>
+
+				<form class="auth-pane js-auth-form" data-pane="reset" method="post" action="{% url 'accounts:password_reset_apply' %}" hidden>
+					{% csrf_token %}
+					<input type="hidden" name="uid" value="">
+					<input type="hidden" name="token" value="">
+					<label>New password <small>(min 8 characters)</small></label>
+					<input type="password" name="password" placeholder="Choose a new password" minlength="8" autocomplete="new-password" required>
+					<label>Confirm new password</label>
+					<input type="password" name="password2" placeholder="Type it once more" minlength="8" autocomplete="new-password" required>
+					<button type="submit" class="btn-solid auth-submit">Save new password</button>
+					<p class="auth-switch"><a href="#" data-switch="login">Back to login</a></p>
+				</form>
+			</div>
+		</div>
+	</div>
+	{% endif %}
+
+	<div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false">
+		{% for m in messages %}
+		<div class="toast-item toast-{{ m.tags|default:'info' }}" role="status">
+			<span class="toast-icon"><i class="fa-solid {% if m.tags == 'error' %}fa-circle-exclamation{% elif m.tags == 'warning' %}fa-triangle-exclamation{% elif m.tags == 'info' %}fa-circle-info{% else %}fa-circle-check{% endif %}"></i></span>
+			<span class="toast-text">{{ m }}</span>
+			<button type="button" class="toast-close" aria-label="Dismiss">&times;</button>
+			<span class="toast-bar"></span>
+		</div>
+		{% endfor %}
+	</div>
+
+	{% block content %}{% endblock %}
+
+	<footer class="site-footer">
+		<div class="footer-follow">
+			<div class="container">
+				<div class="footer-follow-inner">
+					<div class="footer-follow-text">
+						<h3>Follow {{ site.store_name }}</h3>
+						<p>Style inspiration, new arrivals and offers - join us on social media.</p>
+					</div>
+					<div class="footer-follow-icons">
+						{% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+						{% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>{% endif %}
+						{% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+						{% if site.pinterest %}<a href="{{ site.pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>{% endif %}
+						{% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>{% endif %}
+						<a href="tel:{{ site.phone }}" aria-label="Call us" title="Call us"><i class="fa-solid fa-phone"></i></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-col footer-brand">
+					<a href="{% url 'home' %}" aria-label="{{ site.store_name }}"><img src="{% static 'images/logo-sugana.png' %}" alt="{{ site.store_name }}" class="footer-logo-img"></a>
+					<p>{{ site.store_name }} is a contemporary jewellery brand specialising in Anti-Tarnish and Demi-Fine Jewellery - elegant, trendy and timeless designs for every style and occasion.</p>
+					
+				</div>
+
+				<div class="footer-col">
+					<h4>Shop</h4>
+					<ul>
+						<li><a href="{% url 'catalog:list' %}">All Jewellery</a></li>
+						{% for c in nav_categories %}<li><a href="{% url 'catalog:category' c.slug %}">{{ c.name }}</a></li>{% endfor %}
+						<li><a href="{% url 'catalog:list' %}?tag=new">New Arrivals</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-col">
+					<h4>Customer Care</h4>
+					<ul>
+						<li><a href="{% url 'orders:track' %}">Track Your Order</a></li>
+						<li><a href="{% url 'accounts:dashboard' %}">My Account</a></li>
+						<li><a href="{% url 'content:how_to_order' %}">How To Order</a></li>
+						<li><a href="{% url 'content:care' %}">Jewellery Care</a></li>
+						<li><a href="{% url 'content:delivery' %}">Shipping Policy</a></li>
+						<li><a href="{% url 'content:returns' %}">Return &amp; Refund Policy</a></li>
+						<li><a href="{% url 'content:privacy' %}">Privacy Policy</a></li>
+						<li><a href="{% url 'content:terms' %}">Terms &amp; Conditions</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-col footer-contact">
+					<h4>Contact Us</h4>
+					<ul>
+						<li><i class="fa-solid fa-location-dot"></i><span>{{ site.address }}</span></li>
+						<li><i class="fa-solid fa-phone"></i><a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>
+						{% if site.whatsapp %}<li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>{% endif %}
+						{% if site.instagram %}<li><i class="fa-brands fa-instagram"></i><a href="{{ site.instagram }}" target="_blank" rel="noopener">Follow us on Instagram</a></li>{% endif %}
+						{% if site.email != "hello@example.com" %}<li><i class="fa-solid fa-envelope"></i><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+						{% if site.support_email %}<li><i class="fa-solid fa-headset"></i><a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></li>{% endif %}
+					</ul>
+				</div>
+			</div>
+
+			<div class="footer-trust">
+				<span><i class="fa-solid fa-truck-fast"></i> Pan-India Shipping</span>
+				<span><i class="fa-solid fa-lock"></i> Secure UPI Payment</span>
+				<span><i class="fa-solid fa-gift"></i> Carefully Packed Orders</span>
+				<span><i class="fa-solid fa-gem"></i> Anti-Tarnish &amp; Demi-Fine</span>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="container footer-bottom-inner">
+				<p>&copy; {% now "Y" %} {{ site.store_name }}. All rights reserved.</p>
+				<p class="footer-credit">Design &amp; Developed by <a href="https://thewebfix.in" target="_blank" rel="noopener">The Webfix</a></p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- App-style bottom navigation (phones and tablets) -->
+	<nav class="bottom-nav" aria-label="Quick navigation">
+		<a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}"><i class="fa-solid fa-house"></i><span>Home</span></a>
+		<a href="{% url 'catalog:list' %}" class="{% if request.path|slice:':6' == '/shop/' %}active{% endif %}"><i class="fa-solid fa-gem"></i><span>Shop</span></a>
+		<button type="button" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+		<a href="{% url 'orders:cart' %}" class="{% if request.path|slice:':5' == '/cart' %}active{% endif %}"><i class="fa-solid fa-bag-shopping"></i><span>Cart</span><b class="bn-badge js-cart-count"{% if not cart_count %} style="display:none"{% endif %}>{{ cart_count }}</b></a>
+		{% if user.is_authenticated %}
+		<a href="{% url 'accounts:dashboard' %}" class="{% if request.path|slice:':8' == '/account' %}active{% endif %}"><i class="fa-solid fa-user"></i><span>Account</span></a>
+		{% else %}
+		<button type="button" class="js-open-auth" data-tab="login"><i class="fa-regular fa-user"></i><span>Login</span></button>
+		{% endif %}
+	</nav>
+
+	<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+	{% if site.whatsapp %}
+	<a class="whatsapp-float" href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20need%20help%20with%20jewellery" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+	{% endif %}
+
+	<script src="{% static 'js/jquery.min.js' %}"></script>
+	<script src="{% static 'js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'js/validator.min.js' %}"></script>
+	<script src="{% static 'js/jquery.slicknav.js' %}"></script>
+	<script src="{% static 'js/swiper-bundle.min.js' %}"></script>
+	<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+	<script src="{% static 'js/counter.min.js' %}"></script>
+	<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+	<script src="{% static 'js/lenis.min.js' %}"></script>
+	<script src="{% static 'js/parallaxie.js' %}"></script>
+	<script src="{% static 'js/gsap.min.js' %}"></script>
+	<script src="{% static 'js/magiccursor.js' %}"></script>
+	<script src="{% static 'js/SplitText.min.js' %}"></script>
+	<script src="{% static 'js/ScrollTrigger.min.js' %}"></script>
+	<script src="{% static 'js/jquery.mb.YTPlayer.min.js' %}"></script>
+	<script src="{% static 'js/wow.min.js' %}"></script>
+	<script src="{% static 'js/function.js' %}"></script>
+	<script src="{% static 'js/store.js' %}?v={{ asset_v }}"></script>
+	{% block extra_js %}{% endblock %}
+</body>
+</html>

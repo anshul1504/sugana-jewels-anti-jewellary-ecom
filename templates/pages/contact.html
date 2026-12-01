@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact Us - {{ site.store_name }}{% endblock %}
+{% block meta_description %}Contact {{ site.store_name }} - call {{ site.phone }}, chat on WhatsApp or send us a message for product, order and delivery help.{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Contact Us" %}
+
+<section class="pro-section contact-intro">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:36px">
+			<span class="hero-eyebrow">We are here to help</span>
+			<h2 class="pro-title">Talk To Us Your Way</h2>
+			<p class="pro-lead center">Questions about a design, your order or a gift? Pick whatever is easiest - we reply as soon as we can.</p>
+		</div>
+		<div class="contact-cards">
+			<a class="contact-card" href="tel:{{ site.phone }}">
+				<span class="cc-icon"><i class="fa-solid fa-phone"></i></span>
+				<h3>Call us</h3><p>{{ site.phone }}</p><span class="cc-action">Call now &rarr;</span>
+			</a>
+			{% if site.whatsapp %}
+			<a class="contact-card" href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20need%20help%20with%20jewellery" target="_blank" rel="noopener">
+				<span class="cc-icon wa"><i class="fa-brands fa-whatsapp"></i></span>
+				<h3>WhatsApp</h3><p>Chat with us for quick help</p><span class="cc-action">Start chat &rarr;</span>
+			</a>
+			{% endif %}
+			{% if site.instagram %}
+			<a class="contact-card" href="{{ site.instagram }}" target="_blank" rel="noopener">
+				<span class="cc-icon ig"><i class="fa-brands fa-instagram"></i></span>
+				<h3>Instagram</h3><p>See new designs, send us a DM</p><span class="cc-action">Follow us &rarr;</span>
+			</a>
+			{% endif %}
+			{% if site.email != "hello@example.com" %}
+			<a class="contact-card" href="mailto:{{ site.email }}">
+				<span class="cc-icon"><i class="fa-solid fa-envelope"></i></span>
+				<h3>Email us</h3><p>{{ site.email }}<br><small>Enquiries &amp; bulk orders</small></p><span class="cc-action">Write to us &rarr;</span>
+			</a>
+			{% endif %}
+			{% if site.support_email %}
+			<a class="contact-card" href="mailto:{{ site.support_email }}">
+				<span class="cc-icon"><i class="fa-solid fa-headset"></i></span>
+				<h3>Order help</h3><p>{{ site.support_email }}<br><small>Orders, delivery &amp; returns</small></p><span class="cc-action">Get support &rarr;</span>
+			</a>
+			{% endif %}
+			<a class="contact-card" href="https://www.google.com/maps/search/?api=1&query={{ site.address|urlencode }}" target="_blank" rel="noopener">
+				<span class="cc-icon"><i class="fa-solid fa-location-dot"></i></span>
+				<h3>Visit us</h3><p>{{ site.address }}</p><span class="cc-action">Get directions &rarr;</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="row g-4">
+			<div class="col-lg-7">
+				<div class="contact-form-box">
+					<h3>Send us a message</h3>
+					{% if sent %}<div class="contact-sent"><i class="fa-solid fa-circle-check"></i> <div><b>Message sent!</b><br>Thank you - we have emailed you a confirmation and will reply shortly.</div></div>{% endif %}
+					{% if errors.general %}<div class="store-message store-message-error"><span>{{ errors.general }}</span></div>{% endif %}
+					<form method="post" action="{% url 'content:contact' %}" novalidate>
+						{% csrf_token %}
+						<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+						<div class="row">
+							<div class="col-md-6 cf-group"><label for="cf-name">Your name *</label><input id="cf-name" type="text" name="name" value="{{ form.name }}" class="{% if errors.name %}is-invalid{% endif %}" autocomplete="name" required>{% if errors.name %}<span class="field-error">{{ errors.name }}</span>{% endif %}</div>
+							<div class="col-md-6 cf-group"><label for="cf-email">Email *</label><input id="cf-email" type="email" name="email" value="{{ form.email }}" class="{% if errors.email %}is-invalid{% endif %}" autocomplete="email" required>{% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}</div>
+							<div class="col-md-6 cf-group"><label for="cf-phone">Mobile number <small>(optional)</small></label><input id="cf-phone" type="tel" name="phone" value="{{ form.phone }}" inputmode="numeric" autocomplete="tel" class="{% if errors.phone %}is-invalid{% endif %}">{% if errors.phone %}<span class="field-error">{{ errors.phone }}</span>{% endif %}</div>
+							<div class="col-md-6 cf-group"><label for="cf-topic">What is it about? *</label>
+								<select id="cf-topic" name="topic">{% for value, label in topics %}<option value="{{ value }}" {% if form.topic == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+							<div class="col-12 cf-group"><label for="cf-order">Order number <small>(if it is about an order, e.g. JW2611301234)</small></label><input id="cf-order" type="text" name="order_number" value="{{ form.order_number }}" maxlength="20"></div>
+							<div class="col-12 cf-group cf-grow"><label for="cf-msg">Your message *</label><textarea id="cf-msg" name="message" rows="5" class="{% if errors.message %}is-invalid{% endif %}" placeholder="Tell us how we can help..." required>{{ form.message }}</textarea>{% if errors.message %}<span class="field-error">{{ errors.message }}</span>{% endif %}</div>
+							<div class="col-12"><button type="submit" class="btn-solid" style="cursor:pointer">Send Message</button>
+								<span class="cf-note">By sending this you agree to our <a href="{% url 'content:privacy' %}">Privacy Policy</a>.</span></div>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="col-lg-5">
+				<div class="map-box">
+					<iframe title="{{ site.store_name }} location" src="https://www.google.com/maps?q={{ site.address|urlencode }}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+				</div>
+				<div class="contact-side">
+					<h4>Store details</h4>
+					<p><i class="fa-solid fa-location-dot"></i> {{ site.address }}</p>
+					<p><i class="fa-solid fa-phone"></i> <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>
+					<p class="product-spec-note">Placing an order? Keep your order number handy. For damaged products please share your unboxing video within 24 hours of delivery.</p>
+				</div>
+				<div class="contact-side">
+					<h4>Quick help</h4>
+					<ul class="quick-links">
+						<li><a href="{% url 'orders:track' %}"><i class="fa-solid fa-truck-fast"></i> Track your order</a></li>
+						<li><a href="{% url 'content:how_to_order' %}"><i class="fa-solid fa-bag-shopping"></i> How to order</a></li>
+						<li><a href="{% url 'content:returns' %}"><i class="fa-solid fa-rotate-left"></i> Return &amp; refund policy</a></li>
+						<li><a href="{% url 'content:care' %}"><i class="fa-solid fa-gem"></i> Jewellery care guide</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% if faq_preview %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:30px"><span class="hero-eyebrow">Before you write</span><h2 class="pro-title">Quick Answers</h2></div>
+		<div class="faq-preview">
+			{% for f in faq_preview %}<details class="faq-item"><summary>{{ f.question }}</summary><div>{{ f.answer|linebreaks }}</div></details>{% endfor %}
+		</div>
+		<p class="center-link"><a href="{% url 'content:faqs' %}">See all FAQs &rarr;</a></p>
+	</div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block title %}Order Placed - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with heading="Order Received" %}
+<div class="page-cart">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-xl-8">
+				<div class="account-box text-center">
+					<h2>Thank you, {{ order.full_name }}!</h2>
+					<p>Your order <strong>{{ order.number }}</strong> has been placed. A confirmation has been sent to {{ order.email }}.</p>
+				</div>
+
+				<div class="account-box">
+					<h3>Order summary</h3>
+					{% for i in order.items.all %}
+					<div class="row-line" style="display:flex;justify-content:space-between;padding:6px 0">
+						<span>{{ i.name }} &times; {{ i.quantity }}{% if i.finish %} <small>({{ i.finish }}{% if i.size %}, {{ i.size }}{% endif %})</small>{% endif %}</span>
+						<span>{{ i.line_total|inr }}</span>
+					</div>
+					{% endfor %}
+					<hr>
+					<div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>{{ order.subtotal|inr }}</span></div>
+					{% if order.discount %}<div style="display:flex;justify-content:space-between"><span>Discount</span><span>- {{ order.discount|inr }}</span></div>{% endif %}
+					<div style="display:flex;justify-content:space-between"><span>Shipping &amp; fees</span><span>{% if order.shipping %}{{ order.shipping|inr }}{% else %}Free{% endif %}</span></div>
+					<div style="display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin-top:8px"><span>Total</span><span>{{ order.total|inr }}</span></div>
+				</div>
+
+				<div class="account-box">
+					<h3>Delivering to</h3>
+					<p>{{ order.full_name }}<br>{% for l in order.address_lines %}{{ l }}<br>{% endfor %}Phone: {{ order.phone }}</p>
+					{% if order.is_gift %}<p class="gift-note"><i class="fa-solid fa-gift"></i> <b>Gift order</b> - packed as a gift without a price slip.{% if order.gift_message %}<br>Card: &ldquo;{{ order.gift_message }}&rdquo;{% if order.gift_from %} - {{ order.gift_from }}{% endif %}{% endif %}</p>{% endif %}
+					<p><strong>Payment:</strong> {{ order.get_payment_method_display }} -
+						{% if order.is_paid %}<span class="status-pill status-delivered">Paid</span>{% else %}<span class="status-pill status-pending">Pending</span>{% endif %}</p>
+					{% if order.is_paid %}
+					<p>Payment received{% if order.payment_reference %} (ref. {{ order.payment_reference }}){% endif %}. We are getting your order ready!</p>
+					{% elif order.payment_method == 'razorpay' and order.status != 'cancelled' %}
+					<p>Your payment is not completed yet. Please complete it to confirm the order.</p>
+					<div class="pay-actions"><a class="btn-solid" href="{% url 'orders:pay' order.number %}">Pay {{ order.total|inr }} Now</a></div>
+					{% elif order.payment_method == 'razorpay' %}
+					<p>This order was cancelled because the payment was not completed.</p>
+					{% else %}
+					{% load l10n %}
+					<p>Please pay <strong>{{ order.total|inr }}</strong>{% if cfg.upi_id %} to UPI ID <strong>{{ cfg.upi_id }}</strong>{% endif %} and share the payment screenshot with order number {{ order.number }} on {% if cfg.whatsapp %}<a href="https://wa.me/{{ cfg.whatsapp }}">WhatsApp</a>{% else %}{{ cfg.phone }}{% endif %}. Your order is processed and dispatched after successful payment.</p>
+					<div class="pay-actions">
+						{% if cfg.upi_id %}<a class="btn-solid" href="upi://pay?pa={{ cfg.upi_id }}&pn={{ cfg.store_name|urlencode }}&am={{ order.total|unlocalize }}&cu=INR&tn={{ order.number }}">Pay {{ order.total|inr }} with UPI app</a>{% endif %}
+						{% if cfg.whatsapp %}<a class="btn-outline-brand" target="_blank" rel="noopener" href="https://wa.me/{{ cfg.whatsapp }}?text=Hi%2C%20I%20have%20placed%20order%20{{ order.number }}%20for%20{{ order.total|unlocalize }}.%20Sharing%20my%20payment%20screenshot.">Send payment screenshot on WhatsApp</a>{% endif %}
+					</div>
+					{% endif %}
+				</div>
+
+				<div class="text-center">
+					<a href="{% url 'catalog:list' %}" class="btn-default">Continue Shopping</a>
+					{% if user.is_authenticated %}<a href="{% url 'accounts:order_detail' order.number %}" class="btn-default btn-highlighted">View Order</a>{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

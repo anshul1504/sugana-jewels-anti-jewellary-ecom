@@ -1,0 +1,5 @@
+# /etc/cron.d/sugana
+# cancel online payments that were abandoned and put the stock back (every 10 minutes)
+*/10 * * * * sugana cd /srv/sugana && venv/bin/python manage.py expire_unpaid_orders --minutes 45 >> /srv/sugana/cron.log 2>&1
+# database + photo backup every night at 3:15
+15 3 * * * root bash /srv/sugana/deploy/backup.sh >> /var/log/sugana-backup.log 2>&1

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Report damage - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Report Damaged Item" parent_label="Order" parent_url="/account/orders/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		<div class="account-box">
+			<p><b>Order {{ order.number }}</b> - delivered {{ order.delivered_at|date:"d M, h:i A" }}. You can report damage until <b>{{ order.claim_deadline|date:"d M, h:i A" }}</b>.</p>
+			<p class="product-spec-note">Please upload the unboxing video (or a clear photo) showing the damage. Refunds are processed only for verified damaged products.</p>
+		</div>
+		<form method="post" enctype="multipart/form-data" class="account-box">
+			{% csrf_token %}
+			<div class="form-group mb-3"><label>Which item(s) arrived damaged? *</label>
+				<input type="text" name="items" class="form-control{% if errors.items %} is-invalid{% endif %}" value="{{ form.items }}" placeholder="e.g. {% with i=order.items.first %}{{ i.name }}{% endwith %}">
+				{% if errors.items %}<span class="field-error">{{ errors.items }}</span>{% endif %}</div>
+			<div class="form-group mb-3"><label>What is damaged? *</label>
+				<textarea name="description" rows="4" class="form-control{% if errors.description %} is-invalid{% endif %}" placeholder="Describe the damage">{{ form.description }}</textarea>
+				{% if errors.description %}<span class="field-error">{{ errors.description }}</span>{% endif %}</div>
+			<div class="form-group mb-3"><label>Unboxing video or photo * <small>(mp4 / mov / jpg / png, up to 60 MB)</small></label>
+				<input type="file" name="evidence" class="form-control{% if errors.evidence %} is-invalid{% endif %}" accept="video/*,image/*">
+				{% if errors.evidence %}<span class="field-error">{{ errors.evidence }}</span>{% endif %}</div>
+			<div class="form-group mb-3"><label>Extra photo <small>(optional)</small></label>
+				<input type="file" name="extra_photo" class="form-control" accept="image/*">
+				{% if errors.extra_photo %}<span class="field-error">{{ errors.extra_photo }}</span>{% endif %}</div>
+			<button type="submit" class="btn-solid" style="cursor:pointer">Submit Claim</button>
+			<a href="{% url 'accounts:order_detail' order.number %}" class="btn-outline-brand">Cancel</a>
+		</form>
+	</div>
+</div></div></div>
+{% endblock %}

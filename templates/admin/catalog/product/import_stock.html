@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:catalog_product_changelist' %}">Products</a> &rsaquo; Import stock</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p>Upload a CSV to <b>set</b> stock for the website and/or the physical store. Columns:
+     <code>sku,size,online_qty,offline_qty</code>. Leave <code>size</code> empty for products without sizes (rings have sizes like 16, 17, 18).
+     Leave a quantity cell empty to keep it unchanged. Every difference is written to the stock history.</p>
+  <p>Tip: select all products in the list, choose <i>Export stock to CSV</i>, fill in the <code>offline_qty</code> column in Excel and upload it here.</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <input type="file" name="file" accept=".csv" required>
+    <input type="submit" value="Import" class="default">
+  </form>
+  {% if report %}
+    <h3>Done: {{ report.ok }} row(s) imported{% if report.errors %}, {{ report.errors|length }} problem(s){% endif %}</h3>
+    {% if report.errors %}<ul>{% for e in report.errors %}<li style="color:#a11">{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

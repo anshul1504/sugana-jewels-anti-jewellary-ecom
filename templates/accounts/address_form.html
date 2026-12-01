@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Address - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Address" parent_label="My Addresses" parent_url="/account/addresses/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-4">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-8">
+		<form method="post" class="account-box">
+			{% csrf_token %}
+			<div class="row">
+				{% with d=form_data o=obj %}
+				<div class="form-group col-md-6 mb-3"><label>Full name *</label><input class="form-control{% if errors.full_name %} is-invalid{% endif %}" name="full_name" value="{% if d %}{{ d.full_name }}{% else %}{{ o.full_name|default:user.get_full_name }}{% endif %}" required>{% if errors.full_name %}<span class="field-error">{{ errors.full_name }}</span>{% endif %}</div>
+				<div class="form-group col-md-6 mb-3"><label>Phone *</label><input class="form-control{% if errors.phone %} is-invalid{% endif %}" name="phone" value="{% if d %}{{ d.phone }}{% else %}{{ o.phone }}{% endif %}" required>{% if errors.phone %}<span class="field-error">{{ errors.phone }}</span>{% endif %}</div>
+				<div class="form-group col-12 mb-3"><label>Address line 1 *</label><input class="form-control{% if errors.line1 %} is-invalid{% endif %}" name="line1" value="{% if d %}{{ d.line1 }}{% else %}{{ o.line1 }}{% endif %}" required>{% if errors.line1 %}<span class="field-error">{{ errors.line1 }}</span>{% endif %}</div>
+				<div class="form-group col-12 mb-3"><label>Address line 2</label><input class="form-control" name="line2" value="{% if d %}{{ d.line2 }}{% else %}{{ o.line2 }}{% endif %}"></div>
+				<div class="form-group col-md-4 mb-3"><label>City *</label><input class="form-control{% if errors.city %} is-invalid{% endif %}" name="city" value="{% if d %}{{ d.city }}{% else %}{{ o.city }}{% endif %}" required></div>
+				<div class="form-group col-md-4 mb-3"><label>State *</label>
+					<select class="form-control form-select" name="state" required>
+						<option value="">Select state</option>
+						{% for s in states %}<option value="{{ s }}" {% if d and d.state == s or not d and o.state == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+					</select></div>
+				<div class="form-group col-md-4 mb-3"><label>Pincode *</label><input class="form-control{% if errors.pincode %} is-invalid{% endif %}" name="pincode" value="{% if d %}{{ d.pincode }}{% else %}{{ o.pincode }}{% endif %}" required>{% if errors.pincode %}<span class="field-error">{{ errors.pincode }}</span>{% endif %}</div>
+				<div class="form-group col-12 mb-3 checkout-form-checkbox"><input type="checkbox" id="is_default" name="is_default" {% if d.is_default or o.is_default %}checked{% endif %}><label for="is_default">Make this my default address</label></div>
+				{% endwith %}
+			</div>
+			<button type="submit" class="btn-default">Save Address</button>
+		</form>
+	</div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Returns & Claims - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Damage Claims" parent_label="My Account" parent_url="/account/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		<div class="account-box">
+			<p>Returns and refunds are accepted only for damaged products. Report the damage within <b>24 hours of delivery</b> with an unboxing video, from the order's detail page.</p>
+		</div>
+		{% for c in claims %}
+		<div class="order-card">
+			<div class="order-card-head">
+				<div><b>Claim #{{ c.pk }}</b><small>Order {{ c.order.number }} &middot; {{ c.created_at|date:"d M Y" }}</small></div>
+				<div class="oc-right"><span class="status-pill status-{{ c.status }}">{{ c.get_status_display }}</span></div>
+			</div>
+			<p>{{ c.items }}</p>
+			<div class="order-card-actions"><a class="btn-outline-brand btn-sm" href="{% url 'accounts:claim_detail' c.pk %}">View</a></div>
+		</div>
+		{% empty %}
+		<div class="account-box text-center"><p>You have not raised any damage claims.</p><a href="{% url 'accounts:orders' %}" class="btn-solid">Go to my orders</a></div>
+		{% endfor %}
+	</div>
+</div></div></div>
+{% endblock %}

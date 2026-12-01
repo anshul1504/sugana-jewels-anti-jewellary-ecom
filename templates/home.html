@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+{% load static shop_extras store_extras %}
+{% block title %}{% if site.seo_title %}{{ site.seo_title }}{% else %}{{ site.store_name }} | Anti-Tarnish &amp; Demi-Fine Jewellery Online in India{% endif %}{% endblock %}
+{% block meta_description %}{% if site.seo_description %}{{ site.seo_description }}{% else %}Shop anti-tarnish and demi-fine neck chains, earrings, rings and bracelets at {{ site.store_name }}. Elegant everyday jewellery with Pan-India shipping.{% endif %}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":{{ site.store_name|jsonstr }},"url":"{{ request.scheme }}://{{ request.get_host }}/","logo":"{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-sugana.png' %}","image":"{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-sugana.png' %}","description":{{ site.tagline|jsonstr }},"telephone":{{ site.phone|jsonstr }},"email":{{ site.email|jsonstr }},"address":{"@type":"PostalAddress","streetAddress":{{ site.address|jsonstr }},"addressLocality":"Indore","addressRegion":"Madhya Pradesh","addressCountry":"IN"},"areaServed":"IN","priceRange":"INR"{% if site.instagram %},"sameAs":["{{ site.instagram }}"{% if site.facebook %},"{{ site.facebook }}"{% endif %}]{% endif %}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.store_name|jsonstr }},"url":"{{ request.scheme }}://{{ request.get_host }}/","potentialAction":{"@type":"SearchAction","target":"{{ request.scheme }}://{{ request.get_host }}/shop/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero carousel -->
+<section class="hero-slider hero-photo">
+	<div class="swiper hero-swiper">
+		<div class="swiper-wrapper">
+			{% for sl in hero_banners %}
+			<div class="swiper-slide">
+				<a href="{{ sl.url }}" class="hero-photo-link" aria-label="{{ sl.label }}" tabindex="-1">
+					<picture>
+						<source media="(max-width: 767px)" srcset="{% static sl.mobile %}">
+						<img src="{% static sl.desktop %}" alt="{{ sl.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+					</picture>
+				</a>
+				<div class="hero-shade"></div>
+				<div class="hero-photo-copy"><div class="container">
+					<div class="hero-copy-inner">
+						<span class="hero-eyebrow">{{ sl.eyebrow }}</span>
+						{% if forloop.first %}<h1 class="hero-title">{{ sl.title }}</h1>{% else %}<h2 class="hero-title">{{ sl.title }}</h2>{% endif %}
+						<p class="hero-text">{{ sl.text }}</p>
+						<div class="hero-actions"><a href="{{ sl.url }}" class="btn-solid">{{ sl.label }} <i class="fa-solid fa-arrow-right"></i></a></div>
+					</div>
+				</div></div>
+			</div>
+			{% endfor %}
+		</div>
+		<div class="hero-pagination swiper-pagination"></div>
+		<button type="button" class="hero-arrow hero-prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+		<button type="button" class="hero-arrow hero-next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+	</div>
+</section>
+
+
+<!-- Brand ticker -->
+<div class="brand-ticker" aria-hidden="true">
+	<div class="ticker-track">
+		{% for i in "12" %}<span>Anti-Tarnish</span><i>&#10022;</i><span>Demi-Fine Jewellery</span><i>&#10022;</i><span>Pan-India Shipping</span><i>&#10022;</i><span>Gift Ready Packing</span><i>&#10022;</i><span>Secure Online Payment</span><i>&#10022;</i>{% endfor %}
+	</div>
+</div>
+
+<!-- Benefits -->
+<div class="key-benefit-box">
+	<div class="container">
+		<div class="row"><div class="col-xl-12">
+			<div class="key-benefit-item-list">
+				<div class="key-benefit-item wow fadeInUp">
+					<div class="icon-box"><img src="{% static 'images/icon-key-benefit-item-1.svg' %}" alt=""></div>
+					<div class="key-benefit-item-content"><h3>Pan-India Shipping</h3><p>Tracking shared on dispatch</p></div>
+				</div>
+				<div class="key-benefit-item wow fadeInUp" data-wow-delay="0.2s">
+					<div class="icon-box"><img src="{% static 'images/icon-key-benefit-item-2.svg' %}" alt=""></div>
+					<div class="key-benefit-item-content"><h3>Carefully Packed</h3><p>Every order, with care</p></div>
+				</div>
+				<div class="key-benefit-item wow fadeInUp" data-wow-delay="0.4s">
+					<div class="icon-box"><img src="{% static 'images/icon-key-benefit-item-3.svg' %}" alt=""></div>
+					<div class="key-benefit-item-content"><h3>Free Shipping</h3><p>On orders above {{ site.free_shipping_above|inr }}</p></div>
+				</div>
+				<div class="key-benefit-item wow fadeInUp" data-wow-delay="0.6s">
+					<div class="icon-box"><img src="{% static 'images/icon-key-benefit-item-4.svg' %}" alt=""></div>
+					<div class="key-benefit-item-content"><h3>Damage Protection</h3><p>Returns for damaged items</p></div>
+				</div>
+			</div>
+		</div></div>
+	</div>
+</div>
+
+<!-- Sales banners -->
+{% for sale in home_sales %}
+<section class="sale-banner-wrap">
+	<div class="container">
+		<div class="sale-banner kind-{{ sale.kind }}"{% if sale.banner_image %} style="background-image:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15)),url('{{ sale.banner_image.url }}')"{% endif %}>
+			<div class="sale-banner-text">
+				<span class="sale-badge">{{ sale.badge }}</span>
+				<h2>{{ sale.name }}</h2>
+				<p>{{ sale.tagline|default:sale.discount_label }}</p>
+				{% if sale.show_countdown and sale.ends_at %}<div class="sale-timer big">Ends in <b class="js-countdown" data-end="{{ sale.ends_at|date:'c' }}"></b></div>{% endif %}
+			</div>
+			<div class="sale-banner-cta"><div class="sale-off">{{ sale.discount_label }}</div><a href="{% url 'catalog:sale' sale.slug %}" class="btn-solid">Shop The Sale</a></div>
+		</div>
+	</div>
+</section>
+{% endfor %}
+
+<!-- Shop by category -->
+{% if categories %}
+<div class="our-best-sellers">
+	<div class="container">
+		<div class="row section-row align-items-center">
+			<div class="col-xl-6">
+				<div class="section-title">
+					<span class="section-sub-title wow fadeInUp">Shop by category</span>
+					<h2 class="text-anime-style-3" data-cursor="-opaque">Find Your Perfect Piece</h2>
+				</div>
+			</div>
+			<div class="col-xl-6">
+				<div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
+					<a href="{% url 'catalog:list' %}" class="btn-default">View All Jewellery</a>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xl-12">
+				<div class="cat-card-grid">
+					{% for c in categories %}
+					<a class="cat-card wow fadeInUp" href="{% url 'catalog:category' c.slug %}">
+						<img src="{% lifestyle c.slug %}" alt="{{ c.name }} jewellery" loading="lazy">
+						<span class="cat-card-info"><h3>{{ c.name }}</h3><small>{{ c.n }} designs <i class="fa-solid fa-arrow-right"></i></small></span>
+					</a>
+					{% endfor %}
+				</div>
+			</div>
+
+			<div class="col-xl-12">
+				<div class="top-offer-item-list">
+					{% if offer_under %}
+					<div class="top-offer-item wow fadeInUp">
+						<div class="top-offer-item-content">
+							<span class="top-offer-item-title">Under {{ 499|inr }}</span>
+							<h3>Everyday Favourites</h3>
+							<div class="top-offer-item-btn"><a href="{% url 'catalog:list' %}?max_price=499" class="readmore-btn">Shop Now</a></div>
+						</div>
+						<div class="top-offer-item-image offer-photo"><figure><img src="{% lifestyle 's08' %}" alt="Everyday favourites under 499" loading="lazy"></figure></div>
+					</div>
+					{% endif %}
+					{% if offer_best %}
+					<div class="top-offer-item wow fadeInUp" data-wow-delay="0.2s">
+						<div class="top-offer-item-content">
+							<span class="top-offer-item-title">Most Loved</span>
+							<h3>Best Sellers</h3>
+							<div class="top-offer-item-btn"><a href="{% url 'catalog:list' %}?tag=bestseller" class="readmore-btn">View Collection</a></div>
+						</div>
+						<div class="top-offer-item-image offer-photo"><figure><img src="{% lifestyle 's02' %}" alt="Best selling jewellery" loading="lazy"></figure></div>
+					</div>
+					{% endif %}
+					{% if offer_new %}
+					<div class="top-offer-item wow fadeInUp" data-wow-delay="0.4s">
+						<div class="top-offer-item-content">
+							<span class="top-offer-item-title">Just In</span>
+							<h3>New Arrivals</h3>
+							<div class="top-offer-item-btn"><a href="{% url 'catalog:list' %}?tag=new" class="readmore-btn">Explore</a></div>
+						</div>
+						<div class="top-offer-item-image offer-photo"><figure><img src="{% lifestyle 's11' %}" alt="New arrivals" loading="lazy"></figure></div>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %}
+
+<!-- Category tabs: browse every kind of jewellery without leaving the home page -->
+{% if tab_categories %}
+<section class="pro-section tabs-section">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Browse &amp; pick</span>
+			<h2 class="pro-title">Explore Our Collection</h2>
+		</div>
+		<div class="cat-tabs" role="tablist">
+			{% for t in tab_categories %}<button type="button" role="tab" class="cat-tab{% if forloop.first %} active{% endif %}" data-tab="tab-{{ t.cat.slug }}">{{ t.cat.name }}</button>{% endfor %}
+		</div>
+		{% for t in tab_categories %}
+		<div class="tab-panel{% if forloop.first %} active{% endif %}" id="tab-{{ t.cat.slug }}" role="tabpanel">
+			<div class="product-item-list home-grid">{% for p in t.products %}{% include "partials/product_card.html" %}{% endfor %}</div>
+			<p class="center-link"><a href="{% url 'catalog:category' t.cat.slug %}">View all {{ t.cat.name }} &rarr;</a></p>
+		</div>
+		{% endfor %}
+	</div>
+</section>
+{% endif %}
+
+<!-- Featured products -->
+{% if featured %}
+<div class="our-products">
+	<div class="container">
+		<div class="row section-row">
+			<div class="col-xl-12">
+				<div class="section-title section-title-center">
+					<span class="section-sub-title wow fadeInUp">Featured products</span>
+					<h2 class="text-anime-style-3" data-cursor="-opaque">Explore Our Signature Pieces</h2>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="product-slider">
+					<div class="swiper">
+						<div class="swiper-wrapper">
+							{% for p in featured %}
+							<div class="swiper-slide">{% include "partials/product_card.html" %}</div>
+							{% endfor %}
+						</div>
+						<div class="product-slider-btn">
+							<div class="product-slider-button-prev"></div>
+							<div class="product-slider-button-next"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %}
+
+<!-- New arrivals: swipeable strip -->
+{% if new_arrivals %}
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="strip-head">
+			<div><span class="hero-eyebrow">Just landed</span><h2 class="pro-title" style="margin-bottom:0">New Arrivals</h2></div>
+			<div class="strip-nav"><button type="button" class="strip-btn" data-strip="prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="strip-btn" data-strip="next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>
+		</div>
+		<div class="snap-strip" id="newStrip">{% for p in new_arrivals %}<div class="snap-item">{% include "partials/product_card.html" %}</div>{% endfor %}</div>
+		<p class="center-link"><a href="{% url 'catalog:list' %}?tag=new">See all new arrivals &rarr;</a></p>
+	</div>
+</section>
+{% endif %}
+
+<!-- Shop by budget -->
+{% if budget_tiles %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">For every pocket</span>
+			<h2 class="pro-title">Shop By Budget</h2>
+		</div>
+		<div class="budget-grid">
+			{% for b in budget_tiles %}
+			<a class="budget-card" href="{% url 'catalog:list' %}?{% if b.lo %}min_price={{ b.lo }}{% endif %}{% if b.lo and b.hi %}&{% endif %}{% if b.hi %}max_price={{ b.hi }}{% endif %}">
+				<div class="budget-thumbs">{% for p in b.thumbs %}{% if p.lifestyle_image %}<img src="{{ p.lifestyle_image.url }}" alt="" loading="lazy">{% endif %}{% endfor %}</div>
+				<h3>{{ b.label }}</h3>
+				<span>{{ b.count }} design{{ b.count|pluralize }} <i class="fa-solid fa-arrow-right"></i></span>
+			</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- Collections -->
+{% if collections %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:36px"><span class="hero-eyebrow">Our collections</span><h2 class="pro-title">Curated For Every Mood</h2></div>
+		<div class="col-card-grid">
+			{% for col in collections %}
+			<a class="col-card wow fadeInUp" href="{% url 'catalog:collection' col.slug %}">
+				<img src="{% if forloop.first %}{% lifestyle 's03' %}{% else %}{% lifestyle 's01' %}{% endif %}" alt="{{ col.name }}" loading="lazy">
+				<span class="col-card-shade"></span>
+				<span class="col-card-body"><h3>{{ col.name }}</h3><p>{{ col.description|truncatewords:18 }}</p><span class="btn-solid">Shop now <i class="fa-solid fa-arrow-right"></i></span></span>
+			</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- Gifting banner -->
+<section class="gift-band">
+	<img src="{% lifestyle 's03' %}" alt="Gift jewellery from Sugana Jewels" loading="lazy">
+	<div class="gift-band-shade"></div>
+	<div class="container"><div class="gift-band-copy">
+		<span class="hero-eyebrow">Gifting made easy</span>
+		<h2>Give Something That Shines</h2>
+		<p>Birthdays, anniversaries, Raksha Bandhan or just because. Pick a piece, add a message card and we will pack it as a gift.</p>
+		<div class="hero-actions"><a href="{% url 'content:gift_guide' %}" class="btn-solid">Open the gift guide <i class="fa-solid fa-arrow-right"></i></a><a href="{% url 'content:offers' %}" class="btn-ghost-light">See offers</a></div>
+	</div></div>
+</section>
+
+<section class="stat-strip">
+	<div class="container"><div class="stat-grid">
+		<div><strong>{{ total_designs }}+</strong><span>Designs to choose from</span></div>
+		<div><strong>4</strong><span>Jewellery categories</span></div>
+		<div><strong>{{ site.free_shipping_above|floatformat:"0" }}</strong><span>Free shipping above (&#8377;)</span></div>
+		<div><strong>Pan-India</strong><span>Tracked delivery</span></div>
+	</div></div>
+</section>
+
+<!-- Sets: one big feature card + grid -->
+{% if set_products %}
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Matching pairs</span>
+			<h2 class="pro-title">Necklace &amp; Earring Sets</h2>
+			<p class="pro-lead center">Ready-to-wear coordinated sets - perfect for gifting and special occasions.</p>
+		</div>
+		<div class="sets-layout">
+			{% with big=set_products.0 %}
+			<a class="set-feature" href="{{ big.get_absolute_url }}">
+				{% if big.main_image %}<img src="{{ big.main_image.url }}" alt="{{ big.name }}" loading="lazy">{% endif %}
+				<div class="set-feature-info"><span class="sale-badge">FEATURED SET</span><h3>{{ big.name }}</h3><p>{{ big.short_description }}</p><b>{{ big.final_price|inr }}{% if big.discount_percent %} <s>{{ big.display_mrp|inr }}</s>{% endif %}</b><span class="btn-solid">Shop this set <i class="fa-solid fa-arrow-right"></i></span></div>
+			</a>
+			{% endwith %}
+			<div class="sets-grid">
+				{% for p in set_products|slice:"1:" %}{% include "partials/product_card.html" %}{% endfor %}
+			</div>
+		</div>
+		<p class="center-link"><a href="{% url 'catalog:list' %}?q=Stud+Set">See all sets &rarr;</a></p>
+	</div>
+</section>
+{% endif %}
+
+<!-- Shop the look: mosaic of worn photos -->
+{% if look_products|length >= 5 %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Shop the look</span>
+			<h2 class="pro-title">See It On You</h2>
+			<p class="pro-lead center">Tap a photo to see the piece, its price and more photos.</p>
+		</div>
+		<div class="look-mosaic">
+			{% for p in look_products %}
+			<a class="look-tile look-{{ forloop.counter }}" href="{{ p.get_absolute_url }}">
+				<img src="{{ p.lifestyle_image.url }}" alt="{{ p.name }}" loading="lazy">
+				<span class="look-info"><b>{{ p.name }}</b><em>{{ p.final_price|inr }}</em></span>
+			</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- Promise -->
+<div class="our-promise promise-dark">
+	<div class="container">
+		<div class="row section-row">
+			<div class="col-xl-12">
+				<div class="section-title section-title-center">
+					<span class="section-sub-title wow fadeInUp">Why shop with us</span>
+					<h2 class="text-anime-style-3" data-cursor="-opaque">Why Choose Sugana</h2>
+				</div>
+			</div>
+		</div>
+		<div class="row"><div class="col-lg-12">
+			<div class="promise-item-list">
+				<div class="promise-item wow fadeInUp"><div class="icon-box"><i class="fa-solid fa-gem"></i></div><div class="promise-item-content"><h3>Premium Anti-Tarnish &amp; Demi-Fine</h3></div></div>
+				<div class="promise-item wow fadeInUp" data-wow-delay="0.2s"><div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="promise-item-content"><h3>Trendy, Timeless Designs</h3></div></div>
+				<div class="promise-item wow fadeInUp" data-wow-delay="0.4s"><div class="icon-box"><i class="fa-solid fa-tags"></i></div><div class="promise-item-content"><h3>Affordable Luxury</h3></div></div>
+				<div class="promise-item wow fadeInUp" data-wow-delay="0.6s"><div class="icon-box"><i class="fa-solid fa-star"></i></div><div class="promise-item-content"><h3>Beautiful Finishing</h3></div></div>
+				<div class="promise-item wow fadeInUp" data-wow-delay="0.8s"><div class="icon-box"><i class="fa-solid fa-gift"></i></div><div class="promise-item-content"><h3>Carefully Packed Orders</h3></div></div>
+			</div>
+		</div></div>
+	</div>
+</div>
+
+<!-- Best sellers -->
+{% if bestsellers %}
+<div class="our-products related-products">
+	<div class="container">
+		<div class="row section-row">
+			<div class="col-xl-12">
+				<div class="section-title section-title-center">
+					<span class="section-sub-title wow fadeInUp">Best sellers</span>
+					<h2 class="text-anime-style-3" data-cursor="-opaque">Customer Favourites</h2>
+				</div>
+			</div>
+		</div>
+		<div class="row"><div class="col-lg-12">
+			<div class="product-item-list home-grid">
+				{% for p in bestsellers %}{% include "partials/product_card.html" %}{% endfor %}
+			</div>
+		</div></div>
+	</div>
+</div>
+{% endif %}
+
+{% if recently_viewed %}
+<!-- Recently viewed -->
+<section class="pro-section">
+	<div class="container">
+		<div class="strip-head"><div><span class="hero-eyebrow">Pick up where you left</span><h2 class="pro-title" style="margin-bottom:0">Recently Viewed</h2></div></div>
+		<div class="snap-strip small">{% for p in recently_viewed %}<div class="snap-item">{% include "partials/product_card.html" %}</div>{% endfor %}</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- Explore everything, with Load more -->
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Keep exploring</span>
+			<h2 class="pro-title">All Our Jewellery</h2>
+			<p class="pro-lead center">Scroll through our designs - tap Load more to see the next ones right here.</p>
+		</div>
+		<div class="product-item-list home-grid" id="exploreGrid">{% for p in explore_products %}{% include "partials/product_card.html" %}{% endfor %}</div>
+		<div class="load-more-wrap">
+			{% if explore_has_more %}<button type="button" class="btn-solid" id="loadMore" data-next="2" data-url="{% url 'catalog:home_more' %}" style="cursor:pointer">Load more jewellery</button>{% endif %}
+			<a href="{% url 'catalog:list' %}" class="btn-outline-brand">Open full shop with filters</a>
+		</div>
+	</div>
+</section>
+
+<!-- Brand story -->
+<section class="pro-section story-section">
+	<div class="container">
+		<div class="row align-items-center g-5">
+			<div class="col-lg-6">
+				{% if story_product.lifestyle_image %}
+				<div class="story-photo wow fadeInUp"><img src="{{ story_product.lifestyle_image.url }}" alt="{{ site.store_name }}"></div>
+				{% endif %}
+			</div>
+			<div class="col-lg-6">
+				<span class="hero-eyebrow">Our story</span>
+				<h2 class="pro-title">Jewellery that makes every woman feel confident, beautiful and special</h2>
+				<p class="pro-lead">{{ site.store_name }} is a contemporary jewellery brand specialising in Anti-Tarnish and Demi-Fine Jewellery. We create elegant, trendy and timeless designs to complement every style and occasion - from everyday wear to parties and special celebrations.</p>
+				<ul class="check-list">
+					<li>Premium Anti-Tarnish &amp; Demi-Fine pieces</li>
+					<li>Affordable luxury for every occasion</li>
+					<li>Quality-focused products with beautiful finishing</li>
+				</ul>
+				<a href="{% url 'content:about' %}" class="btn-outline-brand">Read Our Story</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- How to order -->
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Simple &amp; secure</span>
+			<h2 class="pro-title">How To Order</h2>
+		</div>
+		<div class="steps-grid">
+			<div class="step-card"><span class="step-no">1</span><h3>Choose</h3><p>Browse our Neck Chains, Bracelets, Rings and Earrings.</p></div>
+			<div class="step-card"><span class="step-no">2</span><h3>Add to cart</h3><p>Check out as a guest or with your account.</p></div>
+			<div class="step-card"><span class="step-no">3</span><h3>Pay by UPI</h3><p>Orders are processed after successful payment.</p></div>
+			<div class="step-card"><span class="step-no">4</span><h3>Track &amp; receive</h3><p>Pan-India shipping, with tracking shared once dispatched.</p></div>
+		</div>
+		<p class="center-link"><a href="{% url 'content:how_to_order' %}">Read the full ordering guide &rarr;</a></p>
+	</div>
+</section>
+
+<!-- Care -->
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading">
+			<span class="hero-eyebrow">Keep it shining</span>
+			<h2 class="pro-title">Care Tips For Your Jewellery</h2>
+			<p class="pro-lead center">Anti-Tarnish jewellery needs proper care to maintain its shine and longevity.</p>
+		</div>
+		<div class="care-grid">
+			<div class="care-card"><i class="fa-solid fa-droplet-slash"></i><h3>Avoid water</h3><p>Remove jewellery before bathing, swimming or washing hands.</p></div>
+			<div class="care-card"><i class="fa-solid fa-spray-can-sparkles"></i><h3>Perfume first</h3><p>Avoid contact with perfumes and chemicals - wear jewellery last.</p></div>
+			<div class="care-card"><i class="fa-solid fa-box-open"></i><h3>Store dry</h3><p>Keep each piece in a dry pouch or box when not in use.</p></div>
+			<div class="care-card"><i class="fa-solid fa-hand-sparkles"></i><h3>Wipe gently</h3><p>Use a soft cotton cloth after wearing.</p></div>
+		</div>
+		<p class="center-link"><a href="{% url 'content:care' %}">Full care guide &rarr;</a></p>
+	</div>
+</section>
+
+
+
+<!-- Journal -->
+{% if journal_posts %}
+<section class="pro-section">
+	<div class="container">
+		<div class="strip-head"><div><span class="hero-eyebrow">The journal</span><h2 class="pro-title" style="margin-bottom:0">Style Tips &amp; Jewellery Care</h2></div><a href="{% url 'content:blog' %}" class="btn-outline-brand">Read all articles</a></div>
+		<div class="blog-grid" style="margin-top:30px">
+			{% for post in journal_posts %}
+			<article class="blog-card wow fadeInUp">
+				<a href="{{ post.get_absolute_url }}" class="blog-card-img">{% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}<span class="blog-tag">{{ post.get_category_display }}</span></a>
+				<div class="blog-card-body"><p class="blog-meta">{{ post.reading_minutes }} min read</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p><a href="{{ post.get_absolute_url }}" class="cc-action">Read article &rarr;</a></div>
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- Styled looks -->
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:34px"><span class="hero-eyebrow">Styled by Sugana</span><h2 class="pro-title">Everyday Looks To Love</h2><p class="pro-lead center">Layer, stack and mix your favourite pieces for every mood.</p></div>
+		<div class="look-mosaic">
+			<a href="{% url 'catalog:category' 'rings' %}" class="lm tall"><img src="{% lifestyle 's01' %}" alt="Stacked rings" loading="lazy"><span>Rings</span></a>
+			<a href="{% url 'catalog:category' 'neck-chains' %}" class="lm"><img src="{% lifestyle 's06' %}" alt="Lariat necklace" loading="lazy"><span>Neck Chains</span></a>
+			<a href="{% url 'catalog:category' 'earrings' %}" class="lm"><img src="{% lifestyle 's07' %}" alt="Hoop earrings" loading="lazy"><span>Earrings</span></a>
+			<a href="{% url 'catalog:category' 'bracelets' %}" class="lm tall"><img src="{% lifestyle 's11' %}" alt="Bracelet stack" loading="lazy"><span>Bracelets</span></a>
+			<a href="{% url 'catalog:list' %}" class="lm"><img src="{% lifestyle 's03' %}" alt="Layered necklaces and rings" loading="lazy"><span>Layering</span></a>
+			<a href="{% url 'catalog:list' %}?tag=new" class="lm"><img src="{% lifestyle 's10' %}" alt="Statement rings" loading="lazy"><span>New In</span></a>
+		</div>
+	</div>
+</section>
+
+<!-- Instagram / support CTA -->
+<section class="pro-section cta-section">
+	<div class="container">
+		<div class="cta-box">
+			<div>
+				<h2>Follow us for new designs &amp; styling ideas</h2>
+				<p>See our latest arrivals first and get styling inspiration on Instagram. Need help choosing? Message us on WhatsApp.</p>
+			</div>
+			<div class="cta-actions">
+				{% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener" class="btn-solid"><i class="fa-brands fa-instagram"></i> Follow on Instagram</a>{% endif %}
+				{% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20need%20help%20choosing%20jewellery" target="_blank" rel="noopener" class="btn-outline-brand"><i class="fa-brands fa-whatsapp"></i> Chat With Us</a>{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Testimonials -->
+{% if testimonials %}
+<div class="our-products">
+	<div class="container">
+		<div class="row section-row">
+			<div class="col-xl-12">
+				<div class="section-title section-title-center">
+					<span class="section-sub-title wow fadeInUp">Testimonials</span>
+					<h2 class="text-anime-style-3" data-cursor="-opaque">What Our Customers Say</h2>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			{% for t in testimonials|slice:":3" %}
+			<div class="col-lg-4">
+				<div class="account-box wow fadeInUp">
+					<div class="rating-line">{{ t.rating|stars }}</div>
+					<p>&ldquo;{{ t.text }}&rdquo;</p>
+					<strong>{{ t.name }}</strong>{% if t.city %}<small> - {{ t.city }}</small>{% endif %}
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+{% endif %}
+{% endblock %}

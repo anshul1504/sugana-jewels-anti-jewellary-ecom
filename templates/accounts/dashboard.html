@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load static shop_extras %}
+{% block title %}My Account - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="My Account" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		<div class="dash-welcome">
+			<div>
+				<h3>Hello, {{ user.first_name|default:"there" }}!</h3>
+				<p>Track your orders, manage addresses and see your offers - all in one place.</p>
+			</div>
+			<a href="{% url 'catalog:list' %}" class="btn-solid">Continue Shopping</a>
+		</div>
+
+		<div class="stat-grid">
+			<a class="stat-card" href="{% url 'accounts:orders' %}"><b>{{ stats.orders }}</b><span>Total orders</span></a>
+			<a class="stat-card" href="{% url 'accounts:orders' %}?status=active"><b>{{ stats.active }}</b><span>In progress</span></a>
+			<div class="stat-card"><b>{{ stats.spent|inr }}</b><span>Total spent</span></div>
+			<a class="stat-card" href="{% url 'accounts:wishlist' %}"><b>{{ stats.wishlist }}</b><span>Wishlist items</span></a>
+		</div>
+
+		{% for o in needs_payment %}
+		<div class="dash-alert">
+			<div><strong>Payment pending</strong> for order {{ o.number }} ({{ o.total|inr }}). Complete it to confirm your order.</div>
+			<a class="btn-solid" href="{% url 'orders:pay' o.number %}">Pay Now</a>
+		</div>
+		{% endfor %}
+
+		<div class="account-box">
+			<div class="box-head"><h3>Recent orders</h3><a href="{% url 'accounts:orders' %}">View all</a></div>
+			{% for o in recent_orders %}
+			<a class="order-row" href="{% url 'accounts:order_detail' o.number %}">
+				<span class="order-thumbs">{% for i in o.items.all|slice:":3" %}{% if i.image_url %}<img src="{{ i.image_url }}" alt="">{% endif %}{% endfor %}</span>
+				<span class="order-meta"><b>{{ o.number }}</b><small>{{ o.created_at|date:"d M Y" }} &middot; {{ o.item_count }} item{{ o.item_count|pluralize }}</small></span>
+				<span class="status-pill status-{{ o.status }}">{{ o.get_status_display }}</span>
+				<span class="order-total">{{ o.total|inr }}</span>
+			</a>
+			{% empty %}
+			<p>You have not placed any orders yet. <a href="{% url 'catalog:list' %}">Start shopping</a>.</p>
+			{% endfor %}
+		</div>
+
+		<div class="row">
+			<div class="col-md-6">
+				<div class="account-box" style="height:calc(100% - 20px)">
+					<div class="box-head"><h3>Delivery address</h3><a href="{% url 'accounts:addresses' %}">Manage</a></div>
+					{% if default_address %}
+					<p><strong>{{ default_address.full_name }}</strong><br>{{ default_address.line1 }}{% if default_address.line2 %}, {{ default_address.line2 }}{% endif %}<br>{{ default_address.city }}, {{ default_address.state }} - {{ default_address.pincode }}<br>Phone: {{ default_address.phone }}</p>
+					{% else %}<p>No saved address yet. <a href="{% url 'accounts:address_new' %}">Add one</a> for faster checkout.</p>{% endif %}
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="account-box" style="height:calc(100% - 20px)">
+					<div class="box-head"><h3>Your offers</h3></div>
+					{% for c in offers %}
+					<div class="offer-chip"><b>{{ c.code }}</b><small>{{ c.description|default:"Save on your next order" }}</small></div>
+					{% empty %}<p>No offers right now. Check back soon!</p>{% endfor %}
+					<p class="product-spec-note">Apply a code in your cart before checkout.</p>
+				</div>
+			</div>
+		</div>
+
+		{% if wishlist_items %}
+		<div class="account-box">
+			<div class="box-head"><h3>From your wishlist</h3><a href="{% url 'accounts:wishlist' %}">View all</a></div>
+			<div class="mini-grid">
+				{% for it in wishlist_items %}{% with p=it.product %}
+				<a href="{{ p.get_absolute_url }}" class="mini-card">{% if p.main_image %}<img src="{{ p.main_image.url }}" alt="{{ p.name }}">{% endif %}<span>{{ p.name }}</span><b>{{ p.final_price|inr }}</b></a>
+				{% endwith %}{% endfor %}
+			</div>
+		</div>
+		{% endif %}
+
+		{% if stats.claims %}<p class="product-spec-note">You have {{ stats.claims }} open damage claim{{ stats.claims|pluralize }}. <a href="{% url 'accounts:claims' %}">View status</a></p>{% endif %}
+	</div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<div class="form-group {{ col|default:'col-lg-12' }} mb-3">
+	<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+	{{ field }}
+	{% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+</div>

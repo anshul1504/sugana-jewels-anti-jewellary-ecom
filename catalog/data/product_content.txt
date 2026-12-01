@@ -1,0 +1,197 @@
+NA-76|Golden Leaf Pendant Chain|A textured gold leaf pendant hangs from a smooth snake chain.|none
+NA-83|Emerald Green Drop Chain|A fine chain finished with a tiny emerald-green stone drop.|crystal
+NA-43|Forest Green Round Pendant Chain|A round deep-green stone pendant on a delicate adjustable chain.|crystal
+NA-3|Crystal Oval Solitaire Pendant|A statement oval clear-crystal solitaire that catches the light beautifully.|crystal
+NA-73|Sea Green Oval Pendant Chain|A soft sea-green oval pendant on a slim gold-tone chain.|crystal
+NA-78|Open Square Minimal Chain|A minimal open-square outline pendant on an ultra-fine chain.|none
+NA-8|Marquise Crystal Pendant Chain|A sparkling marquise-cut crystal pendant on a fine chain.|crystal
+NA-80|Aqua Cat-Eye Pendant Beaded Chain|An aqua cat-eye oval pendant on a delicate beaded chain.|crystal
+NA-81|Open Heart Snake Chain Necklace|A sculpted open-heart pendant that glides on a smooth snake chain.|none
+NA-9|Delicate Beaded Chain With Crystal Drop|A fine beaded chain finished with a small clear crystal drop.|crystal
+NA-45|Dainty Flower Pendant Chain|A tiny sparkling flower pendant for a soft everyday look.|crystal
+NA-46|Lucky Clover Pendant Chain|A four-leaf clover pendant with a sweet, lucky charm.|crystal
+NA-1|Soft Grey Oval Pendant Chain|A gently glowing grey oval pendant on a smooth chain.|crystal
+NA-18|Coral Orange Round Pendant Chain|A warm coral-orange round pendant that adds a pop of colour.|crystal
+NA-19|Sky Blue Crystal Pendant Chain|A large sky-blue crystal pendant on a delicate chain.|crystal
+NA-23|Tulip Blossom Pendant Chain|A tulip-shaped pendant with pink and clear sparkling petals.|crystal
+NA-24|Crystal Rosebud Pendant Chain|A rosebud pendant with a clear crystal bloom and tiny leaves.|crystal
+NA-37|Emerald Leaf Duo Necklace|Two emerald-green stones with golden leaves on a fine chain.|crystal
+NA-39|Sparkle Bow Beaded Chain|A sparkling bow motif sits on a gold-tone beaded chain.|crystal
+NA-47|Pearl-White Heart Pendant Chain|A soft pearl-white heart pendant for an elegant everyday look.|pearl
+NA-7|Mini Gold Heart Chain|A mini gold heart with a tiny sparkle accent on a dainty chain.|crystal
+NA-75|Butterfly Charm Round Pendant Chain|A round white pendant framing a golden butterfly charm.|none
+NA-77|Golden Swan Pendant Chain|A graceful golden swan pendant on a smooth snake chain.|none
+NA-86|Green Drop Long Pendant Chain|A long chain ending in a rich green drop pendant.|crystal
+NA-88|White Enamel Heart Necklace|A glossy white heart pendant on a fine gold-tone chain.|none
+NA-91|Tiny Sparkle Heart Necklace|A tiny sparkling heart that sits just below the collarbone.|crystal
+NA-14|Sparkle Heart Pendant Chain|A heart pendant studded with sparkling stones on a twisted chain.|crystal
+NA-72|Emerald Round Drop Pendant Chain|A round emerald-green drop pendant on a fine chain.|crystal
+NA-17|Black Rectangle Pendant Beaded Chain|A sleek black rectangle pendant in a gold frame on a beaded chain.|none
+NA-62|Lilac Blossom Drop Chain|A tiny lilac blossom drop on an ultra-fine chain.|crystal
+NA-49|Emerald Square Solitaire Chain|A tiny emerald-green square stone on a long, fine chain.|crystal
+NA-11|Double Layer Gold Bead Chain|Two layered chains with golden beads for an easy layered look.|none
+NA-12|Crescent Moon Pendant Chain|A curved crescent pendant that sits lightly on the collarbone.|none
+NA-15|Triple Crystal Drop Chain|Three tiny crystal drops hang from a delicate gold-tone chain.|crystal
+NA-16|Angel Wing Heart Necklace|A heart set between golden angel wings on a fine chain.|crystal
+NA-2|Green Teardrop Dainty Chain|A dainty green teardrop that adds a touch of colour.|crystal
+NA-25|Black Diamond-Shape Pendant Chain|A bold black diamond-shape pendant on a smooth snake chain.|none
+NA-27|Heart In Circle Crystal Pendant|A sparkling heart framed inside a round pendant.|crystal
+NA-4|Mini Gold Bow Necklace|A mini gold bow pendant for a sweet, minimal look.|none
+NA-41|Sparkle Open Heart Necklace|An open heart outlined with tiny sparkling stones.|crystal
+NA-48|Infinity Pendant Snake Chain|A gold infinity pendant on a glossy snake chain.|none
+NA-5|Pearl-White Rectangle Pendant Chain|A pearl-white rectangle pendant in a slim gold frame.|pearl
+NA-74|Crystal Lariat Drop Necklace|A lariat-style necklace with a sparkling crystal drop.|crystal
+NA-79|Floral Spray Pendant Chain|A small floral spray pendant dotted with sparkling stones.|crystal
+NA-87|Sparkle Cone Pendant Chain|A cone-shaped pendant covered in sparkling stones.|crystal
+NA-92|Crescent Moon And Star Pendant|A crescent moon with a tiny star on a fine gold-tone chain.|crystal
+NA-26|Turquoise Drop Snake Chain|A turquoise-blue drop pendant on a smooth snake chain.|crystal
+NA-42|Black Oval Halo Pendant Chain|A black oval pendant surrounded by a sparkling halo.|crystal
+NA-38|Delicate Dotted Chain With Tiny Heart|A dotted fine chain finished with a tiny heart charm.|crystal
+NA-40|Blossom Cluster Crystal Necklace|A cluster of petals and crystals across the neckline.|crystal
+NA-65|Adjustable Lariat With Black Drops|An adjustable slider lariat ending in two black drops.|none
+NA-69|Mini Flower Sparkle Pendant Chain|A mini flower pendant with sparkle on a twisted rope chain.|crystal
+NA-70|Cherry Charm Pendant Chain|A playful cherry charm in red and green on a snake chain.|crystal
+NA-82|Black Drop Lariat Chain|A long chain with a black rectangle and a black bead drop.|none
+NA-6|Puffed Heart Crystal Pendant|A puffed gold heart with a crystal accent on a fine chain.|crystal
+NA-28|Puffed Gold Heart Snake Chain|A puffed gold heart on a glossy snake chain.|none
+NA-71|Charm Cluster Pendant Chain|A cluster of sparkling charms hangs together from a fine chain.|crystal
+NA-21|Pearl Leaf Branch Necklace|A pearl set on a golden leaf branch across the neckline.|pearl
+NA-63|Gold Heart Lariat Chain|A lariat-style chain ending in a polished gold heart.|none
+NA-90|Black Butterfly Lariat Chain|A slim lariat with two black butterfly charms.|none
+NA-10|Round Pearl Pendant Long Chain|A round pearl pendant on a long, fine chain.|pearl
+NA-22|Pearl Triangle Pendant Chain|A triangle pendant set with pearls on an adjustable chain.|pearl
+NA-34|Blue Stone Station Chain|A fine chain with small blue stones spaced along its length.|crystal
+NA-44|Pearl-White Bar Pendant Chain|A slim pearl-white bar pendant on a fine chain.|pearl
+NA-56|Beaded Chain With Crystal Pear Drop|A beaded chain finished with a clear pear-shaped crystal.|crystal
+NA-64|Clover Charm Lariat Chain|A lariat with a clover charm and a sparkling clear drop.|crystal
+NA-66|Sparkle Slider Lariat Chain|A slider lariat that ends in tiny sparkling drops.|crystal
+NA-67|Starlight Slider Lariat Chain|An adjustable slider lariat with delicate sparkling ends.|crystal
+NA-68|Flower Bud Lariat Chain|A lariat with purple flower buds and green leaves.|crystal
+NA-84|Infinity Crystal Necklace|A gold infinity symbol with a crystal accent on a fine chain.|crystal
+NA-36|Golden Bead Lariat Long Chain|A long lariat chain with golden bead drops.|none
+NA-85|Layered Chain With Emerald Bar|Layered chains with an emerald-green bar pendant.|crystal
+NA-35|Sapphire Blue Charm Chain|A snake chain with sapphire-blue charms on the sides and a blue drop.|crystal
+NA-13|Crystal Bar Y-Necklace|A long Y-shaped necklace with a line of sparkling crystals.|crystal
+NA-32|Tiny Sparkle Dainty Necklace|A tiny sparkle pendant for an ultra-minimal look.|crystal
+NA-29|Minimal Sparkle Solitaire Chain|A minimal sparkling solitaire on a delicate chain.|crystal
+NA-51|Rectangle Crystal Necklace And Stud Set|A rectangle crystal pendant with matching stud earrings.|crystal
+NA-54|Round Crystal Necklace And Stud Set|A round crystal pendant with matching stud earrings.|crystal
+NA-52|Square Crystal Necklace And Stud Set|A square-cut pendant with matching stud earrings.|crystal
+NA-31|Square Crystal Pendant And Stud Set|A square crystal pendant with matching stud earrings.|crystal
+NA-58|Teardrop Crystal Pendant And Stud Set|A teardrop crystal pendant with matching stud earrings.|crystal
+NA-33|Oval Crystal Pendant And Stud Set|An oval crystal pendant with matching stud earrings.|crystal
+NA-53|Clover Crystal Pendant And Stud Set|A clover-shaped crystal pendant with matching stud earrings.|crystal
+NA-55|Gold Flower Pendant And Stud Set|A gold flower pendant with matching flower stud earrings.|none
+NA-59|Flower Crystal Necklace And Stud Set|A small flower pendant with matching flower stud earrings.|crystal
+NA-30|Dainty Flower Solitaire Necklace|A tiny flower solitaire on a fine chain for everyday wear.|crystal
+NA-60|Triple Crystal Station Beaded Necklace|Three crystal stations along a gold-tone beaded chain.|crystal
+NA-89|Emerald-Cut Crystal Pendant And Stud Set|An emerald-cut crystal pendant with matching stud earrings.|crystal
+NA-57|Oval Gem Pendant And Stud Set|An oval gem pendant with matching stud earrings.|crystal
+ERA-7|Pear Crystal Stud Earrings|Pear-shaped crystal studs in a polished gold-tone setting.|crystal
+ERA-27|Black Round Crystal Crescent Studs|Black round studs framed by a sparkling crystal crescent.|crystal
+ERA-32|Classic Gold Mini Hoops|Slim, polished mini hoops for an easy everyday look.|none
+ERA-34|Geometric Gold Hoop Earrings|Hoops with a modern geometric shape in a bright gold finish.|none
+ERA-10|Black Bar Drop Huggie Earrings|Gold huggies with a sleek black bar drop.|none
+ERA-37|Star Crystal Huggie Earrings|Small huggies with a star-shaped crystal accent.|crystal
+ERA-38|Twisted Crystal Hoop Earrings|Twisted open hoops decorated with sparkling crystals.|crystal
+ERA-16|Crystal Bar Huggie Hoops|Slim huggie hoops with a line of sparkling crystals.|crystal
+ERA-17|Crossed Curve Statement Earrings|Long crossed curves that make a lightweight statement.|none
+ERA-18|Crystal Panel Stud Earrings|Rectangular studs with panels of sparkling crystals.|crystal
+ERA-19|Pearl-White Flower Medallion Studs|Round medallion studs with a pearl-white flower pattern.|none
+ERA-21|Crystal Line Huggie Earrings|Comfortable huggies with a delicate line of crystals.|crystal
+ERA-3|Crystal Drop Huggie Earrings|Huggie earrings with a clear crystal drop that sways as you move.|crystal
+ERA-33|Crystal Channel Hoop Earrings|Chunky hoops with channel-set sparkling crystals.|crystal
+ERA-35|Circle Halo Stud Earrings|Circle halo studs with a sparkling outline.|crystal
+ERA-4|Pearl Drop Crystal Stud Earrings|Crystal-topped studs with a lustrous pearl drop.|pearl
+ERA-6|Triple Crystal Huggie Hoops|Gold huggie hoops with three sparkling stones.|crystal
+ERA-8|Aqua Stone Huggie Earrings|Small huggies with a cool aqua-coloured stone.|crystal
+ERA-9|Black Flower Drop Huggie Earrings|Gold huggies with a black flower charm drop.|none
+ERA-23|Teardrop Outline Crystal Earrings|Teardrop-shaped outlines with sparkling crystal centres.|crystal
+ERA-24|Rounded Square Crystal Studs|Rounded-square studs with a crystal at the centre.|crystal
+ERA-40|Pave Crystal Chunky Hoops|Chunky hoops covered in tiny pave crystals.|crystal
+ERA-11|Lily Bell Flower Drop Earrings|Pretty bell-flower drops in white with tiny crystal accents.|crystal
+ERA-25|Chunky Teardrop Gold Earrings|Bold teardrop-shaped earrings in a high-shine gold finish.|none
+ERA-36|Pearl Crystal Halo Drop Earrings|Lustrous pearls framed by a sparkling crystal halo.|pearl
+ERA-5|Slim Oval Gold Hoop Earrings|Long, slim oval hoops that are light and easy to wear.|none
+ERA-1|Clear Gem Drop Earrings|A clear gem dangle set in a delicate gold-tone bezel.|crystal
+ERA-12|Twist Crystal Wrap Earrings|Wrap-style twist earrings lined with sparkling crystals.|crystal
+ERA-31|Pink Crystal Linear Drop Earrings|Linear drops with soft pink and clear crystals.|crystal
+ERA-13|Pave Teardrop Statement Earrings|Statement earrings with a pave crystal top and a polished drop.|crystal
+ERA-14|Teardrop Hoop Earrings With Crystal Band|Teardrop hoops wrapped with a band of crystals.|crystal
+ERA-15|Pave Crescent Hoop Earrings|Chunky crescent hoops with a line of pave crystals.|crystal
+ERA-20|Aqua Butterfly Pearl Drop Earrings|Pastel aqua butterflies finished with a pearl drop.|pearl
+ERA-28|Pave Top Gold Loop Drop Earrings|Pave crystal tops with layered gold loop drops.|crystal
+ERA-2|Double Circle Gold Earrings|Two interlocking gold circles for a clean modern look.|none
+ERA-26|Pearl Strand Bow Drop Earrings|Pretty bow earrings with falling strands of tiny pearls.|pearl
+ERA-29|Oval Crystal Halo Stud Earrings|Oval studs with a sparkling crystal halo.|crystal
+ERA-30|Heart Pearl Linear Drop Earrings|A pearl heart and a slim gold bar drop in a playful mismatch.|pearl
+RA-3|Green Oval Leaf Band Ring|A green oval stone on a gold leaf-pattern band.|crystal
+RA-16|Lime Green Stone Open Ring|An adjustable open ring with a lime-green stone and layered bands.|crystal
+RA-2|Infinity Crystal Band Ring|A slim band with an infinity pattern of sparkling crystals.|crystal
+RA-5|Geometric Stud Band Ring|A gold band with geometric studs and tiny crystals.|crystal
+RA-7|Double Circle Crystal Ring|Two circles - one set with crystals - joined on a gold band.|crystal
+RA-9|Triple Pear Crystal Ring|A slim band with three pear-shaped crystals.|crystal
+RA-11|Slim Crystal Row Ring|A slim gold band with a delicate row of crystals.|crystal
+RA-4|Diamond Cut Crystal Row Ring|Diamond-shaped crystals set in a row on a gold band.|crystal
+RA-15|Wave Twist Crystal Ring|A wavy twisted band with sparkling crystals.|crystal
+RA-6|Crystal Inlay Band Ring|A gold band with a bright crystal inlay.|crystal
+RA-12|Geometric Crystal Line Band Ring|A geometric gold band with a line of crystals.|crystal
+BRA-57|Delicate Crystal Accent Chain Bracelet|A fine chain bracelet with tiny crystal accents.|crystal
+BRA-58|Black Dial Chain Bracelet|A slim chain bracelet with a mini black rectangular dial.|none
+BRA-60|Rainbow Charm Chain Bracelet|A fine chain bracelet with tiny multicolour charms.|crystal
+BRA-55|Ruby Red Leaf Chain Bracelet|A delicate chain bracelet with ruby-red leaf accents.|crystal
+BRA-59|Dainty Crystal Station Chain Bracelet|A dainty chain bracelet with crystal stations.|crystal
+BRA-45|Emerald Green Tennis Bracelet|A tennis bracelet of round emerald-green stones with an adjustable clasp.|crystal
+BRA-47|Classic Crystal Tennis Bracelet|A classic tennis bracelet lined with sparkling clear crystals.|crystal
+BRA-53|Open Heart Chain Bracelet|A fine chain bracelet with a single open-heart charm.|none
+BRA-56|Garnet Red Leaf Chain Bracelet|A fine chain bracelet with garnet-red leaf accents.|crystal
+BRA-61|Multicolour Charm Chain Bracelet|A fine chain bracelet with playful multicolour charms.|crystal
+BRA-64|Black Round Dial Chain Bracelet|A snake chain bracelet with a round black dial.|none
+BRA-48|Deep Green Crystal Bar Bracelet|A slim bar bracelet of deep-green sparkling stones.|crystal
+BRA-46|Pearl Crystal Band Bracelet|A band bracelet of pearl-toned crystals with a soft glow.|pearl
+BRA-49|Baguette Crystal Bracelet|A bracelet of baguette-cut clear crystals.|crystal
+BRA-63|Golden Bead Charm Chain Bracelet|A chain bracelet with small golden bead charms.|none
+BRA-54|Turquoise Accent Tennis Bracelet|A tennis bracelet with three turquoise-blue accents.|crystal
+BRA-65|Double Layer Chain Bracelet With Black Stones|A layered two-chain bracelet with black stone stations.|none
+BRA-50|Heart Charm Crystal Chain Bracelet|A crystal chain bracelet with tiny gold heart charms.|crystal
+BRA-52|Oval Crystal Centre Tennis Bracelet|A tennis bracelet with an oval crystal centrepiece.|crystal
+BRA-62|Black Clover And Heart Chain Bracelet|A chain bracelet with black clover and heart charms.|none
+BRA-51|Black Bead Crystal Chain Bracelet|A crystal chain bracelet with a single black bead accent.|crystal
+BRA-27|Heart Pave Scale Kada Bracelet|A hinged kada with a scale pattern and pave crystal hearts.|crystal
+BRA-7|Disc And Crystal Bangle Bracelet|A bangle of polished gold discs with crystal accents.|crystal
+BRA-14|Crystal Line Gold Bangle|A smooth gold bangle with a fine line of crystals.|crystal
+BRA-5|Buckle Clasp Crystal Bangle|A bangle with a buckle-style clasp and crystal details.|crystal
+BRA-16|Heart Clover Gold Bangle|A gold bangle with a sparkling heart-clover accent.|crystal
+BRA-15|Stud Accent Gold Bangle|A sleek gold bangle with small stud accents.|none
+BRA-20|Black Stone Link Bracelet|A link bracelet of black stone tiles in gold frames.|none
+BRA-25|Black And Gold Link Bracelet|A bold link bracelet alternating black and gold.|none
+BRA-30|Gold Disc Link Bracelet|A link bracelet of round gold discs with crystal accents.|crystal
+BRA-33|Gold Crystal Tennis Bracelet|A gold tennis bracelet lined with sparkling crystals.|crystal
+BRA-1|Pyramid Stud Crystal Bangle|A bangle with pyramid studs and a sparkling crystal edge.|crystal
+BRA-29|Crystal Leaf Open Cuff Bracelet|An open cuff with a sparkling crystal leaf.|crystal
+BRA-36|Evil Eye Charm Bracelet|A chain bracelet with blue evil-eye charms for a touch of protection.|crystal
+BRA-31|Crystal Heart Link Bracelet|A link bracelet of sparkling crystal hearts.|crystal
+BRA-34|Lucky Clover Crystal Bangle|A bangle with black and white clover motifs between crystal lines.|crystal
+BRA-35|Nail Cuff Bracelet|A trendy nail-style cuff in a polished gold finish.|none
+BRA-13|Slim Crystal Accent Bangle|A slim gold bangle with a small crystal accent.|crystal
+BRA-4|Pearl-White Inlay Bangle|A gold bangle with a pearl-white oval inlay and crystal edge.|pearl
+BRA-8|Wave Crystal Bangle|A wavy bangle lined with sparkling crystals.|crystal
+BRA-19|Heart Drop Crystal Bangle|A crystal bangle with dangling heart drops.|crystal
+BRA-44|Black And Clear Baguette Bangle|A bangle alternating black and clear baguette-cut stones.|crystal
+BRA-18|Floral Crystal Chain Bracelet|A delicate chain bracelet with a floral crystal motif.|crystal
+BRA-10|Flower Coin Charm Bangle|A charm bangle with gold coins and pastel flower drops.|crystal
+BRA-17|Scallop Edge Gold Bangle|A gold bangle with a scalloped edge.|none
+BRA-6|Crystal Band Gold Bangle|A gold bangle with a continuous band of crystals.|crystal
+BRA-12|Emerald Rectangle Filigree Bangle|A filigree bangle with an emerald-green rectangle centrepiece.|crystal
+BRA-40|Green Cushion Stone Bangle|A slim bangle with a green cushion-cut stone.|crystal
+BRA-11|V-Shape Crystal Bangle|A V-shaped bangle outlined with crystals.|crystal
+BRA-26|Infinity Crystal Bangle|A bangle with a crystal infinity centrepiece.|crystal
+BRA-28|Chevron Crystal Edge Bangle|A chevron-shaped bangle with a crystal edge.|crystal
+BRA-2|Black Oval Centre Crystal Bangle|A bangle with a black oval centre and crystal borders.|crystal
+BRA-3|Emerald Crystal Frame Bangle|A slim bangle with an emerald stone in a crystal frame.|crystal
+BRA-32|Crystal Chain Link Bracelet|A chain-link bracelet with sparkling crystal links.|crystal
+BRA-22|Overlap Circle Statement Cuff|A statement cuff of overlapping circles with a crystal outline.|crystal
+BRA-21|Criss-Cross Crystal Cuff|A bold criss-cross cuff accented with sparkling crystals.|crystal
+
+BRA-9|Beaded Crystal Stretch Bracelet|A gold-tone beaded bracelet with a row of round sparkling crystals.|crystal
+NA-61|Teal Wave Round Pendant Chain|A round gold pendant with a teal enamel wave and a tiny golden accent on a fine chain.|none

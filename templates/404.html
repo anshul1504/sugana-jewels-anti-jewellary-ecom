@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Page not found - {{ site.store_name }}{% endblock %}
+{% block content %}
+<div class="error-page">
+	<div class="container">
+		<div class="row"><div class="col-lg-12 text-center" style="padding:80px 0">
+			<img src="{% static 'images/404-error-image.png' %}" alt="404" style="max-width:420px;width:100%">
+			<h2 style="margin-top:20px">Oops! Page not found</h2>
+			<p>The page you are looking for does not exist or has moved.</p>
+			<a href="{% url 'home' %}" class="btn-default">Back to Home</a>
+		</div></div>
+	</div>
+</div>
+{% endblock %}

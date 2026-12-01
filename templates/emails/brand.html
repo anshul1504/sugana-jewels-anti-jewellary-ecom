@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#F6E9DD;font-family:Arial,Helvetica,sans-serif;color:#4A3228;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F6E9DD;">{{ preheader }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6E9DD;padding:26px 12px;">
+<tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #EAD3C0;">
+	<tr><td align="center" style="background:#B3773E;padding:26px 20px 22px;">
+		<a href="{{ home_url }}" style="text-decoration:none;"><img src="{{ logo_url }}" width="76" height="76" alt="{{ cfg.store_name }}" style="display:block;border-radius:50%;border:3px solid #F3D3B0;background:#FBF1EA;margin:0 auto 10px;"></a>
+		<div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:1px;color:#ffffff;">{{ cfg.store_name }}</div>
+		<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#F3D3B0;margin-top:4px;">Anti-Tarnish &amp; Demi-Fine Jewellery</div>
+	</td></tr>
+	<tr><td style="padding:34px 34px 10px;">
+		<h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.3;color:#3D2A20;font-weight:normal;">{{ heading }}</h1>
+		{% for p in paragraphs %}<p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#4A3228;">{{ p|linebreaksbr }}</p>{% endfor %}
+	</td></tr>
+	{% if details %}
+	<tr><td style="padding:6px 34px 6px;">
+		<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF1EA;border:1px solid #F0DCCD;border-radius:12px;">
+			{% for label, value in details %}
+			<tr><td style="padding:10px 16px;font-size:13px;color:#8A7567;width:38%;{% if not forloop.last %}border-bottom:1px solid #F0DCCD;{% endif %}">{{ label }}</td>
+				<td style="padding:10px 16px;font-size:14px;color:#3D2A20;font-weight:bold;{% if not forloop.last %}border-bottom:1px solid #F0DCCD;{% endif %}">{{ value|linebreaksbr }}</td></tr>
+			{% endfor %}
+		</table>
+	</td></tr>
+	{% endif %}
+	{% if items %}
+	<tr><td style="padding:14px 34px 4px;">
+		<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+			<tr><td style="padding:8px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8A7567;border-bottom:2px solid #EAD3C0;">Item</td>
+				<td align="center" style="padding:8px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8A7567;border-bottom:2px solid #EAD3C0;">Qty</td>
+				<td align="right" style="padding:8px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8A7567;border-bottom:2px solid #EAD3C0;">Price</td></tr>
+			{% for name, qty, price in items %}
+			<tr><td style="padding:12px 0;font-size:14px;color:#3D2A20;border-bottom:1px solid #F0DCCD;">{{ name }}</td>
+				<td align="center" style="padding:12px 0;font-size:14px;color:#4A3228;border-bottom:1px solid #F0DCCD;">{{ qty }}</td>
+				<td align="right" style="padding:12px 0;font-size:14px;color:#3D2A20;border-bottom:1px solid #F0DCCD;">{{ price }}</td></tr>
+			{% endfor %}
+			{% for label, value, bold in summary %}
+			<tr><td colspan="2" align="right" style="padding:8px 14px 0 0;font-size:{% if bold %}16{% else %}14{% endif %}px;color:#4A3228;{% if bold %}font-weight:bold;{% endif %}">{{ label }}</td>
+				<td align="right" style="padding:8px 0 0;font-size:{% if bold %}16{% else %}14{% endif %}px;color:#3D2A20;{% if bold %}font-weight:bold;{% endif %}">{{ value }}</td></tr>
+			{% endfor %}
+		</table>
+	</td></tr>
+	{% endif %}
+	{% if button %}
+	<tr><td align="center" style="padding:26px 34px 8px;">
+		<a href="{{ button.1 }}" style="display:inline-block;background:#B3773E;color:#ffffff;text-decoration:none;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:14px 30px;border-radius:40px;">{{ button.0 }}</a>
+	</td></tr>
+	{% endif %}
+	{% if note %}
+	<tr><td style="padding:18px 34px 0;"><p style="margin:0;font-size:13px;line-height:1.65;color:#8A7567;border-top:1px solid #F0DCCD;padding-top:16px;">{{ note }}</p></td></tr>
+	{% endif %}
+	<tr><td style="padding:28px 34px 30px;"></td></tr>
+	<tr><td style="background:#2B1A10;padding:24px 30px;text-align:center;">
+		<div style="font-size:13px;line-height:1.8;color:#EAD3C0;">
+			{{ cfg.address }}<br>
+			<a href="tel:{{ cfg.phone }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.phone }}</a>
+			&nbsp;|&nbsp; <a href="mailto:{{ cfg.support_email|default:cfg.email }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.support_email|default:cfg.email }}</a>
+			{% if whatsapp_url %}&nbsp;|&nbsp; <a href="{{ whatsapp_url }}" style="color:#F3D3B0;text-decoration:none;">WhatsApp</a>{% endif %}
+		</div>
+		<div style="font-size:12px;color:#B79C85;margin-top:12px;">Pan-India shipping &middot; Secure payments &middot; Packed with care</div>
+		<div style="font-size:11px;color:#8A7567;margin-top:10px;">&copy; {{ cfg.store_name }}. This is an automated message - you can reply to it for help.</div>
+	</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

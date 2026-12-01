@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}FAQs - {{ site.store_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Frequently Asked Questions" %}
+<div class="page-faqs">
+	<div class="container">
+		<div class="row justify-content-center"><div class="col-xl-9">
+			<div class="accordion" id="faqAccordion">
+				{% for f in faqs %}
+				<div class="accordion-item wow fadeInUp">
+					<h2 class="accordion-header" id="fh{{ forloop.counter }}">
+						<button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#fc{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">{{ f.question }}</button>
+					</h2>
+					<div id="fc{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+						<div class="accordion-body">{{ f.answer|linebreaks }}</div>
+					</div>
+				</div>
+				{% empty %}<p class="text-center">No questions yet.</p>{% endfor %}
+			</div>
+			<p class="text-center" style="margin-top:30px">Still have a question? <a href="{% url 'content:contact' %}"><b>Contact us</b></a>.</p>
+		</div></div>
+	</div>
+</div>
+{% endblock %}

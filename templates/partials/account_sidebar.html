@@ -1,0 +1,18 @@
+{% load static %}
+<div class="page-single-sidebar">
+	<div class="my-account-sidebar-item wow fadeInUp">
+		<ul>
+			<li><a href="{% url 'accounts:dashboard' %}"><img src="{% static 'images/icon-dashboard-primary.svg' %}" alt="">Dashboard</a></li>
+			<li><a href="{% url 'accounts:orders' %}"><img src="{% static 'images/icon-cart-primary.svg' %}" alt="">Orders</a></li>
+			<li><a href="{% url 'accounts:claims' %}"><img src="{% static 'images/icon-downloads-primary.svg' %}" alt="">Damage claims</a></li>
+			<li><a href="{% url 'accounts:addresses' %}"><img src="{% static 'images/icon-location-primary.svg' %}" alt="">Addresses</a></li>
+			<li><a href="{% url 'accounts:details' %}"><img src="{% static 'images/icon-user-primary.svg' %}" alt="">Account details</a></li>
+			<li><a href="{% url 'accounts:wishlist' %}"><img src="{% static 'images/icon-wishlist-primary.svg' %}" alt="">Wishlist</a></li>
+			<li>
+				<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+					<a href="#" onclick="this.closest('form').submit();return false;"><img src="{% static 'images/icon-logout-primary.svg' %}" alt="">Logout</a>
+				</form>
+			</li>
+		</ul>
+	</div>
+</div>

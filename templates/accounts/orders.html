@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load shop_extras %}
+{% block title %}My Orders - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="My Orders" parent_label="My Account" parent_url="/account/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		<div class="order-filters">
+			<div class="filter-tabs">
+				{% for key, label in tabs %}<a href="?status={{ key }}{% if q %}&q={{ q }}{% endif %}" class="{% if status == key %}active{% endif %}">{{ label }}</a>{% endfor %}
+			</div>
+			<form method="get" class="order-search"><input type="hidden" name="status" value="{{ status }}"><input type="text" name="q" value="{{ q }}" placeholder="Search order no. or product"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+		</div>
+		{% for o in orders %}
+		<div class="order-card">
+			<div class="order-card-head">
+				<div><b>{{ o.number }}</b><small>Placed {{ o.created_at|date:"d M Y" }}</small></div>
+				<div class="oc-right"><span class="status-pill status-{{ o.status }}">{{ o.get_status_display }}</span><b>{{ o.total|inr }}</b></div>
+			</div>
+			<div class="order-card-items">
+				{% for i in o.items.all %}
+				<div class="oc-item">{% if i.image_url %}<img src="{{ i.image_url }}" alt="">{% endif %}<span>{{ i.name }}{% if i.size %} <small>({{ i.size }})</small>{% endif %} &times; {{ i.quantity }}</span></div>
+				{% endfor %}
+			</div>
+			<div class="order-card-actions">
+				<a href="{% url 'accounts:order_detail' o.number %}" class="btn-outline-brand btn-sm">View details</a>
+				{% if o.payment_method == 'razorpay' and not o.is_paid and o.status == 'pending' %}<a href="{% url 'orders:pay' o.number %}" class="btn-solid btn-sm">Pay now</a>{% endif %}
+				<form method="post" action="{% url 'accounts:reorder' o.number %}">{% csrf_token %}<button class="link-button" type="submit">Buy again</button></form>
+				{% if o.is_paid %}<a href="{% url 'orders:invoice' o.number %}" target="_blank" rel="noopener">Invoice</a>{% endif %}
+			</div>
+		</div>
+		{% empty %}
+		<div class="account-box text-center"><p>No orders found{% if q or status != 'all' %} for this filter{% endif %}.</p><a href="{% url 'catalog:list' %}" class="btn-solid">Start Shopping</a></div>
+		{% endfor %}
+	</div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Addresses - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="My Addresses" parent_label="My Account" parent_url="/account/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-4">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-8">
+		{% for a in addresses %}
+		<div class="address-card">
+			<strong>{{ a.full_name }}</strong>{% if a.is_default %} <span class="status-pill status-delivered">Default</span>{% endif %}
+			<p style="margin:6px 0 0">{{ a.line1 }}{% if a.line2 %}, {{ a.line2 }}{% endif %}<br>{{ a.city }}, {{ a.state }} - {{ a.pincode }}<br>Phone: {{ a.phone }}</p>
+			<div class="actions">
+				<a href="{% url 'accounts:address_edit' a.pk %}">Edit</a>
+				<form method="post" action="{% url 'accounts:address_delete' a.pk %}" onsubmit="return confirm('Delete this address?')">{% csrf_token %}<button class="link-button" type="submit">Delete</button></form>
+			</div>
+		</div>
+		{% empty %}<p>You have no saved addresses.</p>{% endfor %}
+		<a href="{% url 'accounts:address_new' %}" class="btn-default">Add New Address</a>
+	</div>
+</div></div></div>
+{% endblock %}

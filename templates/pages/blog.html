@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Jewellery Blog: Style, Care &amp; Gift Guides | {{ site.store_name }}{% endblock %}
+{% block meta_description %}Jewellery care tips, styling ideas, size guides and gift inspiration from {{ site.store_name }}.{% endblock %}
+{% block robots %}{% if page.number > 1 or cat %}noindex,follow{% else %}index,follow{% endif %}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Our Blog" %}
+<section class="pro-section" style="padding-top:60px">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:26px">
+			<span class="hero-eyebrow">Journal</span>
+			<h2 class="pro-title">Style, Care &amp; Gift Guides</h2>
+		</div>
+		<div class="blog-chips">
+			<a href="{% url 'content:blog' %}" class="{% if not cat %}active{% endif %}">All</a>
+			{% for key, label in categories %}<a href="?cat={{ key }}" class="{% if cat == key %}active{% endif %}">{{ label }}</a>{% endfor %}
+		</div>
+		<div class="blog-grid">
+			{% for post in page %}
+			<article class="blog-card">
+				<a href="{{ post.get_absolute_url }}" class="blog-card-img">{% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% else %}<img src="{% static 'images/post-1.jpg' %}" alt="" loading="lazy">{% endif %}<span class="blog-tag">{{ post.get_category_display }}</span></a>
+				<div class="blog-card-body">
+					<p class="blog-meta">{{ post.published_at|date:"d M Y" }} &middot; {{ post.reading_minutes }} min read</p>
+					<h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+					<p>{{ post.excerpt }}</p>
+					<a href="{{ post.get_absolute_url }}" class="cc-action">Read article &rarr;</a>
+				</div>
+			</article>
+			{% empty %}<p class="text-center">New posts coming soon.</p>{% endfor %}
+		</div>
+		{% if page.paginator.num_pages > 1 %}
+		<div class="pagination-box"><ul>
+			{% if page.has_previous %}<li><a href="?{% if cat %}cat={{ cat }}&amp;{% endif %}page={{ page.previous_page_number }}">&lsaquo;</a></li>{% endif %}
+			{% for n in page.paginator.page_range %}{% if n == page.number %}<li class="active"><span>{{ n }}</span></li>{% else %}<li><a href="?{% if cat %}cat={{ cat }}&amp;{% endif %}page={{ n }}">{{ n }}</a></li>{% endif %}{% endfor %}
+			{% if page.has_next %}<li><a href="?{% if cat %}cat={{ cat }}&amp;{% endif %}page={{ page.next_page_number }}">&rsaquo;</a></li>{% endif %}
+		</ul></div>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}

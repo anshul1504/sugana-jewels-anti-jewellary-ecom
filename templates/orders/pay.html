@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block title %}Pay for order {{ order.number }} - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with heading="Secure Payment" %}
+<div class="page-cart">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-xl-7 col-lg-8">
+				<div class="account-box text-center">
+					<h2>Order {{ order.number }}</h2>
+					<p class="pay-amount">{{ order.total|inr }}</p>
+					<p>Pay securely with UPI, cards, net banking or wallets. Your order is processed after successful payment.</p>
+
+					{% if error %}
+					<div class="store-message store-message-error" style="text-align:left"><span>{{ error }}</span></div>
+					<a href="{% url 'orders:pay' order.number %}" class="btn-solid">Try Again</a>
+					{% else %}
+					<div id="payError" class="store-message store-message-error" style="display:none;text-align:left"></div>
+					<button type="button" id="payBtn" class="btn-solid" style="cursor:pointer">Pay {{ order.total|inr }} Securely</button>
+					<p id="payStatus" class="product-spec-note" style="margin-top:14px">Opening the payment window...</p>
+					<p class="product-spec-note"><i class="fa-solid fa-lock"></i> Payments are processed by Razorpay. We never see or store your card details.</p>
+					{% endif %}
+					<p style="margin-top:18px"><a href="{% url 'orders:success' order.number %}">Pay later</a> &middot; <a href="{% url 'content:contact' %}">Need help?</a></p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% csrf_token %}
+{% endblock %}
+
+{% block extra_js %}
+{% if not error %}
+{{ rz_options|json_script:"rzp-options" }}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+	var opts = JSON.parse(document.getElementById("rzp-options").textContent);
+	var btn = document.getElementById("payBtn"), status = document.getElementById("payStatus"), errBox = document.getElementById("payError");
+	var token = (document.querySelector("input[name=csrfmiddlewaretoken]") || {}).value;
+
+	function showError(msg) { errBox.textContent = msg; errBox.style.display = "block"; btn.disabled = false; }
+
+	opts.handler = function (resp) {
+		status.textContent = "Confirming your payment...";
+		btn.disabled = true;
+		var body = new URLSearchParams(resp);
+		fetch("{% url 'orders:pay_verify' %}", {
+			method: "POST", credentials: "same-origin",
+			headers: { "X-CSRFToken": token, "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString()
+		}).then(function (r) { return r.json(); }).then(function (d) {
+			if (d.ok) { window.location.href = d.redirect; } else { showError(d.error || "We could not verify the payment."); status.textContent = ""; }
+		}).catch(function () { showError("Network problem while confirming. If money was deducted your order will be confirmed automatically."); });
+	};
+	opts.modal = { ondismiss: function () { status.textContent = "Payment window closed. Click the button to pay when you are ready."; btn.disabled = false; } };
+
+	var rzp = new Razorpay(opts);
+	rzp.on("payment.failed", function (r) { showError((r.error && r.error.description) || "Payment failed. Please try again."); });
+	function open() { btn.disabled = true; status.textContent = "Opening the payment window..."; rzp.open(); }
+	btn.addEventListener("click", open);
+	window.addEventListener("load", function () { setTimeout(open, 400); });
+})();
+</script>
+{% endif %}
+{% endblock %}

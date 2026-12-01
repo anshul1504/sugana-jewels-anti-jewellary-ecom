@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block title %}Your Cart - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with heading="Shopping Cart" %}
+
+<div class="page-cart">
+	<div class="container">
+		{% if lines %}
+		<div class="row">
+			<div class="col-xl-8">
+				<div class="cart-content-box">
+					{% if totals.amount_for_free_shipping > 0 %}
+					<div class="free-ship-bar">Add <strong>{{ totals.amount_for_free_shipping|inr }}</strong> more to get <strong>free shipping</strong>!</div>
+					{% else %}
+					<div class="free-ship-bar">You have unlocked <strong>free shipping</strong> on this order.</div>
+					{% endif %}
+
+					<div class="cart-item-table-box">
+						<form method="post" action="{% url 'orders:update' %}" id="cartForm">
+							{% csrf_token %}
+							<div class="cart-item-table wow fadeInUp">
+								<div class="cart-item-header">
+									<span class="product-header-tag">Product</span>
+									<span class="price-header-tag">Price</span>
+									<span class="quantity-header-tag">Quantity</span>
+									<span class="subtotal-header-tag">Subtotal</span>
+								</div>
+								{% for l in lines %}
+								<div class="cart-item">
+									<div class="cart-item-image-content">
+										<div class="cart-item-image">
+											<figure><a href="{{ l.product.get_absolute_url }}">{% if l.product.main_image %}<img src="{{ l.product.main_image.url }}" alt="">{% else %}<img src="{% static 'images/product-image-1.png' %}" alt="">{% endif %}</a></figure>
+										</div>
+										<div class="cart-item-info-content">
+											<div class="cart-item-title"><p><a href="{{ l.product.get_absolute_url }}">{{ l.product.name }}</a></p></div>
+											{% if l.finish or l.size %}<p class="cart-item-variant">{{ l.finish }}{% if l.finish and l.size %} &middot; {% endif %}{% if l.size %}Size {{ l.size }}{% endif %}</p>{% endif %}
+											<div class="cart-item-price"><p>{{ l.unit_price|inr }}</p></div>
+											<div class="cart-item-remove"><button type="submit" form="rm_{{ forloop.counter }}">Remove</button></div>
+										</div>
+									</div>
+									<div class="cart-item-quantity-total">
+										<div class="cart-item-quantity">
+											{% if l.out_of_stock %}<p class="stock-note out">Out of stock</p>{% else %}
+											<div class="qty-box">
+												<button type="button" class="qty-btn minus"><span>-</span></button>
+												<input type="text" class="qty-input" name="qty_{{ l.key }}" value="{{ l.quantity|stringformat:'02d' }}" readonly>
+												<button type="button" class="qty-btn plus"><span>+</span></button>
+											</div>{% endif %}
+										</div>
+										<div class="cart-item-subtotal"><p>{{ l.total|inr }}</p></div>
+									</div>
+								</div>
+								{% endfor %}
+							</div>
+							<div class="cart-item-buttons wow fadeInUp" data-wow-delay="0.2s">
+								<button type="submit" class="btn-default btn-update">Update Cart</button>
+								<button type="submit" form="clearForm" class="btn-default btn-clear">Clear Cart</button>
+							</div>
+						</form>
+						{% for l in lines %}
+						<form method="post" action="{% url 'orders:remove' %}" id="rm_{{ forloop.counter }}">{% csrf_token %}<input type="hidden" name="key" value="{{ l.key }}"></form>
+						{% endfor %}
+						<form method="post" action="{% url 'orders:clear' %}" id="clearForm">{% csrf_token %}</form>
+					</div>
+
+					{% if suggestions %}
+					<div class="interested-products-box">
+						<div class="interested-products-box-title wow fadeInUp"><h2>You may be interested:</h2></div>
+						<div class="product-item-list">
+							{% for p in suggestions %}{% include "partials/product_card.html" %}{% endfor %}
+						</div>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="col-xl-4">
+				<div class="cart-totals wow fadeInUp" data-wow-delay="0.2s">
+					<h3>Order Summary</h3>
+					<div class="row-line"><span>Subtotal</span><span>{{ totals.subtotal|inr }}</span></div>
+					{% if savings %}<div class="row-line discount"><span>Discount on MRP</span><span>You save {{ savings|inr }}</span></div>{% endif %}
+					{% if totals.discount %}<div class="row-line discount"><span>Coupon ({{ totals.coupon.code }})</span><span>- {{ totals.discount|inr }}</span></div>{% endif %}
+					<div class="row-line"><span>Shipping</span><span>{% if totals.shipping %}{{ totals.shipping|inr }}{% else %}Free{% endif %}</span></div>
+					<div class="row-line total"><span>Total</span><span>{{ totals.total|inr }}</span></div>
+
+					{% if offers and not totals.coupon %}
+					<div class="offer-list">
+						<h4>Available offers</h4>
+						{% for o in offers %}
+						<form method="post" action="{% url 'orders:coupon' %}" class="offer-row">{% csrf_token %}
+							<input type="hidden" name="back" value="/cart/"><input type="hidden" name="coupon" value="{{ o.code }}">
+							<div><strong>{{ o.code }}</strong><small>{{ o.description|default:"Save on your order" }}</small></div>
+							<button type="submit" class="link-button">Apply</button>
+						</form>
+						{% endfor %}
+					</div>
+					{% endif %}
+					<form method="post" action="{% url 'orders:coupon' %}" class="coupon-inline">
+						{% csrf_token %}
+						<input type="hidden" name="back" value="/cart/">
+						{% if totals.coupon %}
+						<input type="text" value="{{ totals.coupon.code }}" disabled>
+						<button type="submit" name="remove" value="1" class="btn-default">Remove</button>
+						{% else %}
+						<input type="text" name="coupon" placeholder="Coupon code">
+						<button type="submit" class="btn-default">Apply</button>
+						{% endif %}
+					</form>
+					<a href="{% url 'orders:checkout' %}" class="btn-solid" style="width:100%;margin-top:20px;text-align:center">Proceed to Checkout</a>
+					<p class="product-spec-note" style="text-align:center">Orders are processed after successful payment. Pan-India shipping &middot; secure UPI payment</p>
+				</div>
+			</div>
+		</div>
+		{% else %}
+		<div class="cart-empty">
+			<h2>Your cart is empty</h2>
+			<p>Looks like you have not added any jewellery yet.</p>
+			<a href="{% url 'catalog:list' %}" class="btn-default">Start Shopping</a>
+		</div>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Offers, Sales &amp; Coupon Codes | {{ site.store_name }}{% endblock %}
+{% block meta_description %}Current offers, sales and coupon codes on anti-tarnish and demi-fine jewellery at {{ site.store_name }}.{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Offers" %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:36px">
+			<span class="hero-eyebrow">Save more</span>
+			<h2 class="pro-title">Current Offers</h2>
+			<p class="pro-lead center">Live sales apply automatically. Coupon codes can be applied in your cart.</p>
+		</div>
+		{% if sales %}
+		<h3 class="offer-sub">Sales running now</h3>
+		<div class="contact-cards">
+			{% for s in sales %}
+			<a class="contact-card" href="{% url 'catalog:sale' s.slug %}"><span class="cc-icon"><i class="fa-solid fa-tag"></i></span><h3>{{ s.name }}</h3><p>{{ s.tagline|default:"Special prices on selected jewellery" }}</p><span class="cc-action">Shop the sale &rarr;</span></a>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% if coupons %}
+		<h3 class="offer-sub">Coupon codes</h3>
+		<div class="contact-cards">
+			{% for c in coupons %}
+			<div class="contact-card"><span class="coupon-code" data-copy="{{ c.code }}">{{ c.code }}</span><h3>{% if c.discount_type == "percent" %}{{ c.value|floatformat:"-2" }}% off{% else %}&#8377;{{ c.value|floatformat:"-2" }} off{% endif %}</h3><p>{{ c.description|default:"Apply at checkout" }}{% if c.min_order %}<br>On orders above &#8377;{{ c.min_order|floatformat:"0" }}{% endif %}</p></div>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% if not sales and not coupons %}
+		<div class="account-box" style="text-align:center"><h3>No live offers right now</h3><p>New offers are announced regularly. Follow us on Instagram or check back soon.</p><a class="btn-default" href="{% url 'catalog:list' %}">Browse jewellery</a></div>
+		{% endif %}
+		<p class="center-link" style="margin-top:30px">Free shipping on orders above &#8377;{{ site.free_shipping_above|floatformat:"0" }}.</p>
+	</div>
+</section>
+{% endblock %}

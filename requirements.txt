@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+Pillow>=10
+requests>=2.31
+whitenoise>=6.6
+gunicorn>=22
+psycopg[binary]>=3.1
+django-jazzmin>=3.0,<4

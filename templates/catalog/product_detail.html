@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% load static shop_extras store_extras %}
+{% block title %}{{ product.name }} | {{ product.category.name }} | {{ site.store_name }}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_title %}{{ product.name }}{% endblock %}
+{% block og_description %}{{ product.short_description|default:product.name }} Rs {{ product.final_price|floatformat:"0" }}.{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ product.name|jsonstr }},"sku":{{ product.sku|jsonstr }},"description":{{ product.short_description|default:product.name|jsonstr }},"category":{{ product.category.name|jsonstr }},"brand":{"@type":"Brand","name":{{ site.store_name|jsonstr }}},{% if product.main_image %}"image":[{% for im in images %}"{{ request.scheme }}://{{ request.get_host }}{{ im.image.url }}"{% if not forloop.last %},{% endif %}{% endfor %}],{% endif %}{% if rating.count %}"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ rating.avg }}","reviewCount":"{{ rating.count }}"},{% endif %}"offers":{"@type":"Offer","url":"{{ request.scheme }}://{{ request.get_host }}{{ request.path }}","priceCurrency":"INR","price":"{{ product.final_price|floatformat:2 }}","availability":"https://schema.org/{% if product.in_stock %}InStock{% else %}OutOfStock{% endif %}","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":{{ site.store_name|jsonstr }}}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ request.scheme }}://{{ request.get_host }}/"},{"@type":"ListItem","position":2,"name":{{ product.category.name|jsonstr }},"item":"{{ request.scheme }}://{{ request.get_host }}/shop/category/{{ product.category.slug }}/"},{"@type":"ListItem","position":3,"name":{{ product.name|jsonstr }}}]}</script>
+{% endblock %}
+{% block og_image %}{% if product.main_image %}{{ request.scheme }}://{{ request.get_host }}{{ product.main_image.url }}{% endif %}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-light page-header-slim" style="{% if product_cover %}--cover:url({{ product_cover }}){% else %}{% cover_style product.category.slug %}{% endif %}">
+	<div class="container"><div class="page-header-box">
+		<a class="hero-eyebrow" href="{% url 'catalog:category' product.category.slug %}">{{ product.category.name }}</a>
+		<nav><ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+			<li class="breadcrumb-item"><a href="{% url 'catalog:list' %}">Shop</a></li>
+			<li class="breadcrumb-item"><a href="{% url 'catalog:category' product.category.slug %}">{{ product.category.name }}</a></li>
+			<li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+		</ol></nav>
+	</div></div>
+</div>
+<div class="page-product-single">
+	<div class="container">
+		<div class="row"><div class="col-lg-12">
+			<div class="page-product-single-content">
+				
+
+				<div class="product-single-info-box">
+					<div class="product-single-image-box wow fadeInUp">
+						<div class="swiper product-single-image-slider">
+							<div class="swiper-wrapper">
+								{% for img in images %}
+								<div class="swiper-slide"><figure><img src="{{ img.image.url }}" alt="{{ product.name }}"></figure></div>
+								{% empty %}
+								<div class="swiper-slide"><figure><img src="{% static 'images/product-image-1.png' %}" alt=""></figure></div>
+								{% endfor %}
+							</div>
+						</div>
+						<div class="swiper product-single-image-item">
+							<div class="swiper-wrapper">
+								{% for img in images %}
+								<div class="swiper-slide"><figure class="imgae-anime"><img src="{{ img.image.url }}" alt="{{ product.name }}"></figure></div>
+								{% empty %}
+								<div class="swiper-slide"><figure class="imgae-anime"><img src="{% static 'images/product-image-1.png' %}" alt=""></figure></div>
+								{% endfor %}
+							</div>
+						</div>
+					</div>
+
+					<div class="product-single-info-content">
+						<div class="product-single-title wow fadeInUp">
+							<h1>{{ product.name }}</h1>
+							<span>{{ product.category.name }}</span>
+							{% if rating.count %}
+							<div class="rating-line">{{ rating.avg|stars }} <small>{{ rating.avg }} ({{ rating.count }} review{{ rating.count|pluralize }})</small></div>
+							{% endif %}
+						</div>
+
+						<div class="product-single-description wow fadeInUp" data-wow-delay="0.2s">
+							<p>{{ product.short_description|default:product.description|truncatewords:45 }}</p>
+						</div>
+
+						{% if product.active_sale %}
+						<div class="sale-strip kind-{{ product.active_sale.kind }}"><strong>{{ product.active_sale.badge }}</strong> <span>{{ product.active_sale.name }}</span>
+							{% if product.active_sale.show_countdown and product.active_sale.ends_at %}<span class="sale-timer">Ends in <b class="js-countdown" data-end="{{ product.active_sale.ends_at|date:'c' }}"></b></span>{% endif %}</div>
+						{% endif %}
+						<div class="product-single-price wow fadeInUp" data-wow-delay="0.4s">
+							<h2>{{ product.final_price|inr }}{% if product.discount_percent %} <sub>{{ product.display_mrp|inr }}</sub> <small style="color:#8B1A1A;font-size:.55em">{{ product.discount_percent }}% OFF</small>{% endif %}</h2>
+							{% if product.discount_percent %}<span class="you-save">You save {{ product.savings|inr }} ({{ product.discount_percent }}% off)</span>{% endif %}
+							<span>Inclusive of all taxes</span>
+							{% if not product.in_stock %}<p class="stock-note out">Currently out of stock</p>
+							{% elif product.stock <= 5 %}<p class="stock-note low">Hurry! Only {{ product.stock }} left</p>{% endif %}
+						</div>
+
+						<form method="post" action="{% url 'orders:add' product.id %}" id="addForm">
+							{% csrf_token %}
+							{% if product.finishes %}
+							<div class="product-single-details-list wow fadeInUp" data-wow-delay="0.5s">
+								<h3>Finish / Colour</h3>
+								<ul>
+									{% for f in product.finishes %}
+									<li><input type="radio" id="finish_{{ forloop.counter }}" name="finish" value="{{ f }}" {% if forloop.first %}checked{% endif %}><label for="finish_{{ forloop.counter }}">{{ f }}</label></li>
+									{% endfor %}
+								</ul>
+							</div>
+							{% endif %}
+							{% if product.sizes %}
+							<div class="product-single-details-list wow fadeInUp" data-wow-delay="0.55s">
+								<h3>Size</h3>
+								<ul>
+									{% for s in product.sizes %}
+									<li><input type="radio" id="size_{{ forloop.counter }}" name="size" value="{{ s }}" {% if product.size_stock and not product.size_stock|get_item:s %}disabled{% elif forloop.first and product.sizes|length == 1 %}checked{% endif %}><label for="size_{{ forloop.counter }}"{% if product.size_stock and not product.size_stock|get_item:s %} class="disabled" title="Sold out"{% endif %}>{{ s }}</label></li>
+									{% endfor %}
+								</ul>
+							</div>
+							{% endif %}
+
+							{% if product.in_stock %}
+							<div class="product-single-content-body wow fadeInUp" data-wow-delay="0.6s">
+								<div class="qty-box">
+									<button type="button" class="qty-btn minus">-</button>
+									<input type="text" class="qty-input" name="quantity" value="01" readonly>
+									<button type="button" class="qty-btn plus">+</button>
+								</div>
+								<div class="product-single-content-btn">
+									<button type="submit" class="btn-default">Add To Cart</button>
+									<button type="submit" name="buy_now" value="1" class="btn-default btn-highlighted product-buy-now">Buy Now</button>
+								</div>
+								<div class="product-single-action">
+									<ul>
+										<li>
+											<button type="submit" form="wishlistForm" title="{% if in_wishlist %}Remove from{% else %}Add to{% endif %} wishlist" aria-label="Wishlist"><img src="{% static 'images/icon-wishlist-primary.svg' %}" alt=""></button>
+										</li>
+									</ul>
+								</div>
+							</div>
+							{% endif %}
+						</form>
+						<form method="post" action="{% url 'accounts:wishlist_toggle' product.id %}" id="wishlistForm">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"></form>
+
+						<div class="delivery-note wow fadeInUp">
+							<h4>Delivery &amp; returns</h4>
+							<ul>
+								<li>Pan-India shipping. Orders are processed after successful payment.</li>
+								<li>Tracking details are shared once your order is dispatched.</li>
+								<li>Returns are accepted only for damaged products - report with an unboxing video within 24 hours of delivery.</li>
+								<li>Colours may slightly vary due to lighting and screen settings.</li>
+							</ul>
+						</div>
+
+						<div class="product-single-content-footer wow fadeInUp" data-wow-delay="0.8s">
+							<div class="product-shipping-box">
+								<ul>
+									<li><img src="{% static 'images/icon-product-shipping-1.svg' %}" alt="">Pan-India shipping &middot; free above {{ site.free_shipping_above|inr }}</li>
+									<li><img src="{% static 'images/icon-product-shipping-2.svg' %}" alt="">Secure online payment (UPI)</li>
+									<li><img src="{% static 'images/icon-product-shipping-3.svg' %}" alt="">Premium Anti-Tarnish &amp; Demi-Fine jewellery</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="product-single-review-box wow fadeInUp" data-wow-delay="0.2s" id="reviews">
+					<div class="product-single-review-tab tab-content" id="missionvision">
+						<div class="product-step-nav">
+							<ul class="nav nav-tabs" id="mvTab" role="tablist">
+								<li class="nav-item" role="presentation"><button class="nav-link active" id="first-tab" data-bs-toggle="tab" data-bs-target="#first" type="button" role="tab" aria-controls="first" aria-selected="true">Description</button></li>
+								<li class="nav-item" role="presentation"><button class="nav-link" id="second-tab" data-bs-toggle="tab" data-bs-target="#second" type="button" role="tab" aria-controls="second" aria-selected="false">Additional Information</button></li>
+								<li class="nav-item" role="presentation"><button class="nav-link" id="third-tab" data-bs-toggle="tab" data-bs-target="#third" type="button" role="tab" aria-controls="third" aria-selected="false">Reviews ({{ rating.count }})</button></li>
+							</ul>
+						</div>
+
+						<div class="product-tab-item-box tab-pane fade show active" id="first" role="tabpanel">
+							<div class="product-tab-item-content">
+								{{ product.description|linebreaks }}
+								{% if product.care_instructions %}<h4>Care instructions</h4>{{ product.care_instructions|linebreaks }}{% endif %}
+							</div>
+						</div>
+
+						<div class="product-tab-item-box tab-pane fade" id="second" role="tabpanel">
+							<div class="product-additional-content">
+								<div class="product-additional-content-title"><h2>Additional Information</h2></div>
+								<div class="product-additional-info-table">
+									<table>
+										<tr><td><b>Product Type</b></td><td>{{ product.category.name }}</td></tr>
+										<tr><td><b>Material</b></td><td>{{ product.get_material_display }}</td></tr>
+										{% if product.plating %}<tr><td><b>Plating</b></td><td>{{ product.plating }}</td></tr>{% endif %}
+										{% if product.stone_type != 'none' %}<tr><td><b>Stone / Style</b></td><td>{{ product.get_stone_type_display }}</td></tr>{% endif %}
+										{% if product.finishes %}<tr><td><b>Finishes</b></td><td>{{ product.finishes|join:", " }}</td></tr>{% endif %}
+										{% if product.sizes %}<tr><td><b>Sizes</b></td><td>{{ product.sizes|join:", " }}</td></tr>{% endif %}
+										{% if product.weight_grams %}<tr><td><b>Weight</b></td><td>{{ product.weight_grams }} g</td></tr>{% endif %}
+										<tr><td><b>SKU</b></td><td>{{ product.sku }}</td></tr>
+									</table>
+								</div>
+							</div>
+						</div>
+
+						<div class="product-tab-item-box tab-pane fade" id="third" role="tabpanel">
+							<div class="product-review-from-content">
+								<div class="customer-review-list">
+									{% for r in reviews %}
+									<div class="customer-review-item">
+										<div class="icon-box review-avatar">{{ r.name|slice:":1"|upper }}</div>
+										<div class="customer-review-item-body">
+											<div class="customer-review-item-content">
+												<p><span>{{ r.name }}</span> - {{ r.created_at|date:"M d, Y" }}{% if r.verified_purchase %}<em class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified purchase</em>{% endif %}</p>
+												<p>{{ r.comment }}</p>
+											</div>
+											<div class="customer-review-item-rating">{{ r.rating|stars }}</div>
+										</div>
+									</div>
+									{% empty %}
+									<p>No reviews yet. Be the first to review this piece!</p>
+									{% endfor %}
+								</div>
+
+								<div class="review-form">
+									<div class="review-form-content"><h3>Write a review</h3></div>
+									{% if review_state == 'ok' %}
+									<form action="{% url 'catalog:review' product.slug %}" method="POST">
+										{% csrf_token %}
+										<p class="product-spec-note">Reviewing as <b>{{ user.get_full_name|default:user.username }}</b> - verified purchase.</p>
+										<div class="row">
+											<div class="form-group col-md-12 mb-3">
+												<div class="star-input" role="radiogroup" aria-label="Your rating">
+													{% for n in "54321" %}
+													<input type="radio" id="rate{{ n }}" name="rating" value="{{ n }}" {% if n == "5" %}checked{% endif %}><label for="rate{{ n }}" title="{{ n }} stars"><i class="fa-solid fa-star"></i></label>
+													{% endfor %}
+												</div>
+											</div>
+											<div class="form-group col-md-12 mb-4"><textarea name="comment" class="form-control" rows="4" placeholder="Share your experience with this piece" required minlength="5"></textarea></div>
+											<div class="col-md-12"><button type="submit" class="btn-default">Submit Review</button></div>
+										</div>
+									</form>
+									{% elif review_state == 'anon' %}
+									<div class="review-lock"><p>Please log in to review a product you have purchased.</p><a href="{% url 'accounts:login' %}" class="btn-solid js-open-auth" data-tab="login" data-next="{{ request.path }}#reviews">Login to Review</a></div>
+									{% elif review_state == 'already' %}
+									<div class="review-lock"><p>You have already reviewed this product. Thank you!</p></div>
+									{% else %}
+									<div class="review-lock"><p>Only customers who have received this product can review it. Reviews help others choose with confidence.</p></div>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div></div>
+	</div>
+</div>
+
+{% if related %}
+<div class="related-products">
+	<div class="container">
+		<div class="row section-row"><div class="col-lg-12">
+			<div class="section-title section-title-center">
+				<span class="section-sub-title wow fadeInUp">You may also like</span>
+				<h2 class="text-anime-style-3" data-cursor="-opaque">More From {{ product.category.name }}</h2>
+			</div>
+		</div></div>
+		<div class="row"><div class="col-lg-12">
+			<div class="product-item-list home-grid">
+				{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}
+			</div>
+		</div></div>
+	</div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* keep the cart's max quantity in sync with stock */
+(function () {
+	var max = {{ max_qty|default:10 }};
+	document.querySelectorAll('.qty-box .plus').forEach(function (b) {
+		b.addEventListener('click', function () {
+			var input = b.closest('.qty-box').querySelector('.qty-input');
+			if (parseInt(input.value, 10) > max) { input.value = String(max).padStart(2, '0'); }
+		});
+	});
+	var form = document.getElementById('addForm');
+	if (form) {
+		form.addEventListener('submit', function (e) {
+			var sizes = form.querySelectorAll('input[name=size]');
+			if (sizes.length && !form.querySelector('input[name=size]:checked')) {
+				e.preventDefault();
+				alert('Please choose a size');
+			}
+		});
+	}
+})();
+</script>
+{% endblock %}

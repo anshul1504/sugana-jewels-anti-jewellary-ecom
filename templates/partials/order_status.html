@@ -1,0 +1,29 @@
+{% load shop_extras %}
+<div class="account-box">
+	<h3>Order {{ order.number }} <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span></h3>
+	<p>Placed on {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+	{% if order.status != 'cancelled' and order.status != 'returned' %}
+	<div class="order-timeline">
+		<span class="done">Placed</span>
+		<span class="{% if order.status == 'confirmed' or order.status == 'packed' or order.status == 'shipped' or order.status == 'delivered' %}done{% endif %}">Confirmed</span>
+		<span class="{% if order.status == 'packed' or order.status == 'shipped' or order.status == 'delivered' %}done{% endif %}">Packed</span>
+		<span class="{% if order.status == 'shipped' or order.status == 'delivered' %}done{% endif %}">Shipped</span>
+		<span class="{% if order.status == 'delivered' %}done{% endif %}">Delivered</span>
+	</div>
+	{% endif %}
+	{% if order.tracking_number %}<p><strong>{{ order.courier|default:"Courier" }}</strong> tracking no.: {{ order.tracking_number }}</p>{% endif %}
+
+	{% for i in order.items.all %}
+	<div style="display:flex;justify-content:space-between;padding:6px 0">
+		<span>{{ i.name }} &times; {{ i.quantity }}{% if i.finish %} <small>({{ i.finish }}{% if i.size %}, {{ i.size }}{% endif %})</small>{% endif %}</span>
+		<span>{{ i.line_total|inr }}</span>
+	</div>
+	{% endfor %}
+	<hr>
+	<div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>{{ order.total|inr }}</span></div>
+	<p>Payment: {{ order.get_payment_method_display }} - {% if order.is_paid %}<span class="status-pill status-delivered">Paid</span>{% else %}<span class="status-pill status-pending">Pending</span>{% endif %}</p>
+	{% if order.payment_method == 'razorpay' and not order.is_paid and order.status != 'cancelled' %}<p><a class="btn-solid" href="{% url 'orders:pay' order.number %}">Pay {{ order.total|inr }} Now</a></p>{% endif %}
+	{% if order.is_paid %}<p><a href="{% url 'orders:invoice' order.number %}" target="_blank" rel="noopener">Download / print invoice</a></p>{% endif %}
+	<p style="margin-top:14px">Delivering to: {{ order.full_name }}, {{ order.address_lines|join:", " }}</p>
+</div>

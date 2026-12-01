@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static store_extras %}
+{% block title %}{{ post.title }} | {{ site.store_name }}{% endblock %}
+{% block meta_description %}{{ post.seo_description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.seo_description }}{% endblock %}
+{% block og_image %}{% if post.image %}{{ request.scheme }}://{{ request.get_host }}{{ post.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-sugana.png' %}{% endif %}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ post.title|jsonstr }},"description":{{ post.seo_description|jsonstr }},{% if post.image %}"image":"{{ request.scheme }}://{{ request.get_host }}{{ post.image.url }}",{% endif %}"datePublished":"{{ post.published_at|date:'c' }}","dateModified":"{{ post.published_at|date:'c' }}","author":{"@type":"Organization","name":{{ site.store_name|jsonstr }}},"publisher":{"@type":"Organization","name":{{ site.store_name|jsonstr }},"logo":{"@type":"ImageObject","url":"{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-sugana.png' %}"}},"mainEntityOfPage":"{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ request.scheme }}://{{ request.get_host }}/"},{"@type":"ListItem","position":2,"name":"Blog","item":"{{ request.scheme }}://{{ request.get_host }}/blog/"},{"@type":"ListItem","position":3,"name":{{ post.title|jsonstr }}}]}</script>
+{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Blog" parent_label="Our Blog" parent_url="/blog/" %}
+<section class="pro-section" style="padding-top:50px">
+	<div class="container"><div class="row justify-content-center"><div class="col-lg-9 col-xl-8">
+		<article class="blog-article">
+			<span class="blog-tag static">{{ post.get_category_display }}</span>
+			<h1>{{ post.title }}</h1>
+			<p class="blog-meta">{{ post.published_at|date:"d M Y" }} &middot; {{ post.reading_minutes }} min read &middot; By {{ post.author }}</p>
+			{% if post.image %}<figure class="blog-hero"><img src="{{ post.image.url }}" alt="{{ post.title }}"></figure>{% endif %}
+			<div class="blog-body">{{ post.body|blogfmt }}</div>
+			<div class="blog-share">
+				<span>Share:</span>
+				<a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+				<a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+				<a href="https://pinterest.com/pin/create/button/?url={{ request.build_absolute_uri|urlencode }}&amp;description={{ post.title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+			</div>
+			<div class="blog-cta"><div><h3>Love what you read?</h3><p>Browse our anti-tarnish and demi-fine collection.</p></div><a class="btn-default" href="{% url 'catalog:list' %}">Shop jewellery</a></div>
+		</article>
+	</div></div></div>
+</section>
+{% if others %}
+<section class="pro-section pro-section-tint" style="padding:60px 0">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:30px"><h2 class="pro-title">More to Read</h2></div>
+		<div class="blog-grid">
+			{% for post in others %}
+			<article class="blog-card">
+				<a href="{{ post.get_absolute_url }}" class="blog-card-img">{% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}<span class="blog-tag">{{ post.get_category_display }}</span></a>
+				<div class="blog-card-body"><p class="blog-meta">{{ post.reading_minutes }} min read</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><a href="{{ post.get_absolute_url }}" class="cc-action">Read article &rarr;</a></div>
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+{% endblock %}

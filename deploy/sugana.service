@@ -1,0 +1,14 @@
+[Unit]
+Description=Sugana Jewels (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=sugana
+Group=sugana
+WorkingDirectory=/srv/sugana
+ExecStart=/srv/sugana/venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --timeout 60 --access-logfile - --error-logfile -
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

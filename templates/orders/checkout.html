@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block title %}Checkout - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with heading="Checkout" parent_label="Cart" parent_url="/cart/" %}
+
+<div class="page-checkout">
+	<div class="container">
+		<form method="post" novalidate>
+			{% csrf_token %}
+			<div class="row">
+				<div class="col-xl-7">
+					<div class="checkout-form-box">
+						{% if not user.is_authenticated %}
+						<div class="free-ship-bar">Have an account? <a href="{% url 'accounts:login' %}?next=/checkout/" class="js-open-auth" data-tab="login" data-next="/checkout/"><b>Log in</b></a> for faster checkout and order tracking. Or just continue as a guest.</div>
+						{% endif %}
+
+						<div class="checkout-bill-address-box wow fadeInUp" data-wow-delay="0.2s">
+							<div class="checkout-bill-address-title"><h2>Delivery details</h2></div>
+
+							{% if saved_addresses %}
+							<div class="saved-address-list">
+								{% for a in saved_addresses %}<a href="?address={{ a.id }}">{{ a.full_name }}, {{ a.city }} {{ a.pincode }}</a>{% endfor %}
+							</div>
+							{% endif %}
+
+							{% if form.non_field_errors %}<div class="store-message store-message-error">{{ form.non_field_errors }}</div>{% endif %}
+
+							<div class="checkout-bill-address-form">
+								<div class="row">
+									{% include "partials/field.html" with field=form.full_name col="col-md-6" %}
+									{% include "partials/field.html" with field=form.phone col="col-md-6" %}
+									{% include "partials/field.html" with field=form.email %}
+									{% include "partials/field.html" with field=form.line1 %}
+									{% include "partials/field.html" with field=form.line2 %}
+									{% include "partials/field.html" with field=form.city col="col-md-4" %}
+									{% include "partials/field.html" with field=form.state col="col-md-4" %}
+									{% include "partials/field.html" with field=form.pincode col="col-md-4" %}
+									{% include "partials/field.html" with field=form.notes %}
+									<div class="form-group col-lg-12 mb-3 gift-box">
+										<div class="checkout-form-checkbox">
+											<input type="checkbox" id="is_gift" name="is_gift" {% if form.is_gift.value %}checked{% endif %}>
+											<label for="is_gift"><i class="fa-solid fa-gift"></i> This is a gift <small>(packed as a gift, price slip left out)</small></label>
+										</div>
+										<div class="gift-fields" id="giftFields" {% if not form.is_gift.value %}hidden{% endif %}>
+											<input type="text" class="form-control" name="gift_from" maxlength="80" placeholder="From (name on the card)" value="{{ form.gift_from.value|default:'' }}">
+											<textarea class="form-control" name="gift_message" maxlength="250" rows="3" placeholder="Your gift message (optional, up to 250 characters)">{{ form.gift_message.value|default:'' }}</textarea>
+										</div>
+									</div>
+									<script>document.getElementById("is_gift").addEventListener("change",function(){document.getElementById("giftFields").hidden=!this.checked;});</script>
+									{% if user.is_authenticated %}
+									<div class="form-group col-lg-12 mb-3 checkout-form-checkbox">
+										<input type="checkbox" id="save_address" name="save_address" checked>
+										<label for="save_address">Save this address for next time</label>
+									</div>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xl-5">
+					<div class="page-single-sidebar right-side-sidebar">
+						<div class="checkout-sidebar-box wow fadeInUp" data-wow-delay="0.2s">
+							<div class="product-total-order-box">
+								<div class="product-total-order-title"><h3>Your Order</h3></div>
+								<div class="product-total-order-list">
+									<div class="product-total-item-tag-list">
+										<span class="product-total-item-tag">Product</span>
+										<span class="product-total-item-tag">Subtotal</span>
+									</div>
+									{% for l in lines %}
+									<div class="product-total-item">
+										<div class="product-total-item-header">
+											<div class="product-total-item-image"><figure>{% if l.product.main_image %}<img src="{{ l.product.main_image.url }}" alt="">{% endif %}</figure></div>
+											<div class="product-total-item-title">
+												<p>{{ l.product.name }} &times; {{ l.quantity }}</p>
+												{% if l.finish or l.size %}<p class="cart-item-variant">{{ l.finish }}{% if l.finish and l.size %} &middot; {% endif %}{% if l.size %}Size {{ l.size }}{% endif %}</p>{% endif %}
+											</div>
+										</div>
+										<div class="product-total-item-subtotal"><p>{{ l.total|inr }}</p></div>
+									</div>
+									{% endfor %}
+
+									<div class="cart-totals" style="margin-top:20px">
+										<div class="row-line"><span>Subtotal</span><span>{{ totals.subtotal|inr }}</span></div>
+										{% if savings %}<div class="row-line discount"><span>Discount on MRP</span><span>You save {{ savings|inr }}</span></div>{% endif %}
+										{% if totals.discount %}<div class="row-line discount"><span>Coupon ({{ totals.coupon.code }})</span><span>- {{ totals.discount|inr }}</span></div>{% endif %}
+										<div class="row-line"><span>Shipping</span><span>{% if totals.shipping %}{{ totals.shipping|inr }}{% else %}Free{% endif %}</span></div>
+										<div class="row-line total"><span>Total</span><span>{{ totals.total|inr }}</span></div>
+									</div>
+
+									<p class="product-spec-note">Please record an unboxing video when you open your parcel - returns and refunds are accepted only for damaged products reported within 24 hours of delivery.</p>
+									<h4 style="margin-top:24px">Payment</h4>
+									<div class="payment-options">
+										{% for value, label, help in payment_options %}
+										<label class="payment-option">
+											<input type="radio" name="payment_method" value="{{ value }}" {% if value == payment_method or forloop.first and not payment_method %}checked{% endif %}>
+											<span>{{ label }}<small>{{ help }}{% if value == 'upi' and site.upi_id %} Pay to UPI ID <b>{{ site.upi_id }}</b> after placing the order.{% endif %}</small></span>
+										</label>
+										{% endfor %}
+									</div>
+									{% if form.payment_method.errors %}<span class="field-error">Please choose a payment method.</span>{% endif %}
+								</div>
+							</div>
+
+							<div class="place-order-btn" style="margin-top:20px">
+								<button type="submit" class="btn-solid" style="width:100%;text-align:center;cursor:pointer">{% if payment_method == 'razorpay' %}Continue to Secure Payment{% else %}Place Order{% endif %}</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+
+		<form method="post" action="{% url 'orders:coupon' %}" class="coupon-inline" style="max-width:520px;margin-top:24px">
+			{% csrf_token %}
+			<input type="hidden" name="back" value="/checkout/">
+			{% if totals.coupon %}
+			<input type="text" value="{{ totals.coupon.code }}" disabled>
+			<button type="submit" name="remove" value="1" class="btn-default">Remove coupon</button>
+			{% else %}
+			<input type="text" name="coupon" placeholder="Have a coupon code?">
+			<button type="submit" class="btn-default">Apply</button>
+			{% endif %}
+		</form>
+	</div>
+</div>
+{% endblock %}

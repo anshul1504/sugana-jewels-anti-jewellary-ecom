@@ -1,0 +1,25 @@
+# secrets and local data - never commit these
+.env
+db.sqlite3*
+*.sqlite3
+*.bak*
+
+# generated / large
+__pycache__/
+*.pyc
+staticfiles/
+venv/
+.venv/
+*.log
+media/*
+!media/.gitkeep
+
+# raw client photos used only when importing the catalogue, and the original (licensed) theme source
+catalog_import*/
+cignet/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

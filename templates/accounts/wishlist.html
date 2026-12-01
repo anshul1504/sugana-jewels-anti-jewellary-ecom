@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static shop_extras %}
+{% block title %}Wishlist - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="My Wishlist" %}
+<div class="page-account-wishlist"><div class="container"><div class="row">
+	{% if user.is_authenticated %}<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>{% endif %}
+	<div class="{% if user.is_authenticated %}col-lg-9{% else %}col-lg-12{% endif %}">
+		{% if not user.is_authenticated %}
+		<div class="cart-empty"><h2>Your wishlist</h2><p>Log in to save pieces you love and find them later.</p><a href="{% url 'accounts:login' %}?next=/account/wishlist/" class="btn-default js-open-auth" data-tab="login" data-next="/account/wishlist/">Login / Register</a></div>
+		{% else %}
+		<div class="wishlist-content-box">
+			<div class="wishlist-item-table wow fadeInUp">
+				{% for it in items %}{% with p=it.product %}
+				<div class="wishlist-item">
+					<div class="wishlist-item-image-content">
+						<div class="wishlist-item-image"><figure><a href="{{ p.get_absolute_url }}">{% if p.main_image %}<img src="{{ p.main_image.url }}" alt="">{% endif %}</a></figure></div>
+						<div class="wishlist-item-info-content">
+							<div class="wishlist-item-title"><p><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></p></div>
+							<div class="wishlist-item-price"><p>{% if p.discount_percent %}<span>{{ p.display_mrp|inr }}</span> {% endif %}{{ p.final_price|inr }}</p>{% if p.discount_percent %}<p>{{ p.discount_percent }}% OFF</p>{% endif %}</div>
+						</div>
+					</div>
+					<div class="wishlist-item-status-action">
+						<div class="wishlist-item-status"><p>{% if p.in_stock %}In Stock{% else %}Out of Stock{% endif %}</p></div>
+						<div class="wishlist-item-action" style="display:flex;gap:12px;align-items:center">
+							{% if p.in_stock %}<form method="post" action="{% url 'orders:add' p.id %}">{% csrf_token %}<input type="hidden" name="next" value="/account/wishlist/">{% if p.sizes|length > 1 %}<a href="{{ p.get_absolute_url }}" class="btn-default">Select</a>{% else %}<button class="btn-default" type="submit">Add to cart</button>{% endif %}</form>{% endif %}
+							<form method="post" action="{% url 'accounts:wishlist_toggle' p.id %}">{% csrf_token %}<input type="hidden" name="next" value="/account/wishlist/"><button class="link-button" type="submit" aria-label="Remove"><i class="fa-regular fa-trash-can"></i></button></form>
+						</div>
+					</div>
+				</div>
+				{% endwith %}{% empty %}<p>Your wishlist is empty. Tap the heart on any product to save it.</p>{% endfor %}
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</div></div></div>
+{% endblock %}

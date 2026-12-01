@@ -1,0 +1,48 @@
+{% extends "admin/index.html" %}
+{% load shop_extras %}
+{% block extrastyle %}{{ block.super }}
+<style>
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.dash .card{background:#fff;border:1px solid #e6d8c9;border-radius:12px;padding:14px 16px}
+.dash .card b{display:block;font-size:22px;color:#8a5524}
+.dash .card span{color:#6f5b4e;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.dash .card.alert b{color:#a11}
+.dash-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+.dash-cols .panel{background:#fff;border:1px solid #e6d8c9;border-radius:12px;padding:14px 16px}
+.dash-cols h3{margin:0 0 8px;font-size:15px;color:#3d2a20}
+.dash-cols table{width:100%}.dash-cols td{padding:5px 0;border-bottom:1px solid #f1e6da;font-size:13px}
+.dash-links a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:20px;background:#b3773e;color:#fff;font-size:13px}
+</style>{% endblock %}
+{% block content %}
+<div class="dash">
+  <div class="card"><b>{{ dash.today.orders }}</b><span>Orders today</span></div>
+  <div class="card"><b>{{ dash.today.revenue|inr }}</b><span>Paid revenue today</span></div>
+  <div class="card"><b>{{ dash.week.orders }} / {{ dash.week.revenue|inr }}</b><span>Last 7 days (orders / paid)</span></div>
+  <div class="card"><b>{{ dash.month.orders }} / {{ dash.month.revenue|inr }}</b><span>Last 30 days (orders / paid)</span></div>
+  <div class="card {% if dash.to_ship %}alert{% endif %}"><b>{{ dash.to_ship }}</b><span>To pack &amp; ship</span></div>
+  <div class="card"><b>{{ dash.shipped }}</b><span>On the way</span></div>
+  <div class="card {% if dash.awaiting_payment %}alert{% endif %}"><b>{{ dash.awaiting_payment }}</b><span>Awaiting payment</span></div>
+  <div class="card {% if dash.open_claims %}alert{% endif %}"><b>{{ dash.open_claims }}</b><span>Open damage claims</span></div>
+  <div class="card"><b>{{ dash.new_customers }}</b><span>New customers (7 days)</span></div>
+  <div class="card"><b>{{ dash.online_pieces }} / {{ dash.offline_pieces }}</b><span>Pieces: website / store</span></div>
+</div>
+<p class="dash-links">
+  <a href="{% url 'admin:orders_order_changelist' %}">Orders</a>
+  <a href="{% url 'admin:catalog_stockadjustment_add' %}">Offline sale / stock adjustment</a>
+  <a href="{% url 'admin:catalog_product_import_stock' %}">Import stock CSV</a>
+  <a href="{% url 'admin:orders_damageclaim_changelist' %}">Damage claims</a>
+  <a href="{% url 'admin:orders_coupon_changelist' %}">Coupons</a>
+  <a href="{% url 'admin:content_sitesettings_changelist' %}">Site settings</a>
+</p>
+<div class="dash-cols">
+  <div class="panel"><h3>Website - low stock (&le; {{ dash.threshold }}) &middot; {{ dash.out_online }} sold out</h3>
+    <table>{% for p in dash.low_online %}<tr><td><a href="{% url 'admin:catalog_product_change' p.pk %}">{{ p.name }}</a></td><td align="right"><b>{{ p.stock }}</b></td></tr>{% empty %}<tr><td>All good.</td></tr>{% endfor %}</table></div>
+  <div class="panel"><h3>Physical store - low stock &middot; {{ dash.empty_offline }} with nothing on shelf</h3>
+    <table>{% for p in dash.low_offline %}<tr><td><a href="{% url 'admin:catalog_product_change' p.pk %}">{{ p.name }}</a></td><td align="right"><b>{{ p.offline_stock }}</b></td></tr>{% empty %}<tr><td>No low-stock items.</td></tr>{% endfor %}</table></div>
+  <div class="panel"><h3>Best sellers (website)</h3>
+    <table>{% for p in dash.top_products %}<tr><td>{{ p.name }}</td><td align="right"><b>{{ p.sold_count }} sold</b></td></tr>{% empty %}<tr><td>No sales yet.</td></tr>{% endfor %}</table></div>
+  <div class="panel"><h3>Latest orders</h3>
+    <table>{% for o in dash.recent_orders %}<tr><td><a href="{% url 'admin:orders_order_change' o.pk %}">{{ o.number }}</a> - {{ o.full_name }}</td><td align="right">{{ o.total|inr }} <small>({{ o.get_status_display }}{% if o.is_paid %}, paid{% endif %})</small></td></tr>{% empty %}<tr><td>No orders yet.</td></tr>{% endfor %}</table></div>
+</div>
+{{ block.super }}
+{% endblock %}

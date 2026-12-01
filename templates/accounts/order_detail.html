@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load shop_extras %}
+{% block title %}Order {{ order.number }} - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Order Details" parent_label="My Orders" parent_url="/account/orders/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		{% include "partials/order_status.html" %}
+
+		<div class="account-box">
+			<h3>What would you like to do?</h3>
+			<div class="order-card-actions">
+				<form method="post" action="{% url 'accounts:reorder' order.number %}">{% csrf_token %}<button class="btn-solid btn-sm" type="submit">Buy Again</button></form>
+				{% if order.is_paid %}<a href="{% url 'orders:invoice' order.number %}" target="_blank" rel="noopener" class="btn-outline-brand btn-sm">Download Invoice</a>{% endif %}
+				{% if order.can_cancel %}
+				<form method="post" action="{% url 'accounts:cancel_order' order.number %}" onsubmit="return confirm('{% if order.is_paid %}Cancel this order? Your payment will be refunded to the original payment method.{% else %}Cancel this order?{% endif %}')">{% csrf_token %}<button type="submit" class="btn-outline-brand btn-sm">Cancel Order</button></form>
+				{% endif %}
+				{% if order.can_report_damage %}<a href="{% url 'accounts:claim_new' order.number %}" class="btn-outline-brand btn-sm">Report Damaged Item</a>{% endif %}
+			</div>
+			{% if order.status == 'delivered' %}
+				{% if order.claim_window_open %}
+				<p class="product-spec-note">Damaged on arrival? Report it with your unboxing video before <b>{{ order.claim_deadline|date:"d M, h:i A" }}</b> (24 hours from delivery).</p>
+				{% else %}
+				<p class="product-spec-note">The 24-hour window to report damage has closed. Need help? <a href="{% url 'content:contact' %}">Contact us</a>.</p>
+				{% endif %}
+			{% elif order.is_paid == False and order.can_cancel %}
+				<p class="product-spec-note">You can cancel this order from here until it is shipped.</p>
+			{% endif %}
+		</div>
+
+		{% if claims %}
+		<div class="account-box">
+			<h3>Damage claims</h3>
+			{% for c in claims %}<p><a href="{% url 'accounts:claim_detail' c.pk %}">Claim #{{ c.pk }}</a> - <span class="status-pill status-{{ c.status }}">{{ c.get_status_display }}</span> ({{ c.created_at|date:"d M Y" }})</p>{% endfor %}
+		</div>
+		{% endif %}
+
+		{% if reviewable %}
+		<div class="account-box">
+			<h3>Loved it? Write a review</h3>
+			{% for i in reviewable %}<p><a href="{{ i.product.get_absolute_url }}#reviews">Review {{ i.name }}</a></p>{% endfor %}
+		</div>
+		{% endif %}
+	</div>
+</div></div></div>
+{% endblock %}

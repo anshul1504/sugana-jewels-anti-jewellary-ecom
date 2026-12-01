@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Jewellery Gift Guide: Gifts for Her by Budget | {{ site.store_name }}{% endblock %}
+{% block meta_description %}Not sure what to gift? Shop anti-tarnish and demi-fine jewellery gifts by budget and by person: sisters, mothers, partners and friends.{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Gift Guide" %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:36px">
+			<span class="hero-eyebrow">Gifting made easy</span>
+			<h2 class="pro-title">Find the Perfect Gift</h2>
+			<p class="pro-lead center">Shop by person or by budget. Every piece is packed with care and shipped across India.</p>
+		</div>
+		<div class="contact-cards">
+			{% for who, hint, url in ideas %}
+			<a class="contact-card" href="{{ url }}"><h3>{{ who }}</h3><p>{{ hint }}</p><span class="cc-action">Shop now &rarr;</span></a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% for g in groups %}
+<section class="pro-section{% if forloop.counter|divisibleby:2 %} pro-section-tint{% endif %}" style="padding:60px 0">
+	<div class="container">
+		<div class="gift-head"><h2 class="pro-title" style="margin:0">{{ g.label }}</h2><a href="{{ g.url }}" class="cc-action">View all &rarr;</a></div>
+		<div class="product-item-list">
+			{% for p in g.items %}{% include "partials/product_card.html" %}{% endfor %}
+		</div>
+	</div>
+</section>
+{% endfor %}
+{% if posts %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:30px"><span class="hero-eyebrow">Ideas</span><h2 class="pro-title">Gifting Reads</h2></div>
+		<div class="contact-cards">{% for post in posts %}<a class="contact-card" href="{{ post.get_absolute_url }}"><h3>{{ post.title }}</h3><p>{{ post.excerpt }}</p><span class="cc-action">Read &rarr;</span></a>{% endfor %}</div>
+	</div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}{{ page.title }} | {{ site.store_name }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+{% block jsonld %}
+{% if page.faq %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in page.faq %}{"@type":"Question","name":{{ q|jsonstr }},"acceptedAnswer":{"@type":"Answer","text":{{ a|jsonstr }}}}{% if not forloop.last %},{% endif %}{% endfor %}]}</script>{% endif %}
+{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading=page.heading %}
+<section class="pro-section">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:40px">
+			<span class="hero-eyebrow">{{ site.store_name }}</span>
+			<h2 class="pro-title">{{ page.title }}</h2>
+			<p class="pro-lead center">{{ page.intro }}</p>
+		</div>
+		<div class="info-grid">
+			{% for title, body in page.blocks %}
+			<div class="info-card">
+				<span class="info-num">{{ forloop.counter }}</span>
+				<h3>{{ title }}</h3>
+				{% if body|is_list %}<ul>{% for item in body %}<li>{{ item }}</li>{% endfor %}</ul>
+				{% else %}<p>{{ body|inlinefmt }}</p>{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+		<p class="center-link" style="margin-top:34px"><a class="btn-default" href="{{ page.cta.1 }}">{{ page.cta.0 }}</a></p>
+	</div>
+</section>
+{% if page.faq %}
+<section class="pro-section pro-section-tint">
+	<div class="container">
+		<div class="pro-heading" style="margin-bottom:30px"><span class="hero-eyebrow">Good to know</span><h2 class="pro-title">Common Questions</h2></div>
+		<div class="faq-preview">
+			{% for q, a in page.faq %}<details class="faq-item"><summary>{{ q }}</summary><div><p>{{ a }}</p></div></details>{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+{% endblock %}

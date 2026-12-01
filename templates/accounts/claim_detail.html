@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Claim #{{ claim.pk }} - {{ site.store_name }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with heading="Damage Claim" parent_label="Claims" parent_url="/account/claims/" %}
+<div class="page-account-order light-section"><div class="container"><div class="row">
+	<div class="col-lg-3">{% include "partials/account_sidebar.html" %}</div>
+	<div class="col-lg-9">
+		<div class="account-box">
+			<h3>Claim #{{ claim.pk }} <span class="status-pill status-{{ claim.status }}">{{ claim.get_status_display }}</span></h3>
+			<p>Order <a href="{% url 'accounts:order_detail' claim.order.number %}">{{ claim.order.number }}</a> &middot; submitted {{ claim.created_at|date:"d M Y, h:i A" }}</p>
+			<p><b>Item(s):</b> {{ claim.items }}</p>
+			<p><b>Details:</b> {{ claim.description }}</p>
+			{% if claim.resolution %}<p><b>Resolution:</b> {{ claim.get_resolution_display }}{% if claim.refund_amount %} (Rs {{ claim.refund_amount|floatformat:"0" }}){% endif %}</p>{% endif %}
+			{% if claim.status == 'replacement_shipped' %}<p><b>Replacement shipped</b> via {{ claim.replacement_courier|default:"courier" }} &middot; tracking no. <b>{{ claim.replacement_tracking }}</b></p>{% endif %}
+			{% if claim.admin_response %}<div class="dash-alert"><div><b>Message from {{ site.store_name }}:</b> {{ claim.admin_response }}</div></div>{% endif %}
+			{% if claim.status == 'open' %}<p class="product-spec-note">We are reviewing your video/photo and will email you the outcome.</p>{% endif %}
+		</div>
+	</div>
+</div></div></div>
+{% endblock %}
