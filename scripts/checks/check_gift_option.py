@@ -26,7 +26,20 @@ old_email = cfg.email
 cfg.email = "shop@example.org"
 cfg.save()
 p = Product.objects.filter(is_active=True, stock__gte=2).exclude(size_stock__isnull=False).first() or Product.objects.filter(is_active=True, stock__gte=2).first()
-c = Client()
+def buyer():
+    """A logged-in customer: checkout now needs an account."""
+    from django.contrib.auth import get_user_model
+    U = get_user_model()
+    buyer.n = getattr(buyer, "n", 0) + 1
+    email = f"buyer{buyer.n}.check@example.com"
+    U.objects.filter(username=email).delete()
+    U.objects.create_user(email, email, "Buyer#2026pass", first_name="Check")
+    cl = Client()
+    cl.login(username=email, password="Buyer#2026pass")
+    return cl
+
+
+c = buyer()
 c.post(f"/cart/add/{p.id}/", {"quantity": 1, "next": "/cart/"})
 h = c.get("/checkout/").content.decode()
 check("checkout shows the gift option", 'name="is_gift"' in h and "gift_message" in h)
@@ -46,7 +59,7 @@ if o:
     check("admin order list + change page work", adm.get("/admin/orders/order/").status_code == 200 and adm.get(f"/admin/orders/order/{o.id}/change/").status_code == 200)
     o.items.all().delete()
     o.delete()
-c2 = Client()
+c2 = buyer()
 c2.post(f"/cart/add/{p.id}/", {"quantity": 1, "next": "/cart/"})
 data.pop("is_gift")
 data["full_name"] = "Plain Tester"
@@ -58,3 +71,6 @@ if o2:
     o2.delete()
 cfg.email = old_email
 cfg.save()
+
+from django.contrib.auth import get_user_model as _gum
+_gum().objects.filter(email__endswith=".check@example.com").delete()

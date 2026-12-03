@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 CHECKS = ["check_product_cards", "check_search", "check_seo_and_pages", "check_stock", "check_sales_and_coupons",
-          "check_checkout_and_razorpay", "check_gift_option", "check_returns_and_refunds", "check_customer_dashboard",
+          "check_checkout_login", "check_checkout_and_razorpay", "check_gift_option", "check_returns_and_refunds", "check_customer_dashboard",
           "check_emails_and_password_popup"]
 env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
 

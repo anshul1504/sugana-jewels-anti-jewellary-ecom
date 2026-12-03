@@ -40,7 +40,20 @@ def check(label, cond):
     print(("PASS " if cond else "FAIL ") + label)
     return cond
 
-c = Client(); c.post(f"/cart/add/{p.id}/", {"quantity": "2"}, **H)
+def buyer():
+    """A logged-in customer: checkout now needs an account."""
+    from django.contrib.auth import get_user_model
+    U = get_user_model()
+    buyer.n = getattr(buyer, "n", 0) + 1
+    email = f"buyer{buyer.n}.check@example.com"
+    U.objects.filter(username=email).delete()
+    U.objects.create_user(email, email, "Buyer#2026pass", first_name="Check")
+    cl = Client()
+    cl.login(username=email, password="Buyer#2026pass")
+    return cl
+
+
+c = buyer(); c.post(f"/cart/add/{p.id}/", {"quantity": "2"}, **H)
 page = c.get("/checkout/").content.decode()
 check("checkout offers Razorpay payment", 'value="razorpay"' in page and "Continue to Secure Payment" in page)
 r = c.post("/checkout/", good)
@@ -74,7 +87,7 @@ r = Client().post("/razorpay/webhook/", data=body, content_type="application/jso
 check("webhook with bad signature rejected", r.status_code == 400)
 
 # customer closes the browser after paying -> webhook alone confirms the order
-c2 = Client(); c2.post(f"/cart/add/{p.id}/", {"quantity": "1"}, **H); c2.post("/checkout/", dict(good, phone="9833344466"))
+c2 = buyer(); c2.post(f"/cart/add/{p.id}/", {"quantity": "1"}, **H); c2.post("/checkout/", dict(good, phone="9833344466"))
 o2 = Order.objects.latest("created_at"); c2.get(f"/pay/{o2.number}/"); o2.refresh_from_db()
 body2 = json.dumps({"event": "order.paid", "payload": {"payment": {"entity": {"id": "pay_REAL2", "order_id": o2.razorpay_order_id}}}}).encode()
 Client().post("/razorpay/webhook/", data=body2, content_type="application/json",
@@ -82,7 +95,7 @@ Client().post("/razorpay/webhook/", data=body2, content_type="application/json",
 o2.refresh_from_db(); check("webhook alone confirms an order when the browser was closed", o2.is_paid and o2.status == "confirmed")
 
 # abandoned payment is released after the timeout
-c3 = Client(); c3.post(f"/cart/add/{p.id}/", {"quantity": "1"}, **H); c3.post("/checkout/", dict(good, phone="9833344477"))
+c3 = buyer(); c3.post(f"/cart/add/{p.id}/", {"quantity": "1"}, **H); c3.post("/checkout/", dict(good, phone="9833344477"))
 o3 = Order.objects.latest("created_at"); p.refresh_from_db(); before = p.stock
 Order.objects.filter(pk=o3.pk).update(created_at=timezone.now() - timedelta(minutes=90))
 n = expire_unpaid_orders(45); o3.refresh_from_db(); p.refresh_from_db()
@@ -116,3 +129,6 @@ for x in (o, o2, o3): x.delete()
 u.delete()
 Product.objects.filter(pk=p.pk).update(stock=stock0)
 print("done")
+
+from django.contrib.auth import get_user_model as _gum
+_gum().objects.filter(email__endswith=".check@example.com").delete()

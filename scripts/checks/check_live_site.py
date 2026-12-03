@@ -45,8 +45,8 @@ if prod:
         chk("add to cart over http (session + csrf cookies work)", r.status_code in (200, 302), str(r.status_code))
         cart = s.get(BASE + "/cart/")
         chk("cart shows the item", "Checkout" in cart.text or "checkout" in cart.text)
-        co = s.get(BASE + "/checkout/")
-        chk("checkout page opens", co.status_code == 200 and "full_name" in co.text)
+        co = s.get(BASE + "/checkout/", allow_redirects=False)
+        chk("guest at /checkout/ is sent to the login popup (account needed to buy)", co.status_code == 302 and "auth=login" in co.headers.get("Location", ""))
 # admin protected, demo logins absent
 r = s.post(BASE + "/account/login/", data={"username": "demo.customer@example.com", "password": "Demo@12345"}, headers={"X-Requested-With": "XMLHttpRequest"})
 chk("demo customer login does NOT exist on the live server", '"ok": true' not in r.text.replace('":true', '": true') and "true" not in r.text.split('"ok"')[-1][:8])

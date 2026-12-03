@@ -34,7 +34,20 @@ cache.clear()
 
 # --- 1. checkout confirmation mail is a branded html mail with the items table
 p = Product.objects.filter(is_active=True, stock__gte=2).exclude(size_stock__isnull=False).first() or Product.objects.filter(is_active=True, stock__gte=2).first()
-c = Client()
+def buyer():
+    """A logged-in customer: checkout now needs an account."""
+    from django.contrib.auth import get_user_model
+    U = get_user_model()
+    buyer.n = getattr(buyer, "n", 0) + 1
+    email = f"buyer{buyer.n}.check@example.com"
+    U.objects.filter(username=email).delete()
+    U.objects.create_user(email, email, "Buyer#2026pass", first_name="Check")
+    cl = Client()
+    cl.login(username=email, password="Buyer#2026pass")
+    return cl
+
+
+c = buyer()
 c.post(f"/cart/add/{p.id}/", {"quantity": 1, "next": "/cart/"})
 mail.outbox.clear()
 c.post("/checkout/", {"full_name": "Mail Tester", "email": "mt@example.com", "phone": "9876543210", "line1": "1 Test Street", "city": "Indore",
@@ -114,3 +127,6 @@ ContactMessage.objects.filter(email="riya@example.com").delete()
 cfg.email = old_email
 cfg.save()
 cache.clear()
+
+from django.contrib.auth import get_user_model as _gum
+_gum().objects.filter(email__endswith=".check@example.com").delete()

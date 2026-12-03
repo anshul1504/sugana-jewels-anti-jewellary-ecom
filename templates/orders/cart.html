@@ -109,8 +109,13 @@
 						<button type="submit" class="btn-default">Apply</button>
 						{% endif %}
 					</form>
+					{% if user.is_authenticated %}
 					<a href="{% url 'orders:checkout' %}" class="btn-solid" style="width:100%;margin-top:20px;text-align:center">Proceed to Checkout</a>
-					<p class="product-spec-note" style="text-align:center">Orders are processed after successful payment. Pan-India shipping &middot; secure UPI payment</p>
+					{% else %}
+					<a href="{% url 'orders:checkout' %}" class="btn-solid js-open-auth" data-tab="login" data-next="/checkout/" data-msg="Please log in or create an account to place your order. Your cart will be kept." style="width:100%;margin-top:20px;text-align:center">Login to Checkout</a>
+					<p class="product-spec-note" style="text-align:center">An account is needed to place an order, so you can track it and get updates.</p>
+					{% endif %}
+					<p class="product-spec-note" style="text-align:center">Orders are processed after successful payment. Pan-India shipping &middot; pay by UPI, cards, net banking or wallets</p>
 				</div>
 			</div>
 		</div>

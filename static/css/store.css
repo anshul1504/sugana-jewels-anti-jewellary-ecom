@@ -1112,3 +1112,9 @@ body.loading header.main-header, .preloader ~ header.main-header{ visibility: vi
 .business-box dl{ display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
 .business-box dt{ color: #8A7567; font-weight: 400; } .business-box dd{ margin: 0; color: #3D2A20; font-weight: 500; }
 @media (max-width: 575px){ .business-box dl{ grid-template-columns: 1fr; gap: 0; } .business-box dt{ margin-top: 8px; } }
+
+/* checkout: accepted payment methods */
+.pay-methods{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 4px 0 6px; }
+.pay-methods span{ display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px dashed #E4C9AE; border-radius: 10px; background: #FDF5EE; font-size: 14px; color: #3D2A20; font-weight: 500; }
+.pay-methods i{ color: #B3773E; margin-right: 6px; } .pay-methods small{ color: #8A7567; font-weight: 400; font-size: 12px; }
+@media (max-width: 575px){ .pay-methods{ grid-template-columns: 1fr; } }

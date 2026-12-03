@@ -44,7 +44,20 @@ check("transfer store->website moves 4 pieces", plain.offline_stock == f0 + 5 an
 page = Client().get(plain.get_absolute_url()).content.decode()
 check("website product page is based on ONLINE stock only", f"Only {plain.stock} left" in page or plain.stock > 5)
 # 6. website order logs a movement and cuts only online stock
-c = Client(); c.post(f"/cart/add/{plain.id}/", {"quantity": "2"}, **H)
+def buyer():
+    """A logged-in customer: checkout now needs an account."""
+    from django.contrib.auth import get_user_model
+    U = get_user_model()
+    buyer.n = getattr(buyer, "n", 0) + 1
+    email = f"buyer{buyer.n}.check@example.com"
+    U.objects.filter(username=email).delete()
+    U.objects.create_user(email, email, "Buyer#2026pass", first_name="Check")
+    cl = Client()
+    cl.login(username=email, password="Buyer#2026pass")
+    return cl
+
+
+c = buyer(); c.post(f"/cart/add/{plain.id}/", {"quantity": "2"}, **H)
 c.post("/checkout/", {"full_name": "Stock Tester", "email": "st@example.com", "phone": "9855566677", "line1": "1 Rd", "city": "Indore", "state": "Madhya Pradesh", "pincode": "452016", "payment_method": "upi"})
 o = Order.objects.latest("created_at"); plain.refresh_from_db()
 mv = StockMovement.objects.filter(product=plain, reason="online_order").first()
@@ -78,3 +91,6 @@ Product.objects.filter(pk=plain.pk).update(stock=o0, offline_stock=f0, offline_s
 Product.objects.filter(pk=ring.pk).update(offline_stock=0, offline_size_stock={})
 StockMovement.objects.all().delete()
 print("done")
+
+from django.contrib.auth import get_user_model as _gum
+_gum().objects.filter(email__endswith=".check@example.com").delete()

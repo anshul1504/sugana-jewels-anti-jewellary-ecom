@@ -108,7 +108,7 @@ if (location.search.indexOf("noanim") > -1) {
 
 	document.addEventListener("click", function (e) {
 		var opener = e.target.closest(".js-open-auth");
-		if (opener) { e.preventDefault(); openAuth(opener.dataset.tab, opener.dataset.next); return; }
+		if (opener) { e.preventDefault(); openAuth(opener.dataset.tab, opener.dataset.next, opener.dataset.msg); return; }
 		var tabBtn = e.target.closest(".auth-tab");
 		if (tabBtn) { showTab(tabBtn.dataset.tab); return; }
 		var sw = e.target.closest("[data-switch]");
@@ -141,7 +141,7 @@ if (location.search.indexOf("noanim") > -1) {
 	/* opened automatically when a page needs login (?auth=login&next=/path) */
 	var params = new URLSearchParams(window.location.search);
 	if (params.get("auth")) {
-		var msgs = { wishlist: "Please log in to save items to your wishlist.", review: "Please log in to review a product you have purchased." };
+		var msgs = { wishlist: "Please log in to save items to your wishlist.", review: "Please log in to review a product you have purchased.", checkout: "Please log in or create an account to place your order. Your cart will be kept." };
 		var msg = msgs[params.get("msg")] || null;
 		window.addEventListener("load", function () {
 			setTimeout(function () {

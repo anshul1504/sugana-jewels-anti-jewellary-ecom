@@ -150,12 +150,12 @@ POLICIES = {
         "sections": [
             ("1. Choose your jewellery",
              "Browse Neck Chains, Bracelets, Rings and Earrings. Open a product to see all its photos, price and details."),
-            ("2. Add to cart and check out",
-             "Add your favourites to the cart, enter your delivery details and place the order. You can order as a guest "
-             "or create an account to track orders and save addresses."),
+            ("2. Log in and check out",
+             "Add your favourites to the cart, then log in or create a free account (your cart is kept), enter your delivery "
+             "details and place the order. Your account lets you track orders and save addresses."),
             ("3. Pay and we process your order",
-             "Orders are processed after successful payment. After placing the order, pay by UPI as shown on the order "
-             "page and share the payment screenshot with your order number if asked."),
+             "Pay securely online with UPI, credit or debit card, net banking or wallets - you choose on the payment screen. "
+             "Orders are processed after successful payment."),
             ("4. Dispatch and tracking",
              "We offer Pan-India shipping. Once your order is dispatched, tracking details are shared with you. "
              "You can also check status any time on the Track Order page."),

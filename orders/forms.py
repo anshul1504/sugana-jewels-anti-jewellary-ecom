@@ -56,7 +56,7 @@ class CheckoutForm(forms.Form):
         super().__init__(*args, **kwargs)
         from . import razorpay_client
         if razorpay_client.enabled():
-            self.fields["payment_method"].choices = [("razorpay", "Pay Online")]
+            self.fields["payment_method"].choices = [("razorpay", "Pay Online (UPI, Cards, Net Banking, Wallets)")]
             self.fields["payment_method"].initial = "razorpay"
         for name, f in self.fields.items():
             if name in ("payment_method", "save_address", "is_gift", "gift_message", "gift_from"):

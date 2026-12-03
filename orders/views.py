@@ -27,7 +27,7 @@ from .services import expire_unpaid_orders, mark_paid
 
 
 PAYMENT_HELP = {
-    "razorpay": "UPI, cards, net banking and wallets - secured by Razorpay. Orders are processed after successful payment.",
+    "razorpay": "Choose UPI, credit / debit card, net banking or wallet on the next screen - secured by Razorpay. Orders are processed after successful payment.",
     "upi": "Orders are processed after successful payment.",
 }
 
@@ -145,6 +145,8 @@ def apply_coupon(request):
 
 
 def checkout(request):
+    if not request.user.is_authenticated:      # an account is needed to buy: the cart is kept and merges after login
+        return redirect("/?auth=login&next=%2Fcheckout%2F&msg=checkout")
     expire_unpaid_orders()          # release stock held by abandoned online-payment orders
     cart = Cart(request)
     lines = [l for l in cart.lines() if not l["out_of_stock"]]
@@ -335,6 +337,9 @@ def pay(request, number):
         "order_id": order.razorpay_order_id,
         "prefill": {"name": order.full_name, "email": order.email, "contact": order.phone},
         "notes": {"order_number": order.number}, "theme": {"color": "#B3773E"},
+        # every method that is switched on in the Razorpay account is shown: UPI first, then cards, net banking, wallets
+        "config": {"display": {"sequence": ["block.upi", "block.card", "block.netbanking", "block.wallet"],
+                               "preferences": {"show_default_blocks": True}}},
     }
     return render(request, "orders/pay.html", {"order": order, "rz_options": options})
 

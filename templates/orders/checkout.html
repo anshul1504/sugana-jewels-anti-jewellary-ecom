@@ -13,9 +13,6 @@
 			<div class="row">
 				<div class="col-xl-7">
 					<div class="checkout-form-box">
-						{% if not user.is_authenticated %}
-						<div class="free-ship-bar">Have an account? <a href="{% url 'accounts:login' %}?next=/checkout/" class="js-open-auth" data-tab="login" data-next="/checkout/"><b>Log in</b></a> for faster checkout and order tracking. Or just continue as a guest.</div>
-						{% endif %}
 
 						<div class="checkout-bill-address-box wow fadeInUp" data-wow-delay="0.2s">
 							<div class="checkout-bill-address-title"><h2>Delivery details</h2></div>
@@ -103,6 +100,14 @@
 										</label>
 										{% endfor %}
 									</div>
+									{% if payment_method == 'razorpay' or not payment_method %}
+									<div class="pay-methods" aria-label="Accepted payment methods">
+										<span><i class="fa-solid fa-mobile-screen-button"></i> UPI <small>GPay, PhonePe, Paytm, BHIM</small></span>
+										<span><i class="fa-solid fa-credit-card"></i> Credit &amp; Debit Cards <small>Visa, Mastercard, RuPay, Amex</small></span>
+										<span><i class="fa-solid fa-building-columns"></i> Net Banking <small>all major banks</small></span>
+										<span><i class="fa-solid fa-wallet"></i> Wallets</span>
+									</div>
+									{% endif %}
 									{% if form.payment_method.errors %}<span class="field-error">Please choose a payment method.</span>{% endif %}
 								</div>
 							</div>

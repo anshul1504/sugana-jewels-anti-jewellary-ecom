@@ -29,7 +29,20 @@ base = p.price
 now = timezone.now()
 
 check("no sale -> final price equals normal price", Product.objects.get(pk=p.pk).final_price == base and Product.objects.get(pk=p.pk).active_sale is None)
-c = Client()
+def buyer():
+    """A logged-in customer: checkout now needs an account."""
+    from django.contrib.auth import get_user_model
+    U = get_user_model()
+    buyer.n = getattr(buyer, "n", 0) + 1
+    email = f"buyer{buyer.n}.check@example.com"
+    U.objects.filter(username=email).delete()
+    U.objects.create_user(email, email, "Buyer#2026pass", first_name="Check")
+    cl = Client()
+    cl.login(username=email, password="Buyer#2026pass")
+    return cl
+
+
+c = buyer()
 check("no sale -> no Sale link in the menu", b"nav-sale" not in c.get("/").content)
 
 # 1. percentage flash sale on everything with countdown
@@ -90,3 +103,6 @@ check("owner can create a sale from the admin form", Sale.objects.filter(slug="d
 o.delete(); Sale.objects.all().delete(); engine.invalidate()
 Product.objects.filter(pk=p.pk).update(stock=p.stock, sold_count=p.sold_count)
 print("done")
+
+from django.contrib.auth import get_user_model as _gum
+_gum().objects.filter(email__endswith=".check@example.com").delete()
