@@ -356,6 +356,7 @@
 
 		<div class="footer-bottom">
 			<div class="container footer-bottom-inner">
+				{% if site.gstin or site.legal_name %}<p class="footer-legal">{% if site.legal_name %}{{ site.store_name }} is a trade name of {{ site.legal_name }} (Proprietor){% endif %}{% if site.gstin %} &middot; GSTIN {{ site.gstin }}{% endif %}{% if site.udyam_number %} &middot; Udyam {{ site.udyam_number }}{% endif %}</p>{% endif %}
 				<p>&copy; {% now "Y" %} {{ site.store_name }}. All rights reserved.</p>
 				<p class="footer-credit">Design &amp; Developed by <a href="https://thewebfix.in" target="_blank" rel="noopener">The Webfix</a></p>
 			</div>

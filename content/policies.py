@@ -39,28 +39,91 @@ POLICIES = {
     },
     "privacy": {
         "title": "Privacy Policy",
+        "show_business": True,
         "sections": [
             ("Your Privacy",
              "Sugana Jewels respects your privacy. Your personal information, including name, contact details "
              "and shipping address, is collected only for order processing, delivery and customer support."),
+            ("What we collect",
+             "Your name, email, phone number and delivery address when you register or order; your order history and "
+             "wishlist; messages you send us; and basic technical data such as pages visited (through cookies and "
+             "analytics) so we can keep the site working well."),
+            ("How we use it",
+             "To process and deliver orders, send order and shipping updates by email, handle returns and claims, answer "
+             "your questions and improve the website. We send promotional messages only if you ask for them."),
+            ("Payments",
+             "Payments are handled by Razorpay. Your card, UPI or bank details go directly to Razorpay and are never "
+             "stored on our servers. We keep only the payment reference needed to match and refund your order."),
             ("Sharing of Information",
-             "We do not sell or share your personal information with third parties for marketing purposes."),
+             "We do not sell or share your personal information with third parties for marketing purposes. We share only "
+             "what is needed with our payment partner and delivery couriers to complete your order, or when the law "
+             "requires it."),
+            ("Cookies",
+             "We use cookies to keep you logged in, remember your cart and understand how the site is used. You can "
+             "block cookies in your browser, but the cart and login may then not work."),
+            ("Security and retention",
+             "The site runs over HTTPS and passwords are stored in encrypted form. We keep order records for as long as "
+             "needed for accounting and legal reasons."),
+            ("Your choices",
+             "You can view and update your details in My Account. To correct or delete your data, or to stop emails, write "
+             "to us using the contact details on this page."),
         ],
     },
     "terms": {
         "title": "Terms & Conditions",
+        "show_business": True,
         "sections": [
-            ("Product Disclaimer",
-             "Product colours and appearance may slightly vary due to lighting and screen settings. Anti-Tarnish "
-             "jewellery requires proper care to maintain its shine and longevity. Avoid contact with water, "
-             "perfumes and chemicals."),
-            ("Orders & Payment",
-             "Orders are processed after successful payment. Prices and availability may change without notice."),
-            ("Returns & Refunds",
-             "Returns and refunds are accepted only for damaged products, as described in our Return & Refund "
-             "Policy."),
-            ("Shipping",
-             "Shipping is Pan-India. Delivery timelines depend on the delivery location. See our Shipping Policy."),
+            ("About these terms",
+             "These Terms & Conditions apply to your use of this website and to every order you place on it. The store is "
+             "operated by the business named above. By browsing the site or placing an order you agree to these terms, "
+             "our Privacy Policy, Shipping Policy and Return & Refund Policy. Last updated: 3 December 2026."),
+            ("Using the website",
+             "You must be 18 or older, or use the site with a parent or guardian. Please give correct details when you "
+             "register or order, and keep your password private - you are responsible for activity on your account. "
+             "Do not misuse the site, try to break its security or copy its content for commercial use."),
+            ("Products and prices",
+             "We try to show every product accurately, but colours and appearance may slightly vary due to lighting and "
+             "screen settings. All prices are in Indian Rupees and include applicable taxes. Where a crossed-out MRP is "
+             "shown, it is the reference price and the lower price is what you pay. Prices, offers and availability may "
+             "change without notice. If a price or description is shown wrongly by mistake, we may cancel the order and "
+             "refund you in full."),
+            ("Orders and payment",
+             "Your order is confirmed only after payment is successful. Payments are processed securely by Razorpay (UPI, "
+             "cards, net banking and wallets); we never see or store your card or UPI details. If money is debited but the "
+             "order is not confirmed, the amount is returned to your account automatically, usually within 5-7 working "
+             "days. We may refuse or cancel an order for stock problems, pricing errors or suspected misuse, with a full "
+             "refund."),
+            ("Coupons and offers",
+             "A coupon or sale price is valid only for the period and conditions shown with it. Coupons cannot be "
+             "exchanged for cash and we may withdraw an offer that is being misused."),
+            ("Shipping and delivery",
+             "We ship across India. Delivery times depend on your location and the courier. Tracking details are shared "
+             "once your order is dispatched. Please see our Shipping Policy."),
+            ("Cancellation, returns and refunds",
+             "You can cancel an order from your account until it is dispatched; a paid order is refunded to the original "
+             "payment method. After delivery, returns and refunds are accepted only for damaged products reported with an "
+             "unboxing video within 24 hours of delivery, as explained in our Return & Refund Policy. Approved refunds are "
+             "started right away and usually reach you in 5-7 working days."),
+            ("Product care",
+             "Anti-Tarnish jewellery is made to resist tarnish for longer, but it is not immune. Contact with water, "
+             "perfume, chemicals and sweat can reduce its shine over time. Please follow our Jewellery Care guide. Normal "
+             "wear and damage caused by misuse are not covered by returns."),
+            ("Intellectual property",
+             "The photos, text, logo and design on this website belong to the store. Please do not copy or reuse them "
+             "without written permission."),
+            ("Privacy",
+             "How we collect and use your information is explained in our Privacy Policy."),
+            ("Limitation of liability",
+             "To the extent allowed by law, our liability for any claim about an order is limited to the amount you paid "
+             "for that order. We are not responsible for delays or failures caused by events outside our control, such as "
+             "courier delays, natural events or internet and payment-network outages."),
+            ("Grievance officer",
+             "If you have a complaint, please write to the proprietor (named in the business details above) using the "
+             "phone number and email addresses shown on this page or on our Contact page. We acknowledge complaints within "
+             "48 hours and aim to resolve them within one month."),
+            ("Governing law",
+             "These terms are governed by the laws of India. Any dispute is subject to the courts at Indore, Madhya "
+             "Pradesh. We may update these terms from time to time; the latest version is always on this page."),
         ],
     },
     "care": {

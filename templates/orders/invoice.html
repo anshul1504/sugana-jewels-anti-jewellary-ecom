@@ -12,8 +12,8 @@ table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px} th,td{
 </style></head><body>
 <div class="sheet">
   <div class="row">
-    <div><h1>{{ cfg.legal_name|default:cfg.store_name }}</h1>
-      <div class="muted">{{ cfg.address|linebreaksbr }}<br>Phone: {{ cfg.phone }}{% if cfg.support_email %} | Support: {{ cfg.support_email }}{% endif %}{% if cfg.email != "hello@example.com" %} | {{ cfg.email }}{% endif %}{% if cfg.gstin %}<br>GSTIN: {{ cfg.gstin }}{% endif %}</div></div>
+    <div><h1>{{ cfg.store_name }}</h1>{% if cfg.legal_name %}<div class="muted">{{ cfg.legal_name }} (Proprietor) &middot; Trade name: SUGANA</div>{% endif %}
+      <div class="muted">{{ cfg.address|linebreaksbr }}<br>Phone: {{ cfg.phone }}{% if cfg.support_email %} | Support: {{ cfg.support_email }}{% endif %}{% if cfg.email != "hello@example.com" %} | {{ cfg.email }}{% endif %}{% if cfg.gstin %}<br>GSTIN: {{ cfg.gstin }}{% endif %}{% if cfg.udyam_number %} | Udyam: {{ cfg.udyam_number }}{% endif %}</div></div>
     <div class="r"><strong style="font-size:20px">{% if cfg.gstin %}TAX INVOICE{% else %}INVOICE{% endif %}</strong>
       <div class="muted">Invoice / Order no.: <b>{{ order.number }}</b><br>Date: {{ order.created_at|date:"d M Y" }}<br>Payment: {{ order.get_payment_method_display }} - {% if order.is_paid %}Paid{% else %}Pending{% endif %}</div></div>
   </div>

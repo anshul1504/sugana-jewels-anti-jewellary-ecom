@@ -4,6 +4,21 @@
 {% include "partials/page_header.html" with heading=policy.title %}
 <div class="page-faqs">
 	<div class="container"><div class="row justify-content-center"><div class="col-xl-9">
+		{% if policy.show_business %}
+		<div class="business-box">
+			<h3>Business details</h3>
+			<dl>
+				<dt>Store name</dt><dd>{{ site.store_name }}</dd>
+				{% if site.legal_name %}<dt>Operated by</dt><dd>{{ site.legal_name }} (Proprietor), trading as SUGANA</dd>{% endif %}
+				<dt>Address</dt><dd>{{ site.address }}</dd>
+				{% if site.gstin %}<dt>GSTIN</dt><dd>{{ site.gstin }}</dd>{% endif %}
+				{% if site.udyam_number %}<dt>Udyam registration</dt><dd>{{ site.udyam_number }}</dd>{% endif %}
+				{% if site.shop_act_number %}<dt>Shop &amp; Establishment</dt><dd>{{ site.shop_act_number }}</dd>{% endif %}
+				<dt>Phone</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a></dd>
+				<dt>Email</dt><dd>{% if site.email != "hello@example.com" %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}{% if site.support_email %} &middot; <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a> (order help){% endif %}</dd>
+			</dl>
+		</div>
+		{% endif %}
 		{% for heading, text in policy.sections %}
 		<div class="account-box wow fadeInUp">
 			<h3>{{ heading }}</h3>

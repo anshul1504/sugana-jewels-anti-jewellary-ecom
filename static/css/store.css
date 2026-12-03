@@ -1104,3 +1104,11 @@ body.loading header.main-header, .preloader ~ header.main-header{ visibility: vi
 .search-all{ display: block; text-align: center; margin-top: 8px; padding: 12px; border-radius: 12px; background: #B3773E; color: #fff !important; font-weight: 500; }
 .search-all:hover{ background: #9A6230; }
 .search-empty{ text-align: center; padding: 22px 10px 8px; color: #6F5B4E; } .search-empty i{ font-size: 28px; color: #C98B4B; } .search-empty p{ margin: 8px 0 4px; } .search-empty small{ color: #9B8576; }
+
+.footer-bottom-inner{ flex-wrap: wrap; }
+.footer-legal{ flex: 0 0 100%; text-align: center; font-size: 12.5px; color: #B79C85; margin: 0 0 10px; letter-spacing: .3px; }
+.business-box{ background: #FBF1EA; border: 1px solid #F0DCCD; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px; }
+.business-box h3{ margin: 0 0 12px; font-size: 20px; }
+.business-box dl{ display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+.business-box dt{ color: #8A7567; font-weight: 400; } .business-box dd{ margin: 0; color: #3D2A20; font-weight: 500; }
+@media (max-width: 575px){ .business-box dl{ grid-template-columns: 1fr; gap: 0; } .business-box dt{ margin-top: 8px; } }

@@ -28,6 +28,8 @@ class SiteSettings(models.Model):
                   "this % off. Set 0 to show no discount. Set a product's own MRP in the product page to override.")
     legal_name = models.CharField("legal business name", max_length=120, blank=True, help_text="Printed on invoices")
     gstin = models.CharField("GSTIN", max_length=15, blank=True, help_text="Leave blank if not GST registered")
+    udyam_number = models.CharField("Udyam registration no.", max_length=30, blank=True, help_text="Shown in the footer and on the Terms page")
+    shop_act_number = models.CharField("Shop & Establishment reg. no.", max_length=40, blank=True)
     gst_rate_percent = models.PositiveIntegerField(
         "GST rate (%)", default=0, help_text="Prices are GST-inclusive. If set (with GSTIN), invoices show the tax split. "
                                             "Confirm the right rate with your CA.")
