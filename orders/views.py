@@ -337,9 +337,6 @@ def pay(request, number):
         "order_id": order.razorpay_order_id,
         "prefill": {"name": order.full_name, "email": order.email, "contact": order.phone},
         "notes": {"order_number": order.number}, "theme": {"color": "#B3773E"},
-        # every method that is switched on in the Razorpay account is shown: UPI first, then cards, net banking, wallets
-        "config": {"display": {"sequence": ["block.upi", "block.card", "block.netbanking", "block.wallet"],
-                               "preferences": {"show_default_blocks": True}}},
     }
     return render(request, "orders/pay.html", {"order": order, "rz_options": options})
 
