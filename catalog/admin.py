@@ -74,8 +74,46 @@ class LowStockFilter(admin.SimpleListFilter):
         return qs
 
 
+class ProductAdminForm(forms.ModelForm):
+    """Stock can be typed straight on the product page; sized products keep their total equal to the sum of the sizes."""
+
+    class Meta:
+        model = Product
+        fields = "__all__"
+
+    def _clean_sizes(self, name):
+        value = self.cleaned_data.get(name) or {}
+        if not isinstance(value, dict):
+            raise forms.ValidationError('Use this format: {"16": 3, "17": 3, "18": 3}')
+        cleaned = {}
+        for size, qty in value.items():
+            try:
+                qty = int(qty)
+            except (TypeError, ValueError):
+                raise forms.ValidationError(f"Size {size}: the stock must be a whole number.")
+            if qty < 0:
+                raise forms.ValidationError(f"Size {size}: the stock cannot be negative.")
+            cleaned[str(size)] = qty
+        return cleaned
+
+    def clean_size_stock(self):
+        return self._clean_sizes("size_stock")
+
+    def clean_offline_size_stock(self):
+        return self._clean_sizes("offline_size_stock")
+
+    def clean(self):
+        data = super().clean()
+        if data.get("size_stock"):
+            data["stock"] = sum(data["size_stock"].values())
+        if data.get("offline_size_stock"):
+            data["offline_stock"] = sum(data["offline_size_stock"].values())
+        return data
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
+    form = ProductAdminForm
     list_display = ("name", "sku", "category", "price", "mrp", "website_stock", "store_stock", "total", "is_active",
                     "is_featured", "is_bestseller")
     list_editable = ("price", "is_active", "is_featured", "is_bestseller")
@@ -85,7 +123,7 @@ class ProductAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("collections",)
     inlines = [ProductImageInline, MovementInline]
-    readonly_fields = ("stock", "offline_stock", "size_stock", "sold_count")
+    readonly_fields = ("sold_count",)
     actions = ["mark_active", "mark_inactive", "export_stock_csv"]
     change_list_template = "admin/catalog/product/change_list.html"
     fieldsets = (
@@ -93,10 +131,27 @@ class ProductAdmin(admin.ModelAdmin):
                                 "care_instructions")}),
         ("Price", {"fields": ("price", "mrp")}),
         ("Details", {"fields": ("material", "stone_type", "plating", "finish_options", "size_options", "weight_grams")}),
-        ("Stock (change it with 'Stock adjustments' so every change is recorded)",
-         {"fields": ("stock", "offline_stock", "size_stock", "sold_count")}),
+        ("Stock (type the new numbers and Save - every change is written to 'Stock history')",
+         {"fields": ("stock", "offline_stock", "size_stock", "offline_size_stock", "sold_count")}),
         ("Visibility", {"fields": ("is_active", "is_featured", "is_bestseller", "is_new")}),
     )
+
+    def save_model(self, request, obj, form, change):
+        old = Product.objects.filter(pk=obj.pk).first() if change else None
+        super().save_model(request, obj, form, change)
+        for channel, total_f, size_f in (("online", "stock", "size_stock"), ("offline", "offline_stock", "offline_size_stock")):
+            new_sizes = getattr(obj, size_f) or {}
+            old_sizes = (getattr(old, size_f) or {}) if old else {}
+            if new_sizes or old_sizes:
+                moves = [(size, int(new_sizes.get(size, 0)) - int(old_sizes.get(size, 0))) for size in sorted(set(new_sizes) | set(old_sizes))]
+            else:
+                moves = [("", int(getattr(obj, total_f)) - (int(getattr(old, total_f)) if old else 0))]
+            for size, diff in moves:
+                if diff:
+                    StockMovement.objects.create(
+                        product=obj, channel=channel, size=size, change=diff,
+                        balance_after=int(new_sizes.get(size, 0)) if size else int(getattr(obj, total_f)),
+                        reason="opening" if not old else "correction", note="Edited on the product page", user=request.user)
 
     @admin.display(description="Website stock", ordering="stock")
     def website_stock(self, obj):

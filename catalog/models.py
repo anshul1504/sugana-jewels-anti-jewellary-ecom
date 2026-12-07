@@ -114,7 +114,9 @@ class Product(models.Model):
 
     stock = models.PositiveIntegerField("online stock", default=10, help_text="Pieces available on the website")
     offline_stock = models.PositiveIntegerField(default=0, help_text="Pieces in the physical store (never shown on the website)")
-    offline_size_stock = models.JSONField(default=dict, blank=True, editable=False)
+    offline_size_stock = models.JSONField(
+        default=dict, blank=True,
+        help_text='Optional store stock per size, e.g. {"16": 1, "17": 2}. When set, the store total is the sum.')
     is_active = models.BooleanField(default=True)
     is_featured = models.BooleanField(default=False, help_text="Show on the home page")
     is_bestseller = models.BooleanField(default=False)
