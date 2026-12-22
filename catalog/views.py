@@ -8,6 +8,7 @@ from django.views.decorators.http import require_POST
 from content.models import BlogPost, Testimonial
 
 from .models import Category, Collection, Product, Review
+from content import pixel
 from .search import annotate_rank, search_filter, tokens
 
 SORTS = {
@@ -210,6 +211,8 @@ def product_list(request, category_slug=None, collection_slug=None, sale_slug=No
     if per_page not in PER_PAGE_CHOICES:
         per_page = PER_PAGE_CHOICES[0]
     page = Paginator(qs, per_page).get_page(g.get("page"))
+    if q and page.number == 1:
+        pixel.page(request, "Search", search_string=q[:100])
 
     used = {
         "stone_type": set(Product.objects.filter(is_active=True).values_list("stone_type", flat=True)),
@@ -255,6 +258,7 @@ def product_detail(request, slug):
     viewed = [i for i in request.session.get("recently_viewed", []) if i != product.pk]
     request.session["recently_viewed"] = ([product.pk] + viewed)[:12]
     from .covers import cover_url
+    pixel.page(request, "ViewContent", **pixel.product_params(product))
     return render(request, "catalog/product_detail.html", {
         "product": product,
         "product_cover": cover_url(product),

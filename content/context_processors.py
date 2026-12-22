@@ -6,6 +6,7 @@ from catalog.models import Category, Collection
 
 from orders.cart import Cart
 
+from . import pixel
 from .models import BlogPost, SiteSettings
 
 
@@ -28,6 +29,7 @@ def site(request):
         wishlist_count = len(wishlist_ids)
     return {
         "site": SiteSettings.load(),
+        "pixel_events_json": pixel.render_events(request),
         "asset_v": _asset_version(),
         "has_sale": bool(__import__("catalog.sales", fromlist=["active_sales"]).active_sales()),
         "nav_categories": Category.objects.filter(is_active=True, products__is_active=True).distinct(),

@@ -7,6 +7,7 @@ from django.urls import include, path
 
 from content.sitemaps import BlogSitemap, CategorySitemap, CollectionSitemap, ProductSitemap, StaticSitemap
 
+from catalog import feeds as catalog_feeds
 from catalog import views as catalog_views
 
 SITEMAPS = {"static": StaticSitemap, "products": ProductSitemap, "categories": CategorySitemap, "blog": BlogSitemap, "collections": CollectionSitemap}
@@ -37,6 +38,7 @@ def manifest(request):
 urlpatterns = [
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),
     path("robots.txt", robots),
+    path("feeds/meta-catalog.xml", catalog_feeds.meta_catalog, name="meta_catalog"),
     path("manifest.webmanifest", manifest, name="manifest"),
     path("admin/", admin.site.urls),
     path("", catalog_views.home, name="home"),

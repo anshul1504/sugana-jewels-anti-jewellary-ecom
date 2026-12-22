@@ -61,6 +61,10 @@ POLICIES = {
             ("Cookies",
              "We use cookies to keep you logged in, remember your cart and understand how the site is used. You can "
              "block cookies in your browser, but the cart and login may then not work."),
+            ("Advertising and analytics",
+             "We use the Meta Pixel (Facebook and Instagram) and, if enabled, Google Analytics to see how visitors use the "
+             "site and to measure and show our ads, for example which products were viewed or bought. These tools use "
+             "cookies. You can control ad personalisation in your Facebook / Instagram ad settings or block cookies in your browser."),
             ("Security and retention",
              "The site runs over HTTPS and passwords are stored in encrypted form. We keep order records for as long as "
              "needed for accounting and legal reasons."),

@@ -34,7 +34,10 @@ class SiteSettings(models.Model):
         "GST rate (%)", default=0, help_text="Prices are GST-inclusive. If set (with GSTIN), invoices show the tax split. "
                                             "Confirm the right rate with your CA.")
     google_analytics_id = models.CharField("Google Analytics ID", max_length=20, blank=True, help_text="e.g. G-XXXXXXXXXX")
-    meta_pixel_id = models.CharField("Meta (Facebook) Pixel ID", max_length=20, blank=True)
+    meta_pixel_id = models.CharField("Meta (Facebook) Pixel ID", max_length=20, blank=True,
+                                     help_text="Digits only. Needed to run Meta / Instagram ads and measure sales")
+    facebook_domain_verification = models.CharField("Meta domain verification code", max_length=60, blank=True,
+                                                    help_text="From Meta Business Settings -> Brand safety -> Domains (only the code)")
     low_stock_threshold = models.PositiveIntegerField(default=3, help_text="Products at or below this many pieces are flagged as low stock")
     upi_id = models.CharField("UPI ID", max_length=60, blank=True,
                               help_text="Shown to customers who choose UPI payment")

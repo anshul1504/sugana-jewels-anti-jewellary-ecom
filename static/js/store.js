@@ -12,7 +12,7 @@
 			headers: { "X-Requested-With": "XMLHttpRequest" },
 			success: function (res) {
 				showToast(res.message, res.ok);
-				if (res.ok) { updateCartCount(res.cart_count); }
+				if (res.ok) { updateCartCount(res.cart_count); if (res.pixel && window.fbq) { fbq("track", "AddToCart", res.pixel); } }
 			},
 			error: function () { $form.off("submit").submit(); }
 		});
@@ -359,6 +359,7 @@ document.addEventListener("submit", function (e) {
 			var icon = btn.querySelector("i");
 			icon.classList.toggle("fa-solid", d.added); icon.classList.toggle("fa-regular", !d.added);
 			document.querySelectorAll("#wishCount, .js-wish-count").forEach(function (c) { c.textContent = d.count; c.style.display = d.count > 0 ? "" : "none"; });
+			if (d.added && window.fbq) { fbq("track", "AddToWishlist"); }
 			window.showToast(d.message, d.added ? "success" : "info");
 		})
 		.catch(function () { form.submit(); });

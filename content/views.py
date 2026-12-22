@@ -137,6 +137,8 @@ def contact(request):
                             [f"Hi {name},", f"We have received your message about \"{topic_label}\" and will get back to you as soon as possible."],
                             details=[("Your message", message[:400])],
                             note=f"Need help urgently? Call us on {cfg.phone}" + (f" or message us on WhatsApp." if cfg.whatsapp else "."))
+            from . import pixel
+            pixel.queue(request, "Lead", content_name=topic_label)
             messages.success(request, "Thank you! We have received your message and will reply shortly.")
             return redirect("/contact/?sent=1")
     return render(request, "pages/contact.html", {

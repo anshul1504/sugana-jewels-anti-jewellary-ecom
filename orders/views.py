@@ -22,6 +22,7 @@ from .cart import Cart
 from .forms import CheckoutForm
 from .models import Coupon, Order, OrderItem
 from . import razorpay_client as rz
+from content import pixel
 from .pricing import calculate_totals
 from .services import expire_unpaid_orders, mark_paid
 
@@ -94,8 +95,11 @@ def cart_add(request, product_id):
             return redirect(product.get_absolute_url())
         Cart(request).add(product, qty, finish, size)
         msg, ok = f"{product.name} added to your cart.", True
+        add_event = pixel.product_params(product, qty)
     if wants_json:
-        return JsonResponse({"ok": ok, "message": msg, "cart_count": len(Cart(request))})
+        return JsonResponse({"ok": ok, "message": msg, "cart_count": len(Cart(request)), "pixel": add_event if ok else None})
+    if ok:
+        pixel.queue(request, "AddToCart", **add_event)
     (messages.success if ok else messages.error)(request, msg)
     if ok and request.POST.get("buy_now"):
         return redirect("orders:checkout")
@@ -166,6 +170,9 @@ def checkout(request):
             initial.update(full_name=addr.full_name, phone=addr.phone, line1=addr.line1, line2=addr.line2,
                            city=addr.city, state=addr.state, pincode=addr.pincode)
 
+    if request.method == "GET":
+        pixel.page(request, "InitiateCheckout", content_ids=[l["product"].sku for l in lines], content_type="product",
+                   num_items=sum(l["quantity"] for l in lines), value=float(cart.subtotal()), currency="INR")
     form = CheckoutForm(request.POST or None, initial=initial)
     payment_method = request.POST.get("payment_method") or form.fields["payment_method"].initial
     totals = calculate_totals(cart.subtotal(), request.session.get("coupon", ""), payment_method, user=request.user)
@@ -279,6 +286,14 @@ def order_success(request, number):
     order = get_object_or_404(Order, number=number)
     if not _can_access(request, order):
         return redirect("orders:track")
+    if order.is_paid:
+        sent = request.session.get("pixel_purchases", [])
+        if order.number not in sent:
+            items = list(order.items.all())
+            pixel.page(request, "Purchase", event_id=order.number, value=float(order.total), currency="INR", content_type="product",
+                       content_ids=[i.sku for i in items], num_items=sum(i.quantity for i in items),
+                       contents=[{"id": i.sku, "quantity": i.quantity, "item_price": float(i.price)} for i in items])
+            request.session["pixel_purchases"] = sent + [order.number]
     return render(request, "orders/order_success.html", {"order": order, "cfg": SiteSettings.load()})
 
 

@@ -169,6 +169,8 @@ def register_view(request):
     user = User.objects.create_user(username=email, email=email, password=password,
                                     first_name=first[:150], last_name=last[:150])
     login(request, user)
+    from content import pixel
+    pixel.queue(request, "CompleteRegistration", status=True)
     from content.mailer import send_brand_mail, site_url
     send_brand_mail(user.email, "Welcome to Sugana Jewels", f"Welcome, {user.first_name or 'and thank you for joining'}!",
                     ["Your account is ready. You can now track your orders, save your wishlist and check out faster.",
