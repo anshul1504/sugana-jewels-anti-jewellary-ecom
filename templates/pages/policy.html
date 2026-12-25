@@ -14,7 +14,7 @@
 				{% if site.gstin %}<dt>GSTIN</dt><dd>{{ site.gstin }}</dd>{% endif %}
 				{% if site.udyam_number %}<dt>Udyam registration</dt><dd>{{ site.udyam_number }}</dd>{% endif %}
 				{% if site.shop_act_number %}<dt>Shop &amp; Establishment</dt><dd>{{ site.shop_act_number }}</dd>{% endif %}
-				<dt>Phone</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a></dd>
+				{% if site.show_phone_contacts %}<dt>Phone</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a></dd>{% endif %}
 				<dt>Email</dt><dd>{% if site.email != "hello@example.com" %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}{% if site.support_email %} &middot; <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a> (order help){% endif %}</dd>
 			</dl>
 		</div>
@@ -25,7 +25,7 @@
 			<p>{{ text }}</p>
 		</div>
 		{% endfor %}
-		<p class="text-center">Questions? Call <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.support_email %}, email <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>{% endif %} or <a href="{% url 'content:contact' %}">contact us</a>.</p>
+		<p class="text-center">Questions? {% if site.show_phone_contacts %}Call <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.support_email %}, email{% else %} or{% endif %}{% else %}Email{% endif %}{% if site.support_email %} <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>{% endif %} or <a href="{% url 'content:contact' %}">contact us</a>.</p>
 	</div></div></div>
 </div>
 {% endblock %}

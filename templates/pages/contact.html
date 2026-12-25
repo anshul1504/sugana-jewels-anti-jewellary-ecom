@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Contact Us - {{ site.store_name }}{% endblock %}
-{% block meta_description %}Contact {{ site.store_name }} - call {{ site.phone }}, chat on WhatsApp or send us a message for product, order and delivery help.{% endblock %}
+{% block meta_description %}Contact {{ site.store_name }} - email us or send a message for product, order and delivery help.{% endblock %}
 {% block content %}
 {% include "partials/page_header.html" with heading="Contact Us" %}
 
@@ -13,17 +13,19 @@
 			<p class="pro-lead center">Questions about a design, your order or a gift? Pick whatever is easiest - we reply as soon as we can.</p>
 		</div>
 		<div class="contact-cards">
+			{% if site.show_phone_contacts %}
 			<a class="contact-card" href="tel:{{ site.phone }}">
 				<span class="cc-icon"><i class="fa-solid fa-phone"></i></span>
 				<h3>Call us</h3><p>{{ site.phone }}</p><span class="cc-action">Call now &rarr;</span>
 			</a>
-			{% if site.whatsapp %}
+			{% endif %}
+			{% if site.whatsapp and site.show_phone_contacts %}
 			<a class="contact-card" href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20need%20help%20with%20jewellery" target="_blank" rel="noopener">
 				<span class="cc-icon wa"><i class="fa-brands fa-whatsapp"></i></span>
 				<h3>WhatsApp</h3><p>Chat with us for quick help</p><span class="cc-action">Start chat &rarr;</span>
 			</a>
 			{% endif %}
-			{% if site.instagram %}
+			{% if site.instagram and site.show_phone_contacts %}
 			<a class="contact-card" href="{{ site.instagram }}" target="_blank" rel="noopener">
 				<span class="cc-icon ig"><i class="fa-brands fa-instagram"></i></span>
 				<h3>Instagram</h3><p>See new designs, send us a DM</p><span class="cc-action">Follow us &rarr;</span>
@@ -81,7 +83,7 @@
 				<div class="contact-side">
 					<h4>Store details</h4>
 					<p><i class="fa-solid fa-location-dot"></i> {{ site.address }}</p>
-					<p><i class="fa-solid fa-phone"></i> <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>
+					{% if site.show_phone_contacts %}<p><i class="fa-solid fa-phone"></i> <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>{% endif %}
 					<p class="product-spec-note">Placing an order? Keep your order number handy. For damaged products please share your unboxing video within 24 hours of delivery.</p>
 				</div>
 				<div class="contact-side">

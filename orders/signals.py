@@ -28,7 +28,7 @@ def merge_guest_cart(sender, request, user, **kwargs):
         messages.info(request, "Welcome back! Your saved cart is waiting for you.")
 
 
-from content.mailer import money, send_brand_mail, shop_inbox, site_url
+from content.mailer import help_line, money, send_brand_mail, shop_inbox, site_url
 from django.db.models.signals import post_save, pre_save
 
 from content.models import SiteSettings
@@ -76,7 +76,7 @@ def _notify(sender, instance, created, **kwargs):
         send_brand_mail(instance.email, f"Your order {instance.number} {title} - {cfg.store_name}",
                         f"Your order {title}", [f"Hi {instance.full_name},", text], details=details,
                         button=("Track your order", f"{site_url()}/track-order/?number={instance.number}"),
-                        note=f"Questions? Call us on {cfg.phone} or just reply to this email.",
+                        note=help_line(cfg),
                         preheader=f"Order {instance.number} {title}")
 
 

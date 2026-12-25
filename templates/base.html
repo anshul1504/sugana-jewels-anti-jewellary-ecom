@@ -72,7 +72,7 @@
 							{% if site.youtube %}<li><a href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>{% endif %}
 							{% if site.facebook %}<li><a href="{{ site.facebook }}" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>{% endif %}
 							{% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>{% endif %}
-							{% if site.whatsapp %}<li><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>{% endif %}
+							{% if site.whatsapp and site.show_phone_contacts %}<li><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>{% endif %}
 						</ul>
 					</div>
 				</div>
@@ -81,10 +81,10 @@
 						<p>{{ site.topbar_text }}</p>
 					</div>
 				</div>
-				<div class="col-md-3 col-5">
+				<div class="col-md-3 col-5">{% if site.show_phone_contacts %}
 					<div class="topbar-currency-list text-end">
 						<a href="tel:{{ site.phone }}" class="topbar-phone"><i class="fa-solid fa-phone"></i> {{ site.phone }}</a>
-					</div>
+					</div>{% endif %}
 				</div>
 			</div>
 		</div>
@@ -301,11 +301,11 @@
 					</div>
 					<div class="footer-follow-icons">
 						{% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>{% endif %}
-						{% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>{% endif %}
+						{% if site.whatsapp and site.show_phone_contacts %}<a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>{% endif %}
 						{% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
 						{% if site.pinterest %}<a href="{{ site.pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>{% endif %}
 						{% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>{% endif %}
-						<a href="tel:{{ site.phone }}" aria-label="Call us" title="Call us"><i class="fa-solid fa-phone"></i></a>
+						{% if site.show_phone_contacts %}<a href="tel:{{ site.phone }}" aria-label="Call us" title="Call us"><i class="fa-solid fa-phone"></i></a>{% endif %}
 					</div>
 				</div>
 			</div>
@@ -346,8 +346,8 @@
 					<h4>Contact Us</h4>
 					<ul>
 						<li><i class="fa-solid fa-location-dot"></i><span>{{ site.address }}</span></li>
-						<li><i class="fa-solid fa-phone"></i><a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>
-						{% if site.whatsapp %}<li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>{% endif %}
+						{% if site.show_phone_contacts %}<li><i class="fa-solid fa-phone"></i><a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>{% endif %}
+						{% if site.whatsapp and site.show_phone_contacts %}<li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>{% endif %}
 						{% if site.instagram %}<li><i class="fa-brands fa-instagram"></i><a href="{{ site.instagram }}" target="_blank" rel="noopener">Follow us on Instagram</a></li>{% endif %}
 						{% if site.email != "hello@example.com" %}<li><i class="fa-solid fa-envelope"></i><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
 						{% if site.support_email %}<li><i class="fa-solid fa-headset"></i><a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></li>{% endif %}
@@ -387,7 +387,7 @@
 
 	<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
 
-	{% if site.whatsapp %}
+	{% if site.whatsapp and site.show_phone_contacts %}
 	<a class="whatsapp-float" href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20need%20help%20with%20jewellery" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 	{% endif %}
 

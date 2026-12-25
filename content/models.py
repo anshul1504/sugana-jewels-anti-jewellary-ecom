@@ -11,6 +11,10 @@ class SiteSettings(models.Model):
     topbar_text = models.CharField(max_length=200,
                                    default="Anti-Tarnish & Demi-Fine Jewellery | Pan-India Shipping")
     phone = models.CharField(max_length=30, default="+91 77459 03365")
+    show_phone_contacts = models.BooleanField(
+        "show phone number & WhatsApp on the website", default=False,
+        help_text="Off: the phone number and WhatsApp are hidden everywhere (top bar, footer, contact page, emails, chat button) "
+                  "and customers can only write by email. Tick it to show them again.")
     whatsapp = models.CharField(max_length=20, blank=True,
                                 help_text="Digits only with country code, e.g. 919876543210")
     email = models.EmailField(default="hello@example.com", help_text="General enquiries address (info@). The shop's own alerts - new orders, messages, claims - arrive here")

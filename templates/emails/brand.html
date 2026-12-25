@@ -59,9 +59,9 @@
 	<tr><td style="background:#2B1A10;padding:24px 30px;text-align:center;">
 		<div style="font-size:13px;line-height:1.8;color:#EAD3C0;">
 			{{ cfg.address }}<br>
-			<a href="tel:{{ cfg.phone }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.phone }}</a>
-			&nbsp;|&nbsp; <a href="mailto:{{ cfg.support_email|default:cfg.email }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.support_email|default:cfg.email }}</a>
-			{% if whatsapp_url %}&nbsp;|&nbsp; <a href="{{ whatsapp_url }}" style="color:#F3D3B0;text-decoration:none;">WhatsApp</a>{% endif %}
+			{% if cfg.show_phone_contacts %}<a href="tel:{{ cfg.phone }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.phone }}</a>
+			&nbsp;|&nbsp; {% endif %}<a href="mailto:{{ cfg.support_email|default:cfg.email }}" style="color:#F3D3B0;text-decoration:none;">{{ cfg.support_email|default:cfg.email }}</a>
+			{% if whatsapp_url and cfg.show_phone_contacts %}&nbsp;|&nbsp; <a href="{{ whatsapp_url }}" style="color:#F3D3B0;text-decoration:none;">WhatsApp</a>{% endif %}
 		</div>
 		<div style="font-size:12px;color:#B79C85;margin-top:12px;">Pan-India shipping &middot; Secure payments &middot; Packed with care</div>
 		<div style="font-size:11px;color:#8A7567;margin-top:10px;">&copy; {{ cfg.store_name }}. This is an automated message - you can reply to it for help.</div>

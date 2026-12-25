@@ -126,7 +126,7 @@ def contact(request):
             ContactMessage.objects.create(name=name[:100], email=email[:254], phone=phone, topic=topic,
                                           order_number=order_number, message=message[:5000])
             topic_label = dict(ContactMessage.TOPICS)[topic]
-            from .mailer import send_brand_mail, shop_inbox
+            from .mailer import help_line, send_brand_mail, shop_inbox
             inbox = shop_inbox()
             if inbox:
                 send_brand_mail(inbox, f"[{topic_label}] New message from {name}", "New message from the website",
@@ -136,7 +136,7 @@ def contact(request):
             send_brand_mail(email, f"We received your message - {cfg.store_name}", "Thanks for getting in touch",
                             [f"Hi {name},", f"We have received your message about \"{topic_label}\" and will get back to you as soon as possible."],
                             details=[("Your message", message[:400])],
-                            note=f"Need help urgently? Call us on {cfg.phone}" + (f" or message us on WhatsApp." if cfg.whatsapp else "."))
+                            note=help_line(cfg, urgent=True))
             from . import pixel
             pixel.queue(request, "Lead", content_name=topic_label)
             messages.success(request, "Thank you! We have received your message and will reply shortly.")

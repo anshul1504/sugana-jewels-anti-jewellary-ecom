@@ -49,7 +49,7 @@ def send_brand_mail(to, subject, heading, paragraphs=(), details=(), items=(), s
         lines += ["", f"{button[0]}: {button[1]}"]
     if note:
         lines += ["", note]
-    lines += ["", f"{cfg.store_name} | {cfg.phone} | {cfg.support_email or cfg.email}"]
+    lines += ["", " | ".join(x for x in (cfg.store_name, cfg.phone if cfg.show_phone_contacts else "", cfg.support_email or cfg.email) if x)]
     msg = EmailMultiAlternatives(subject, "\n".join(lines), settings.DEFAULT_FROM_EMAIL, to,
                                  reply_to=reply_to or ([cfg.support_email or cfg.email] if (cfg.support_email or cfg.email) else None))
     msg.attach_alternative(html, "text/html")
@@ -66,3 +66,10 @@ def shop_inbox():
     from .models import SiteSettings
     email = SiteSettings.load().email
     return email if email and email != "hello@example.com" else ""
+
+
+def help_line(cfg, urgent=False):
+    """'Need help?' sentence for emails: mentions the phone only when the shop shows its number."""
+    if cfg.show_phone_contacts:
+        return ("Need help urgently? Call us on " if urgent else "Questions? Call us on ") + f"{cfg.phone} or just reply to this email."
+    return "Questions? Just reply to this email and we will help you." if not urgent else "Need help urgently? Just reply to this email."
